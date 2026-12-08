@@ -2,16 +2,6 @@
 import type { PageIntro, PlaceholderPage } from "./types";
 
 export const pageIntros: Record<PlaceholderPage, PageIntro> = {
-  media: {
-    title: [{ text: "Messages & " }, { text: "media", accent: true }],
-    intro: "Sermons, teaching series and moments from the ministry, gathered in one place.",
-    images: [
-      { src: "/images/placeholders/media-strip-01.jpg", alt: "A woman worshipping with an outstretched arm" },
-      { src: "/images/placeholders/media-strip-02.jpg", alt: "Worshippers lifting their hands towards the stage" },
-      { src: "/images/placeholders/media-strip-03.jpg", alt: "A woman worshipping with her arm raised" },
-    ],
-    comingSoon: "The full library of messages and teaching series is on its way.",
-  },
   shop: {
     title: [{ text: "Books & " }, { text: "resources", accent: true }],
     intro: "Books and teaching resources to help you grow in faith, prayer and purpose.",

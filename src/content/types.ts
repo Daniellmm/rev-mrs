@@ -59,5 +59,57 @@ export type AboutContent = {
   closing: { heading: RichHeading; cta: NavItem };
 };
 
-export type PlaceholderPage = "media" | "shop" | "events";
+export type PlaceholderPage = "shop" | "events";
 export type PageIntro = { title: RichHeading; intro: string; images: ImageAsset[]; comingSoon: string };
+
+export type VideoKind = "message" | "short";
+export type Video = {
+  /** YouTube video ID. */
+  id: string;
+  kind: VideoKind;
+  /** Cleaned for display. */
+  title: string;
+  /** The title split into parts; the last word is the accent unless overridden. */
+  heading: RichHeading;
+  /** ISO 8601. */
+  publishedAt: string;
+  views: number;
+  /** Designed thumbnail (messages) or portrait cover (Shorts). */
+  thumbnail: string;
+  /** Clean backdrop for the spotlight. */
+  frame: ImageAsset;
+  /** Where the spotlight preview starts, in seconds. */
+  previewStart: number;
+  /** Only when set in the content file. */
+  summary?: string;
+};
+
+/** Optional edits for one video, keyed by its YouTube ID in `src/content/media.ts`. */
+export type VideoOverride = Partial<{
+  title: string;
+  heading: RichHeading;
+  summary: string;
+  frame: 1 | 2 | 3 | ImageAsset;
+  previewStart: number;
+  hidden: boolean;
+}>;
+
+/** The five typographic cover designs for audio messages. */
+export type CoverStyle = "ember" | "paper" | "graphite" | "flare" | "linen";
+
+export type AudioMessage = {
+  id: string;
+  title: string;
+  /** Drives the cover typography. */
+  heading: RichHeading;
+  /** ISO 8601. */
+  recordedAt: string;
+  /** Seconds, as shown on the card. */
+  duration: number;
+  src: string;
+  cover: CoverStyle;
+  /** Shows a "Placeholder" note on the card. */
+  placeholder?: boolean;
+};
+
+export type MediaLibrary = { spotlight: Video[]; messages: Video[]; shorts: Video[]; audio: AudioMessage[] };

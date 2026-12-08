@@ -3,7 +3,6 @@ import { TEACHING_HREF } from "@/content/teachings";
 import {
   getAboutContent,
   getHomeContent,
-  getPageIntro,
   getSiteSettings,
   getSocialLinks,
   getTeachings,
@@ -46,11 +45,6 @@ describe("content getters", () => {
     expect(years).toEqual([...years].sort((a, b) => a - b));
     expect(about.books.items).toHaveLength(5);
     expect(about.hero.collage).toHaveLength(8);
-  });
-
-  it("media intro has at least three images for the angled strips", async () => {
-    const intro = await getPageIntro("media");
-    expect(intro.images.length).toBeGreaterThanOrEqual(3);
   });
 
   it("social links cover the five platforms, each a real https URL", async () => {
