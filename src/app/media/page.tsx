@@ -5,6 +5,7 @@ import { ContinueListening } from "@/components/sections/media/ContinueListening
 import { MessageCard } from "@/components/sections/media/MessageCard";
 import { Rail } from "@/components/sections/media/Rail";
 import { ShortCard } from "@/components/sections/media/ShortCard";
+import { Spotlight } from "@/components/sections/media/Spotlight";
 import { SubscribeBand } from "@/components/sections/media/SubscribeBand";
 import { channelLinks, mediaContent } from "@/content/media";
 import { getMediaLibrary } from "@/lib/media";
@@ -20,10 +21,9 @@ export default async function MediaPage() {
       <h1 className="sr-only">{mediaContent.title}</h1>
 
       <VideoPlayerProvider messages={library.messages} shorts={library.shorts}>
-        {/* The spotlight carousel goes here. */}
-        <div className="pt-28 lg:pt-32" />
+        <Spotlight slides={library.spotlight} />
 
-        <div className="flex flex-col gap-14 md:gap-20">
+        <div className="mt-14 flex flex-col gap-14 md:mt-20 md:gap-20">
           <ContinueListening />
           {library.messages.length > 0 && (
             <Rail id="messages" title={rails.messages} action={{ label: seeAll, href: channelLinks.videos }}>

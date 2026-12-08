@@ -16,12 +16,20 @@ import { createPlayer, type PlayerHandle } from "./youtube-player";
 
 const REDUCED = "(prefers-reduced-motion: reduce)";
 
-/** The part of the opener the frame grows out of: its marked image box, or the whole element. */
+/**
+ * The part of the opener the frame grows out of: the marked image box inside it (a card) or
+ * around it (a spotlight slide around its Watch now button), or else the element itself.
+ */
 function flipTarget(origin: HTMLElement | null): HTMLElement | null {
   if (!origin?.isConnected) return null;
-  const box = origin.querySelector<HTMLElement>("[data-video-frame]") ?? origin;
+  const box =
+    origin.querySelector<HTMLElement>("[data-video-frame]") ??
+    origin.closest<HTMLElement>("[data-video-frame]") ??
+    origin;
   const rect = box.getBoundingClientRect();
-  return rect.width > 0 && rect.height > 0 ? box : null;
+  if (rect.width === 0 || rect.height === 0) return null;
+  // Growing out of a box of another shape (a 4:5 phone slide) would squash the video: fade instead.
+  return Math.abs(rect.width / rect.height - 16 / 9) < 0.15 ? box : null;
 }
 
 /**

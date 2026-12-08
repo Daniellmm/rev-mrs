@@ -9,6 +9,8 @@ import { Theater } from "./Theater";
 type VideoPlayer = {
   openMessage(id: string, origin?: HTMLElement | null): void;
   openShort(id: string, origin?: HTMLElement | null): void;
+  /** True while the theatre or the Shorts viewer is open. */
+  isOpen: boolean;
 };
 
 type Open =
@@ -81,7 +83,8 @@ export function VideoPlayerProvider({
     returnFocus.current = null;
   }, [open]);
 
-  const value = useMemo(() => ({ openMessage, openShort }), [openMessage, openShort]);
+  const isOpen = open !== null;
+  const value = useMemo(() => ({ openMessage, openShort, isOpen }), [openMessage, openShort, isOpen]);
 
   return (
     <VideoPlayerContext.Provider value={value}>
