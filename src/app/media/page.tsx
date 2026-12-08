@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AudioCard } from "@/components/sections/media/AudioCard";
 import { MessageCard } from "@/components/sections/media/MessageCard";
 import { Rail } from "@/components/sections/media/Rail";
 import { ShortCard } from "@/components/sections/media/ShortCard";
@@ -31,6 +32,13 @@ export default async function MediaPage() {
           <Rail id="shorts" title={rails.shorts} action={{ label: seeAll, href: channelLinks.shorts }}>
             {library.shorts.map((video) => (
               <ShortCard key={video.id} video={video} />
+            ))}
+          </Rail>
+        )}
+        {library.audio.length > 0 && (
+          <Rail id="listen" title={rails.listen}>
+            {library.audio.map((track) => (
+              <AudioCard key={track.id} track={track} queue={library.audio} />
             ))}
           </Rail>
         )}

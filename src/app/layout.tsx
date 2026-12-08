@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import { Anton, Instrument_Serif, Inter, Mrs_Saint_Delafield } from "next/font/google";
+import { AudioPlayerProvider } from "@/components/audio/AudioPlayerProvider";
+import { DockedPlayer } from "@/components/audio/DockedPlayer";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { SkipLink } from "@/components/layout/SkipLink";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { getSiteSettings } from "@/lib/content";
+import { getAudioMessages } from "@/lib/media";
 import "./globals.css";
 
 const anton = Anton({ weight: "400", subsets: ["latin"], variable: "--font-anton" });
@@ -26,7 +29,8 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const audioMessages = await getAudioMessages();
   return (
     <html
       lang="en"
@@ -34,12 +38,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-svh">
         <SmoothScroll>
-          <SkipLink />
-          <Navbar />
-          <main id="main" tabIndex={-1} className="outline-none">
-            {children}
-          </main>
-          <Footer />
+          <AudioPlayerProvider tracks={audioMessages}>
+            <SkipLink />
+            <Navbar />
+            <main id="main" tabIndex={-1} className="outline-none">
+              {children}
+            </main>
+            <Footer />
+            <DockedPlayer />
+          </AudioPlayerProvider>
         </SmoothScroll>
       </body>
     </html>
