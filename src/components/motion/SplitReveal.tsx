@@ -1,0 +1,62 @@
+"use client";
+
+import { useRef, type ReactNode } from "react";
+import { gsap, SplitText, useGSAP } from "@/lib/gsap";
+import { MOTION_OK } from "@/lib/motion";
+
+/**
+ * Splits text into masked lines (or characters) that rise into place.
+ * Wrap a single heading element: the split (and its aria-label) is applied to
+ * that element, so headings keep their role for screen readers.
+ */
+export function SplitReveal({
+  children,
+  by,
+  trigger,
+  className,
+}: {
+  children: ReactNode;
+  by: "lines" | "chars";
+  trigger: "load" | "scroll";
+  className?: string;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useGSAP(
+    () => {
+      const wrapper = ref.current;
+      if (!wrapper) return;
+      const target = (wrapper.firstElementChild as HTMLElement | null) ?? wrapper;
+      const mm = gsap.matchMedia();
+
+      mm.add(MOTION_OK, () => {
+        const split = SplitText.create(target, {
+          type: by === "chars" ? "lines,chars" : "lines",
+          mask: "lines",
+          autoSplit: true,
+          onSplit(self) {
+            return gsap.from(by === "chars" ? self.chars : self.lines, {
+              yPercent: 110,
+              duration: by === "chars" ? 0.9 : 1.1,
+              stagger: by === "chars" ? 0.04 : 0.1,
+              ease: "power4.out",
+              ...(trigger === "load"
+                ? { delay: 0.4 }
+                : { scrollTrigger: { trigger: target, start: "top 85%", once: true } }),
+            });
+          },
+        });
+        return () => split.revert();
+      });
+
+      return () => mm.revert();
+    },
+    { scope: ref },
+  );
+
+  return (
+    <div ref={ref} className={className}>
+      {children}
+    </div>
+  );
+}

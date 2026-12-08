@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getSiteSettings, getSocialLinks } from "@/lib/content";
+import { Reveal } from "@/components/motion/Reveal";
 import { Container } from "@/components/ui/Container";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { SocialIcon } from "@/components/ui/SocialIcon";
@@ -79,7 +80,9 @@ export async function Footer() {
       </Container>
 
       <div aria-hidden="true" className="mt-10 select-none px-2 text-center md:px-6">
-        <Wordmark size="giant" as="p" wordmark={site.wordmark} />
+        <Reveal y={120}>
+          <Wordmark size="giant" as="p" wordmark={site.wordmark} />
+        </Reveal>
       </div>
     </footer>
   );

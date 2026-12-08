@@ -3,7 +3,10 @@
 import Link from "next/link";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { useSmoothScroll } from "@/components/motion/SmoothScroll";
 import type { NavItem } from "@/content/types";
+import { gsap } from "@/lib/gsap";
+import { MOTION_OK } from "@/lib/motion";
 
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
@@ -16,6 +19,7 @@ export function MobileMenu({ nav, give }: { nav: NavItem[]; give: NavItem }) {
   const triggerRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const dialogId = useId();
+  const lenis = useSmoothScroll();
 
   const close = useCallback(() => {
     setOpen(false);
@@ -27,7 +31,18 @@ export function MobileMenu({ nav, give }: { nav: NavItem[]; give: NavItem }) {
     const dialog = dialogRef.current;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    lenis?.stop();
     dialog?.querySelector<HTMLElement>(FOCUSABLE)?.focus();
+
+    const mm = gsap.matchMedia();
+    mm.add(MOTION_OK, () => {
+      gsap.from(dialog?.querySelectorAll("[data-menu-link]") ?? [], {
+        yPercent: 100,
+        duration: 0.7,
+        stagger: 0.06,
+        ease: "power4.out",
+      });
+    });
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -53,8 +68,10 @@ export function MobileMenu({ nav, give }: { nav: NavItem[]; give: NavItem }) {
     return () => {
       document.removeEventListener("keydown", onKeyDown);
       document.body.style.overflow = previousOverflow;
+      lenis?.start();
+      mm.revert();
     };
-  }, [open, close]);
+  }, [open, close, lenis]);
 
   return (
     <>

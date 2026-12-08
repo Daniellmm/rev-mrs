@@ -3,6 +3,7 @@ import { Anton, Instrument_Serif, Inter, Mrs_Saint_Delafield } from "next/font/g
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { SkipLink } from "@/components/layout/SkipLink";
+import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { getSiteSettings } from "@/lib/content";
 import "./globals.css";
 
@@ -32,12 +33,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${anton.variable} ${instrumentSerif.variable} ${inter.variable} ${signature.variable}`}
     >
       <body className="min-h-svh">
-        <SkipLink />
-        <Navbar />
-        <main id="main" tabIndex={-1} className="outline-none">
-          {children}
-        </main>
-        <Footer />
+        <SmoothScroll>
+          <SkipLink />
+          <Navbar />
+          <main id="main" tabIndex={-1} className="outline-none">
+            {children}
+          </main>
+          <Footer />
+        </SmoothScroll>
       </body>
     </html>
   );
