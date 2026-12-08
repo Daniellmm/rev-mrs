@@ -17,12 +17,15 @@ export function Button({
   children,
   className = "",
   onClick,
+  newTab = false,
 }: {
   href: string;
   variant: Variant;
   children: ReactNode;
   className?: string;
   onClick?: () => void;
+  /** Opens an external link in a new tab, and says so to screen readers. */
+  newTab?: boolean;
 }) {
   const classes = `inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-sans text-sm font-semibold tracking-wide transition-colors duration-300 ${VARIANTS[variant]} ${className}`;
   if (href.startsWith("/")) {
@@ -33,8 +36,14 @@ export function Button({
     );
   }
   return (
-    <a href={href} className={classes} onClick={onClick}>
+    <a
+      href={href}
+      className={classes}
+      onClick={onClick}
+      {...(newTab ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+    >
       {children}
+      {newTab && <span className="sr-only"> (opens in a new tab)</span>}
     </a>
   );
 }

@@ -1,7 +1,42 @@
 import type { Metadata } from "next";
+import { MessageCard } from "@/components/sections/media/MessageCard";
+import { Rail } from "@/components/sections/media/Rail";
+import { ShortCard } from "@/components/sections/media/ShortCard";
+import { SubscribeBand } from "@/components/sections/media/SubscribeBand";
+import { channelLinks, mediaContent } from "@/content/media";
+import { getMediaLibrary } from "@/lib/media";
 
-export const metadata: Metadata = { title: "Media" };
+export const metadata: Metadata = { title: "Media", description: mediaContent.description };
 
-export default function MediaPage() {
-  return <h1 className="sr-only">Messages and media</h1>;
+export default async function MediaPage() {
+  const library = await getMediaLibrary();
+  const { rails, seeAll } = mediaContent;
+
+  return (
+    <div className="bg-ink text-paper">
+      <h1 className="sr-only">{mediaContent.title}</h1>
+
+      {/* The spotlight carousel goes here. */}
+      <div className="pt-28 lg:pt-32" />
+
+      <div className="flex flex-col gap-14 md:gap-20">
+        {library.messages.length > 0 && (
+          <Rail id="messages" title={rails.messages} action={{ label: seeAll, href: channelLinks.videos }}>
+            {library.messages.map((video) => (
+              <MessageCard key={video.id} video={video} />
+            ))}
+          </Rail>
+        )}
+        {library.shorts.length > 0 && (
+          <Rail id="shorts" title={rails.shorts} action={{ label: seeAll, href: channelLinks.shorts }}>
+            {library.shorts.map((video) => (
+              <ShortCard key={video.id} video={video} />
+            ))}
+          </Rail>
+        )}
+      </div>
+
+      <SubscribeBand />
+    </div>
+  );
 }
