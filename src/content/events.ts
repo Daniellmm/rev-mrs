@@ -7,21 +7,21 @@ export const events: EventItem[] = [
     title: "Arise & Shine Conference",
     startsAt: "2027-03-13T10:00:00+01:00",
     location: "Lagos, Nigeria",
-    image: { src: "/images/placeholders/event-01.jpg", alt: "A conference hall filled with worshippers" },
+    image: { src: "/images/placeholders/event-01.jpg", alt: "A packed hall of worshippers raising their hands" },
   },
   {
     id: "women-of-purpose-2027",
     title: "Women of Purpose Retreat",
     startsAt: "2027-06-19T09:00:00+01:00",
     location: "Abuja, Nigeria",
-    image: { src: "/images/placeholders/event-02.jpg", alt: "Women gathered in prayer" },
+    image: { src: "/images/placeholders/event-02.jpg", alt: "A woman with bowed head praying in an auditorium" },
   },
   {
     id: "night-of-worship-2027",
     title: "A Night of Worship",
     startsAt: "2027-10-02T18:00:00+01:00",
     location: "Port Harcourt, Nigeria",
-    image: { src: "/images/placeholders/event-03.jpg", alt: "A worship team on a lit stage" },
+    image: { src: "/images/placeholders/event-03.jpg", alt: "Worshippers raising their hands in front of a stage" },
   },
 ];
 

@@ -24,7 +24,7 @@ export const homeContent: HomeContent = {
       { value: 20, suffix: "+", label: "Nations reached" },
       { value: 1994, suffix: "", label: "Ordained" },
     ],
-    portrait: { src: "/images/placeholders/meet-portrait.jpg", alt: "Rev. Stella smiling in a ministry setting" },
+    portrait: { src: "/images/placeholders/meet-portrait.jpg", alt: "Rev. Stella smiling warmly" },
     cta: { label: "Learn more about Rev. Stella", href: "/about" },
   },
   teachings: {

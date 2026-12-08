@@ -17,7 +17,7 @@ export const aboutContent: AboutContent = {
       "Known for warmth as much as for depth, Rev. Stella has spent decades mentoring women, strengthening families and raising young leaders who carry the same fire.",
       "Today the ministry continues through teaching series, books, conferences and a growing family of believers who gather, online and in person, to grow in grace together.",
     ],
-    portrait: { src: "/images/placeholders/story-portrait.jpg", alt: "Rev. Stella seated with a Bible" },
+    portrait: { src: "/images/placeholders/story-portrait.jpg", alt: "Portrait of Rev. Stella" },
   },
   quote: [
     { text: "The Word you keep in the quiet will keep you in the " },
@@ -40,11 +40,11 @@ export const aboutContent: AboutContent = {
     label: "BOOKS & MINISTRIES",
     heading: [{ text: "Words that " }, { text: "remain", accent: true }],
     items: [
-      { id: "the-praying-woman", title: "The Praying Woman", year: 2010, blurb: "Building an unshakeable life of prayer.", image: { src: "/images/placeholders/book-01.jpg", alt: "Cover of The Praying Woman" } },
-      { id: "wells-of-wisdom", title: "Wells of Wisdom", year: 2014, blurb: "Daily insight from Proverbs for family and work.", image: { src: "/images/placeholders/book-02.jpg", alt: "Cover of Wells of Wisdom" } },
-      { id: "a-house-built-on-the-word", title: "A House Built on the Word", year: 2018, blurb: "Raising a home that honours God.", image: { src: "/images/placeholders/book-03.jpg", alt: "Cover of A House Built on the Word" } },
-      { id: "grace-for-the-waiting", title: "Grace for the Waiting", year: 2021, blurb: "Hope and strength for seasons of delay.", image: { src: "/images/placeholders/book-04.jpg", alt: "Cover of Grace for the Waiting" } },
-      { id: "arise-and-shine", title: "Arise & Shine", year: 2024, blurb: "A call to walk boldly in your God-given purpose.", image: { src: "/images/placeholders/book-05.jpg", alt: "Cover of Arise & Shine" } },
+      { id: "the-praying-woman", title: "The Praying Woman", year: 2010, blurb: "Building an unshakeable life of prayer.", image: { src: "/images/placeholders/book-01.jpg", alt: "An open Bible resting outdoors" } },
+      { id: "wells-of-wisdom", title: "Wells of Wisdom", year: 2014, blurb: "Daily insight from Proverbs for family and work.", image: { src: "/images/placeholders/book-02.jpg", alt: "An open book on a wooden surface" } },
+      { id: "a-house-built-on-the-word", title: "A House Built on the Word", year: 2018, blurb: "Raising a home that honours God.", image: { src: "/images/placeholders/book-03.jpg", alt: "A hand turning the page of a Bible" } },
+      { id: "grace-for-the-waiting", title: "Grace for the Waiting", year: 2021, blurb: "Hope and strength for seasons of delay.", image: { src: "/images/placeholders/book-04.jpg", alt: "A pocket Bible lying open" } },
+      { id: "arise-and-shine", title: "Arise & Shine", year: 2024, blurb: "A call to walk boldly in your God-given purpose.", image: { src: "/images/placeholders/book-05.jpg", alt: "Sunlight falling across an open Bible" } },
     ],
   },
   closing: {
