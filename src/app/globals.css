@@ -1,26 +1,55 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Colour: black and white only. Add a brand accent here later. */
+  --color-ink: #0a0a0a;
+  --color-paper: #fafafa;
+
+  /* Fonts (variables set by next/font in layout.tsx) */
+  --font-display: var(--font-anton), "Impact", sans-serif;
+  --font-accent: var(--font-instrument-serif), Georgia, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-signature: var(--font-mrs-saint-delafield), cursive;
+
+  /* Display type scale */
+  --text-display-xl: clamp(4.5rem, 16vw, 16rem);
+  --text-display-xl--line-height: 0.85;
+  --text-display-lg: clamp(3rem, 9vw, 9rem);
+  --text-display-lg--line-height: 0.9;
+  --text-display-md: clamp(2.25rem, 5vw, 4.5rem);
+  --text-display-md--line-height: 0.95;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--color-ink);
+  color: var(--color-paper);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+@utility photo-bw {
+  filter: grayscale(1) contrast(1.05);
+}
+
+/* Subtle paper grain for light sections (from the Mother's Day poster reference). */
+@utility paper {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }

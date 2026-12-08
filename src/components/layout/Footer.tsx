@@ -1,0 +1,86 @@
+import Link from "next/link";
+import { getSiteSettings, getSocialLinks } from "@/lib/content";
+import { Container } from "@/components/ui/Container";
+import { SectionLabel } from "@/components/ui/SectionLabel";
+import { SocialIcon } from "@/components/ui/SocialIcon";
+import { Wordmark } from "@/components/ui/Wordmark";
+
+export async function Footer() {
+  const [site, socials] = await Promise.all([getSiteSettings(), getSocialLinks()]);
+  const linkClass = "font-sans text-sm text-paper/70 transition-colors hover:text-paper";
+
+  return (
+    <footer className="overflow-hidden border-t border-paper/10 bg-ink pt-20 text-paper">
+      <Container>
+        <div className="grid gap-14 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+          <div className="max-w-md">
+            <p className="font-sans text-base text-paper/80">{site.footerLine}</p>
+            <blockquote className="mt-8">
+              <p className="font-accent text-2xl italic leading-snug md:text-3xl">“{site.scripture.text}”</p>
+              <footer className="mt-4">
+                <SectionLabel>{site.scripture.reference} (KJV)</SectionLabel>
+              </footer>
+            </blockquote>
+          </div>
+
+          <nav aria-label="Footer">
+            <SectionLabel>Quick links</SectionLabel>
+            <ul className="mt-5 space-y-3">
+              {site.nav.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className={linkClass}>
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div>
+            <SectionLabel>Get in touch</SectionLabel>
+            <ul className="mt-5 space-y-3">
+              <li>
+                <a href={`tel:${site.contact.phone.replace(/\s/g, "")}`} className={linkClass}>
+                  {site.contact.phone}
+                </a>
+              </li>
+              <li>
+                <a href={`mailto:${site.contact.email}`} className={linkClass}>
+                  {site.contact.email}
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <SectionLabel>Follow</SectionLabel>
+            <ul className="mt-5 space-y-3">
+              {socials.map((social) => (
+                <li key={social.platform}>
+                  <a href={social.href} className={`${linkClass} inline-flex items-center gap-3`}>
+                    <SocialIcon platform={social.platform} className="h-4 w-4" />
+                    {social.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div className="mt-16 flex flex-col gap-3 border-t border-paper/10 pt-6 font-sans text-sm text-paper/60 md:flex-row md:items-center md:justify-between">
+          <p>
+            Have a question?{" "}
+            <a href={`mailto:${site.contact.email}`} className="text-paper underline underline-offset-4">
+              Get in touch
+            </a>
+          </p>
+          <p>© 2026 Rev. Stella. All rights reserved.</p>
+        </div>
+      </Container>
+
+      <div aria-hidden="true" className="mt-10 select-none px-2 text-center md:px-6">
+        <Wordmark size="giant" as="p" wordmark={site.wordmark} />
+      </div>
+    </footer>
+  );
+}
