@@ -11,6 +11,7 @@ import {
   useSyncExternalStore,
   type ReactNode,
 } from "react";
+import { mediaContent } from "@/content/media";
 import type { AudioMessage } from "@/content/types";
 import { type ProgressStore, isInProgress } from "@/lib/audio-progress";
 import { forgetLastTrack, getServerSnapshot, getSnapshot, recordPosition, subscribe } from "./progress-store";
@@ -18,6 +19,8 @@ import { forgetLastTrack, getServerSnapshot, getSnapshot, recordPosition, subscr
 const SAVE_EVERY_MS = 5000;
 /** Seeking stops this far short of the end, so a seek never counts as finishing. */
 const END_PAD = 0.25;
+/** Seconds a lock-screen skip moves when the browser does not say. */
+const MEDIA_SESSION_SKIP = 15;
 
 export type AudioPlayer = {
   tracks: AudioMessage[];
@@ -199,6 +202,52 @@ export function AudioPlayerProvider({ tracks, children }: { tracks: AudioMessage
     setPosition(0);
     setDuration(0);
   }, [save]);
+
+  // Lock-screen and headset controls. Covers are CSS, so the artwork is the site icon for now.
+  useEffect(() => {
+    if (!("mediaSession" in navigator)) return;
+    const session = navigator.mediaSession;
+    session.metadata = track
+      ? new MediaMetadata({
+          title: track.title,
+          artist: mediaContent.artist,
+          artwork: [{ src: "/favicon.ico", sizes: "48x48" }],
+        })
+      : null;
+  }, [track]);
+
+  useEffect(() => {
+    if (!("mediaSession" in navigator)) return;
+    navigator.mediaSession.playbackState = track ? (playing ? "playing" : "paused") : "none";
+  }, [track, playing]);
+
+  useEffect(() => {
+    if (!("mediaSession" in navigator)) return;
+    const session = navigator.mediaSession;
+    const handlers: [MediaSessionAction, MediaSessionActionHandler][] = [
+      ["play", () => toggleTo(true)],
+      ["pause", () => toggleTo(false)],
+      ["seekbackward", (details) => skip(-(details.seekOffset ?? MEDIA_SESSION_SKIP))],
+      ["seekforward", (details) => skip(details.seekOffset ?? MEDIA_SESSION_SKIP)],
+      ["seekto", (details) => details.seekTime !== undefined && seek(details.seekTime)],
+      ["previoustrack", prev],
+      ["nexttrack", next],
+    ];
+    function toggleTo(shouldPlay: boolean) {
+      const audio = audioRef.current;
+      if (!audio?.dataset.track) return;
+      if (shouldPlay) audio.play().catch(() => setPlaying(false));
+      else audio.pause();
+    }
+    // Browsers throw for actions they do not support; those are skipped.
+    const set = (action: MediaSessionAction, handler: MediaSessionActionHandler | null) => {
+      try {
+        session.setActionHandler(action, handler);
+      } catch {}
+    };
+    handlers.forEach(([action, handler]) => set(action, handler));
+    return () => handlers.forEach(([action]) => set(action, null));
+  }, [skip, seek, prev, next]);
 
   const value = useMemo<AudioPlayer>(
     () => ({

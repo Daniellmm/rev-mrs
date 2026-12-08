@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { AudioCard } from "@/components/sections/media/AudioCard";
+import { ContinueListening } from "@/components/sections/media/ContinueListening";
 import { MessageCard } from "@/components/sections/media/MessageCard";
 import { Rail } from "@/components/sections/media/Rail";
 import { ShortCard } from "@/components/sections/media/ShortCard";
@@ -21,6 +22,7 @@ export default async function MediaPage() {
       <div className="pt-28 lg:pt-32" />
 
       <div className="flex flex-col gap-14 md:gap-20">
+        <ContinueListening />
         {library.messages.length > 0 && (
           <Rail id="messages" title={rails.messages} action={{ label: seeAll, href: channelLinks.videos }}>
             {library.messages.map((video) => (

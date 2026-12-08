@@ -1,40 +1,32 @@
 "use client";
 
-import type { KeyboardEvent, ReactNode } from "react";
+import { useRef, type KeyboardEvent, type ReactNode, type Ref } from "react";
 import { AudioCover } from "@/components/sections/media/AudioCover";
 import { mediaContent } from "@/content/media";
 import { formatClock } from "@/lib/format";
 import { useAudioPlayer } from "./AudioPlayerProvider";
+import { PlayIcon } from "./icons";
+import { NowPlayingSheet } from "./NowPlayingSheet";
 import { ProgressSlider } from "./ProgressSlider";
 
 const ICON = "h-5 w-5";
-
-export function PlayIcon({ playing, className = ICON }: { playing: boolean; className?: string }) {
-  return playing ? (
-    <svg aria-hidden="true" viewBox="0 0 24 24" className={className} fill="currentColor">
-      <rect x="6" y="5" width="4" height="14" rx="1" />
-      <rect x="14" y="5" width="4" height="14" rx="1" />
-    </svg>
-  ) : (
-    <svg aria-hidden="true" viewBox="0 0 24 24" className={className} fill="currentColor">
-      <path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" />
-    </svg>
-  );
-}
 
 function IconButton({
   label,
   onClick,
   children,
   expanded,
+  ref,
 }: {
   label: string;
   onClick(): void;
   children: ReactNode;
   expanded?: boolean;
+  ref?: Ref<HTMLButtonElement>;
 }) {
   return (
     <button
+      ref={ref}
       type="button"
       aria-label={label}
       aria-expanded={expanded}
@@ -52,6 +44,7 @@ function IconButton({
  */
 export function DockedPlayer() {
   const player = useAudioPlayer();
+  const expandRef = useRef<HTMLButtonElement>(null);
   const { track } = player;
   if (!track) return null;
 
@@ -106,7 +99,7 @@ export function DockedPlayer() {
             </>
           )}
         </div>
-        <IconButton label="Open player" expanded={player.expanded} onClick={() => player.setExpanded(true)}>
+        <IconButton ref={expandRef} label="Open player" expanded={player.expanded} onClick={() => player.setExpanded(true)}>
           <svg aria-hidden="true" viewBox="0 0 24 24" className={ICON} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
             <path d="m6 15 6-6 6 6" />
           </svg>
@@ -117,6 +110,7 @@ export function DockedPlayer() {
           </svg>
         </IconButton>
       </div>
+      <NowPlayingSheet returnFocusTo={expandRef} />
     </>
   );
 }
