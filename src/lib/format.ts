@@ -1,9 +1,12 @@
-const DATE_FORMAT = new Intl.DateTimeFormat("en-GB", {
+/** Day, month and year in the ministry's time zone; the month is a number so we name it ourselves. */
+const DATE_PARTS = new Intl.DateTimeFormat("en-GB", {
   day: "numeric",
-  month: "short",
+  month: "numeric",
   year: "numeric",
   timeZone: "Africa/Lagos",
 });
+/** Three letters for every month (en-GB's own "short" month is "Sept" in current ICU). */
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 /** One decimal place, without a trailing ".0". */
 function oneDecimal(value: number): string {
@@ -20,7 +23,9 @@ export function formatViews(n: number): string {
 
 /** "20 Nov 2026", in the ministry's time zone. */
 export function formatDate(iso: string): string {
-  return DATE_FORMAT.format(new Date(iso));
+  const parts = DATE_PARTS.formatToParts(new Date(iso));
+  const part = (type: Intl.DateTimeFormatPartTypes) => parts.find((p) => p.type === type)?.value ?? "";
+  return `${Number(part("day"))} ${MONTHS[Number(part("month")) - 1]} ${part("year")}`;
 }
 
 /** "42 min" or "1 hr 04 min", rounded to whole minutes (at least 1). */

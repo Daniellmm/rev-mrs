@@ -15,6 +15,8 @@ describe("formatViews", () => {
 describe("formatDate", () => {
   it("formats as day, short month and year", () => expect(formatDate("2026-11-20T17:00:05+00:00")).toBe("20 Nov 2026"));
   it("uses Lagos time (UTC+1)", () => expect(formatDate("2026-11-30T23:30:00+00:00")).toBe("1 Dec 2026"));
+  // en-GB in current ICU writes "Sept"; every month keeps a three-letter abbreviation.
+  it("abbreviates September to three letters", () => expect(formatDate("2026-09-10T17:00:19+00:00")).toBe("10 Sep 2026"));
 });
 
 describe("formatDuration", () => {
