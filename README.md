@@ -56,3 +56,4 @@ them must be replaced before launch. `CREDITS.md` in that folder lists where eac
 - **Give link (footer):** links to `#` until a giving page or provider is chosen.
 - **Contact details:** the phone number and email in `site.ts` are placeholders.
 - **Media, Shop and Events:** each shows a hero and a "Coming soon" panel.
+# rev-mrs
