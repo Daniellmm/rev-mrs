@@ -282,7 +282,12 @@ export function AudioPlayerProvider({ tracks, children }: { tracks: AudioMessage
         ref={audioRef}
         preload="metadata"
         hidden
-        onPlay={() => setPlaying(true)}
+        onPlay={() => {
+          setPlaying(true);
+          // A restored track follows the saved progress until it plays; pin it then, or saving
+          // its last second would make it "finished" and drop it from the player mid-play.
+          setChosen((current) => (current === undefined ? trackRef.current : current));
+        }}
         onPause={() => {
           setPlaying(false);
           save();
