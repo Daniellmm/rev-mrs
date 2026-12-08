@@ -3,7 +3,7 @@ import { Parallax } from "@/components/motion/Parallax";
 import { Reveal } from "@/components/motion/Reveal";
 import { SplitReveal } from "@/components/motion/SplitReveal";
 import { AccentHeading } from "@/components/ui/AccentHeading";
-import { BwImage } from "@/components/ui/BwImage";
+import { Photo } from "@/components/ui/Photo";
 import { Container } from "@/components/ui/Container";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { SocialIcon } from "@/components/ui/SocialIcon";
@@ -26,7 +26,7 @@ export function Social({ social, links }: { social: HomeContent["social"]; links
           <div key={image.src} className={`absolute ${TILES[index].box}`}>
             <Parallax speed={TILES[index].speed} className="relative h-full w-full">
               <div className="relative h-full w-full overflow-hidden opacity-60">
-                <BwImage asset={{ ...image, alt: "" }} sizes="(min-width: 768px) 15vw, 30vw" />
+                <Photo asset={{ ...image, alt: "" }} sizes="(min-width: 768px) 15vw, 30vw" />
               </div>
             </Parallax>
           </div>

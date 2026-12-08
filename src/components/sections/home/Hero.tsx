@@ -3,7 +3,7 @@ import { MaskReveal } from "@/components/motion/MaskReveal";
 import { Parallax } from "@/components/motion/Parallax";
 import { Reveal } from "@/components/motion/Reveal";
 import { SplitReveal } from "@/components/motion/SplitReveal";
-import { BwImage } from "@/components/ui/BwImage";
+import { Photo } from "@/components/ui/Photo";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { SectionLabel } from "@/components/ui/SectionLabel";
@@ -27,13 +27,13 @@ export function Hero({
         <div className="relative ml-auto aspect-[4/5] w-[72%] max-w-[480px] lg:absolute lg:right-[9%] lg:top-[13%] lg:ml-0 lg:w-[30%]">
           <Parallax speed={-0.5} className="absolute inset-0">
             <MaskReveal trigger="load" className="relative h-full w-full overflow-hidden">
-              <BwImage asset={hero.portrait} sizes="(min-width: 1024px) 40vw, 90vw" priority />
+              <Photo asset={hero.portrait} sizes="(min-width: 1024px) 40vw, 90vw" priority />
             </MaskReveal>
           </Parallax>
         </div>
 
-        {/* Giant name, layered over the portrait with a difference blend. */}
-        <div className="relative z-20 -mt-[14vw] mix-blend-difference lg:absolute lg:inset-x-0 lg:top-[31%] lg:mt-0">
+        {/* Giant name, layered over the portrait. A soft shadow keeps it readable over the colour photo. */}
+        <div className="relative z-20 -mt-[14vw] [text-shadow:0_2px_30px_rgb(0_0_0/0.35)] lg:absolute lg:inset-x-0 lg:top-[31%] lg:mt-0">
           <SplitReveal by="chars" trigger="load">
             <h1 className="whitespace-nowrap font-display text-display-xl uppercase lg:text-center">
               {wordmark.caps}{" "}

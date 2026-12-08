@@ -4,7 +4,7 @@ import { useId, useState, type KeyboardEvent } from "react";
 import type { AboutContent } from "@/content/types";
 import { Reveal } from "@/components/motion/Reveal";
 import { AccentHeading } from "@/components/ui/AccentHeading";
-import { BwImage } from "@/components/ui/BwImage";
+import { Photo } from "@/components/ui/Photo";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { SectionLabel } from "@/components/ui/SectionLabel";
@@ -67,7 +67,7 @@ export function BooksSlider({ books }: { books: AboutContent["books"] }) {
                 }`}
               >
                 <div className="relative aspect-[4/3] w-full max-w-md overflow-hidden bg-neutral-900 md:aspect-[4/5]">
-                  <BwImage asset={book.image} sizes="(min-width: 768px) 35vw, 90vw" />
+                  <Photo asset={book.image} sizes="(min-width: 768px) 35vw, 90vw" />
                 </div>
                 <div>
                   <p className="font-sans text-xs font-semibold uppercase tracking-[0.3em] text-paper/60">{book.year}</p>

@@ -2,10 +2,10 @@ import Image from "next/image";
 import type { ImageAsset } from "@/content/types";
 
 /**
- * Every photo goes through here: black and white, covering its box.
+ * Every photo goes through here, covering its box.
  * The parent must be `relative` and have a size or aspect ratio.
  */
-export function BwImage({
+export function Photo({
   asset,
   sizes,
   priority = false,
@@ -23,7 +23,7 @@ export function BwImage({
       fill
       sizes={sizes}
       preload={priority}
-      className={`photo-bw object-cover ${className}`}
+      className={`object-cover ${className}`}
     />
   );
 }

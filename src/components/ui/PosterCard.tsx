@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ImageAsset } from "@/content/types";
-import { BwImage } from "./BwImage";
+import { Photo } from "./Photo";
 
 /** Tall poster-style card (Tony Robbins events row reference). */
 export function PosterCard({
@@ -23,7 +23,7 @@ export function PosterCard({
       href={href}
       className={`group relative block aspect-[3/4] shrink-0 overflow-hidden rounded-sm bg-neutral-900 ${className}`}
     >
-      <BwImage
+      <Photo
         asset={image}
         sizes="(min-width: 1024px) 28vw, (min-width: 640px) 46vw, 78vw"
         className="transition-transform duration-700 ease-out group-hover:scale-105"

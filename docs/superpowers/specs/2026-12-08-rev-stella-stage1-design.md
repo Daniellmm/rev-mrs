@@ -31,8 +31,8 @@ The audience is church members, followers of the ministry, and new visitors who 
 | Item | Decision |
 |---|---|
 | Name and logo | Text wordmark: **REV.** in Anton capitals followed by ***Stella*** in Instrument Serif italic |
-| Colours | Black and white only: near-black `#0a0a0a`, off-white `#fafafa` and a grey scale. No accent colour yet. All colours are defined as tokens, so an accent can be added later in one place. |
-| Photos | Always shown in black and white (a CSS grayscale filter), so colour originals and mismatched placeholders look consistent |
+| Colours | Black and white: near-black `#0a0a0a`, off-white `#fafafa` and a grey scale, plus one red highlight `#e41620` (token `accent`) used for the navbar's current-page and hover pills. All colours are defined as tokens. |
+| Photos | Shown in full colour (changed from black and white at the client's request, 2026-12-08) |
 | Light-section texture | A very subtle paper or grain texture on white sections (from the Mother's Day poster reference) |
 
 ### Typography (option C: condensed capitals with serif accents)
@@ -72,9 +72,10 @@ The section structure of the Home page follows davidabioyeministries.org. All te
 
 ### Navbar
 
-- Fixed to the top, black, full width with inner padding. The wordmark is on the left, the links (Home, About, Media, Shop, Events) are in the centre, and a white pill **Give** button is on the right.
-- It hides when scrolling down and reappears when scrolling up. The current page's link is marked.
-- **Mobile (below `md`):** a menu button opens a full-screen black overlay with large Anton links that stagger in. Focus is trapped inside it, Esc closes it, and it closes on navigation. The Give button appears inside the overlay.
+Redesigned at the client's request (2026-12-08) to follow the floating glass navbar of the reference site relixcore-portfolio.vercel.app:
+- A fixed, floating glass bar 12px from the top, 90% wide: a capsule on desktop, a rounded card below `lg`. Translucent black with a light blur, a thin white border and a soft inner glow. It stays in place while scrolling.
+- The wordmark is on the left, the links (Home, About, Media, Shop, Events) are centred as pills, and a dark pill **Give** button is on the right. The current page's pill is filled red; on hover or keyboard focus a red fill rises from the bottom of the pill.
+- **Mobile (below `lg`):** a menu icon opens a black drawer that slides in from the left over a dimmed, blurred page. It holds the wordmark, a close button, the links as pills (current page red) and a full-width Give button. Focus is trapped inside it, Esc or a click outside closes it, and it closes on navigation.
 - The Give button links to a placeholder (`#`) until a giving link is provided.
 
 ### Footer
@@ -99,7 +100,7 @@ The section structure of the Home page follows davidabioyeministries.org. All te
 Sections alternate between dark and light backgrounds.
 
 1. **Hero**, dark, full viewport
-   - Giant "REV. *Stella*" with a black-and-white portrait over it. With the final photos, the portrait is a cut-out PNG on a transparent background, giving the Kevin Spacey layering effect. Until then the placeholder sits in a masked frame.
+   - Giant "REV. *Stella*" with a portrait over it. With the final photos, the portrait is a cut-out PNG on a transparent background, giving the Kevin Spacey layering effect. Until then the placeholder sits in a masked frame.
    - A small "WELCOME TO THE MINISTRY OF" label and the tagline "Teaching the Word. Restoring hope. Raising a faithful generation."
    - Buttons: **Watch messages** (to `/media`) and **About Rev. Stella** (to `/about`).
    - A **Next event** card in the bottom-right corner, with a thumbnail, title and date, linking to `/events`. Its data comes from `getNextEvent()`. When there is no upcoming event, the card is not rendered.
@@ -126,14 +127,14 @@ Sections alternate between dark and light backgrounds.
    - A **Stay connected** card with an email field and a Subscribe button.
    - Behaviour: the email is checked for validity. An invalid address shows an inline error. A valid address shows an in-page confirmation. **Nothing is saved**, and the code marks this clearly as `TODO(stage 2)`.
 6. **Follow the ministry**, dark
-   - Black-and-white photo collage tiles around the edges and a heading.
+   - Photo collage tiles around the edges and a heading.
    - Social cards for Instagram, YouTube, Facebook, X and TikTok, with placeholder text `@handle` and links to `#`.
    - Motion: the collage tiles drift with parallax.
 7. **Footer**, as described in section 4.
 
 ## 6. About page
 
-1. **Hero**: a centred black-and-white portrait surrounded by a collage of 8–10 smaller ministry photos, with "REV. *Stella*" below. The collage tiles drift at different speeds as the page scrolls.
+1. **Hero**: a centred portrait surrounded by a collage of 8–10 smaller ministry photos, with "REV. *Stella*" below. The collage tiles drift at different speeds as the page scrolls.
 2. **Story**: a vertical side label "OUR PASTOR", a long-form bio (3–4 paragraphs), the signature, and a portrait in an offset frame.
 3. **Big quote**: one saying set across the full width in Anton, with an italic accent word, revealed line by line.
 4. **Ministry journey**: a vertical timeline of 5–6 milestones (year, title and one line each), using placeholders. Each milestone reveals as it enters.
@@ -144,7 +145,7 @@ Sections alternate between dark and light backgrounds.
 
 - They share a `PageHero` component: a giant title, a short intro, and an image.
   - **Media** uses angled photo strips, from the Mother's Day poster reference.
-  - **Shop** and **Events** use a single black-and-white image.
+  - **Shop** and **Events** use a single full-bleed image.
 - A designed **Coming soon** section sits below with a short line about what's coming and a link back Home. It's replaced with real content in Stage 2.
 - **404 page**: a giant "404" with an italic accent line and a link Home.
 

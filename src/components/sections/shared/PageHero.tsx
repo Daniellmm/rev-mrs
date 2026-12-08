@@ -3,7 +3,7 @@ import { Parallax } from "@/components/motion/Parallax";
 import { Reveal } from "@/components/motion/Reveal";
 import { SplitReveal } from "@/components/motion/SplitReveal";
 import { AccentHeading } from "@/components/ui/AccentHeading";
-import { BwImage } from "@/components/ui/BwImage";
+import { Photo } from "@/components/ui/Photo";
 import { Container } from "@/components/ui/Container";
 
 /** Angled slices, after the Mother's Day poster reference. */
@@ -33,7 +33,7 @@ export function PageHero({ intro, variant }: { intro: PageIntro; variant: "strip
       <section className="relative flex min-h-[85svh] items-end overflow-hidden bg-ink pb-16 pt-32 text-paper md:pb-24">
         <div className="absolute inset-0">
           <Parallax speed={0.4} className="absolute -inset-y-[12%] inset-x-0">
-            <BwImage asset={image} sizes="100vw" priority />
+            <Photo asset={image} sizes="100vw" priority />
           </Parallax>
           <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/60 to-ink/30" />
         </div>
@@ -57,7 +57,7 @@ export function PageHero({ intro, variant }: { intro: PageIntro; variant: "strip
             style={{ clipPath: STRIP_SHAPES[index] }}
           >
             <Parallax speed={index === 1 ? -0.5 : 0.5} className="absolute -inset-y-[10%] inset-x-0">
-              <BwImage asset={image} sizes="40vw" priority />
+              <Photo asset={image} sizes="40vw" priority />
             </Parallax>
           </div>
         ))}

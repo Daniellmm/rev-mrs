@@ -1,9 +1,10 @@
 @import "tailwindcss";
 
 @theme inline {
-  /* Colour: black and white only. Add a brand accent here later. */
+  /* Colour: black and white, with red as the highlight (navbar active and hover pills). */
   --color-ink: #0a0a0a;
   --color-paper: #fafafa;
+  --color-accent: #e41620;
 
   /* Fonts (variables set by next/font in layout.tsx) */
   --font-display: var(--font-anton), "Impact", sans-serif;
@@ -41,10 +42,6 @@ body {
 ::selection {
   background: var(--color-paper);
   color: var(--color-ink);
-}
-
-@utility photo-bw {
-  filter: grayscale(1) contrast(1.05);
 }
 
 /* Subtle paper grain for light sections (from the Mother's Day poster reference). */

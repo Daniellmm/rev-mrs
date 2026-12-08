@@ -4,7 +4,7 @@ import { Parallax } from "@/components/motion/Parallax";
 import { Reveal } from "@/components/motion/Reveal";
 import { SplitReveal } from "@/components/motion/SplitReveal";
 import { AccentHeading } from "@/components/ui/AccentHeading";
-import { BwImage } from "@/components/ui/BwImage";
+import { Photo } from "@/components/ui/Photo";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { SectionLabel } from "@/components/ui/SectionLabel";
@@ -55,7 +55,7 @@ export function MeetPastor({ meet }: { meet: HomeContent["meet"] }) {
           <div aria-hidden="true" className="absolute inset-0 translate-x-6 translate-y-6 border border-ink/40" />
           <div className="relative aspect-[4/5] overflow-hidden bg-neutral-200">
             <Parallax speed={0.3} className="absolute -inset-y-[8%] inset-x-0">
-              <BwImage asset={meet.portrait} sizes="(min-width: 1024px) 30vw, 90vw" />
+              <Photo asset={meet.portrait} sizes="(min-width: 1024px) 30vw, 90vw" />
             </Parallax>
           </div>
         </div>

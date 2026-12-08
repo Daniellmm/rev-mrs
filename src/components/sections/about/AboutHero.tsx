@@ -3,7 +3,7 @@ import { MaskReveal } from "@/components/motion/MaskReveal";
 import { Parallax } from "@/components/motion/Parallax";
 import { Reveal } from "@/components/motion/Reveal";
 import { SplitReveal } from "@/components/motion/SplitReveal";
-import { BwImage } from "@/components/ui/BwImage";
+import { Photo } from "@/components/ui/Photo";
 import { Container } from "@/components/ui/Container";
 
 /**
@@ -36,7 +36,7 @@ export function AboutHero({
         <div aria-hidden="true" className="grid grid-cols-2 gap-3 lg:hidden">
           {hero.collage.slice(0, 4).map((image) => (
             <div key={image.src} className="relative aspect-[4/3] overflow-hidden opacity-70">
-              <BwImage asset={{ ...image, alt: "" }} sizes="50vw" />
+              <Photo asset={{ ...image, alt: "" }} sizes="50vw" />
             </div>
           ))}
         </div>
@@ -48,7 +48,7 @@ export function AboutHero({
               <div key={image.src} className={`absolute ${DESKTOP_TILES[index].box}`}>
                 <Parallax speed={DESKTOP_TILES[index].speed} className="relative h-full w-full">
                   <div className="relative h-full w-full overflow-hidden opacity-70">
-                    <BwImage asset={{ ...image, alt: "" }} sizes="16vw" />
+                    <Photo asset={{ ...image, alt: "" }} sizes="16vw" />
                   </div>
                 </Parallax>
               </div>
@@ -56,7 +56,7 @@ export function AboutHero({
           </div>
           <div className="relative mx-auto aspect-[4/5] w-[78%] max-w-md lg:absolute lg:left-[35%] lg:top-0 lg:w-[30%] lg:max-w-none">
             <MaskReveal trigger="load" className="relative h-full w-full overflow-hidden bg-neutral-900">
-              <BwImage asset={hero.portrait} sizes="(min-width: 1024px) 30vw, 75vw" priority />
+              <Photo asset={hero.portrait} sizes="(min-width: 1024px) 30vw, 75vw" priority />
             </MaskReveal>
           </div>
         </div>

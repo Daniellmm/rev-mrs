@@ -2,7 +2,7 @@ import type { WordForToday as WordForTodayContent } from "@/content/types";
 import { Reveal } from "@/components/motion/Reveal";
 import { ScrubZoom } from "@/components/motion/ScrubZoom";
 import { SplitReveal } from "@/components/motion/SplitReveal";
-import { BwImage } from "@/components/ui/BwImage";
+import { Photo } from "@/components/ui/Photo";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { SectionLabel } from "@/components/ui/SectionLabel";
@@ -14,7 +14,7 @@ export function WordForToday({ word }: { word: WordForTodayContent }) {
   return (
     <section className="relative flex min-h-[90svh] items-center overflow-hidden bg-ink py-28 text-paper">
       <ScrubZoom className="absolute inset-0">
-        <BwImage asset={word.image} sizes="100vw" />
+        <Photo asset={word.image} sizes="100vw" />
       </ScrubZoom>
       <div className="absolute inset-0 bg-ink/70" />
 

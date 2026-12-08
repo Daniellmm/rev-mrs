@@ -1,6 +1,7 @@
 # Rev. Stella — ministry website
 
-A black-and-white personal ministry site for Rev. Stella: Home, About, Media, Shop and Events.
+A personal ministry site for Rev. Stella: Home, About, Media, Shop and Events. Black-and-white
+layouts with full-colour photos and a red highlight in the navbar.
 Built with Next.js 16 (App Router), Tailwind CSS 4, GSAP + ScrollTrigger and Lenis.
 
 This is **Stage 1**: the full design with placeholder content. A content dashboard (Sanity) comes in
@@ -42,7 +43,6 @@ Every photo in `public/images/placeholders/` is a stand-in of someone who is **n
 them must be replaced before launch. `CREDITS.md` in that folder lists where each one came from.
 
 - Replace a file with one of the **same name** and it appears everywhere that photo is used.
-- Colour photos are fine. The site shows every image in black and white.
 - Update the photo's `alt` text in the matching `src/content/` file so it describes the new picture.
 - For the Home hero (`hero-portrait`), a cut-out PNG with a transparent background gives the best
   result. A PNG has a different extension, so also change its `src` in `src/content/home.ts` to `.png`.
