@@ -15,7 +15,7 @@ export const pageIntros: Record<PlaceholderPage, PageIntro> = {
   shop: {
     title: [{ text: "Books & " }, { text: "resources", accent: true }],
     intro: "Books and teaching resources to help you grow in faith, prayer and purpose.",
-    images: [{ src: "/images/placeholders/shop-hero.jpg", alt: "An open Bible and notebook on a wooden table" }],
+    images: [{ src: "/images/placeholders/shop-hero.jpg", alt: "An open Bible resting on a stone at the edge of a forest" }],
     comingSoon: "The bookshop is being prepared. New titles and resources will appear here soon.",
   },
   events: {
