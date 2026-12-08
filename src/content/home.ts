@@ -6,7 +6,7 @@ export const homeContent: HomeContent = {
   hero: {
     label: "WELCOME TO THE MINISTRY OF",
     tagline: "Teaching the Word. Restoring hope. Raising a faithful generation.",
-    portrait: { src: "/images/placeholders/hero-cutout.png", alt: "Portrait of Rev. Stellamaris Ajetomobi" },
+    portrait: { src: "/images/rev/hero-cutout.png", alt: "Rev. Stellamaris Ajetomobi preaching into a microphone" },
     primaryCta: { label: "Watch messages", href: "/media" },
     secondaryCta: { label: "About Rev. Stella", href: "/about" },
   },
@@ -24,7 +24,7 @@ export const homeContent: HomeContent = {
       { value: 20, suffix: "+", label: "Nations reached" },
       { value: 1994, suffix: "", label: "Ordained" },
     ],
-    portrait: { src: "/images/placeholders/meet-portrait.jpg", alt: "Rev. Stella smiling warmly" },
+    portrait: { src: "/images/rev/meet-portrait.jpg", alt: "Rev. Stella smiling warmly, in a green dress and hat" },
     cta: { label: "Learn more about Rev. Stella", href: "/about" },
   },
   teachings: {

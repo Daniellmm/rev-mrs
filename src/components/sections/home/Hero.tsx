@@ -57,7 +57,7 @@ export function Hero({
         </div>
 
         {/* Cut-out portrait: in flow under the name on mobile, rising from the bottom edge on desktop; its lower part fades into the black so the copy over it stays readable. */}
-        <div className="relative z-10 mx-auto -mt-[26vw] aspect-[1200/1295] w-[min(94%,32rem)] [mask-image:linear-gradient(to_bottom,black_72%,transparent)] lg:absolute lg:bottom-0 lg:left-1/2 lg:mt-0 lg:h-[min(88svh,64rem)] lg:w-auto lg:-translate-x-[36%]">
+        <div className="relative z-10 mx-auto -mt-[26vw] aspect-[1024/1058] w-[min(94%,32rem)] [mask-image:linear-gradient(to_bottom,black_72%,transparent)] lg:absolute lg:bottom-0 lg:left-4/5 lg:mt-0 lg:h-[min(98svh,74rem)] lg:w-auto lg:-translate-x-[36%]">
           <Parallax speed={0.6} className="absolute inset-0">
             <MaskReveal trigger="load" className="relative h-full w-full">
               <Photo asset={hero.portrait} fit="contain" sizes="(min-width: 1024px) 60vw, 94vw" priority />

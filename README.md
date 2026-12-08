@@ -37,6 +37,36 @@ All text and image paths live in `src/content/`. Pages read them only through
 
 Run `npm test` after editing. It checks that every image path exists and that every image has alt text.
 
+## Photos of Rev. Stella
+
+Her own photos are in `public/images/rev/`, cropped from event photos with the event graphics cut off:
+the Home hero cut-out, the Home "Meet" portrait, and the About page's header and story portraits.
+
+- `hero-cutout.png` is a portrait with the background removed (transparent PNG), made with macOS's
+  built-in person segmentation (Vision). Where her arm ran off the photo's edge, that edge fades out.
+  The name letters that cross her are drawn as outlines automatically.
+- If the cut-out's width or height changes, update `aspect-[1024/1058]` in
+  `src/components/sections/home/Hero.tsx` to match.
+
+### Making a new cut-out or portrait
+
+The scripts in `scripts/photos/` run on a Mac (macOS 12 or later, with Xcode's command line tools for
+`swift`). Nothing is uploaded. Positions and sizes are in pixels, measured from the photo's top-left corner.
+
+```sh
+# 1. Crop off anything that isn't her, such as event graphics: x y width height
+swift scripts/photos/crop.swift photo.jpg /tmp/1.png 0 0 1024 1125
+# 2. Remove the background; /tmp/preview.jpg shows the result on red, to check the edges
+swift scripts/photos/cutout.swift /tmp/1.png /tmp/2.png /tmp/preview.jpg
+# 3. Only if her arm or shoulder runs off the right edge: fade that edge out over 110px
+swift scripts/photos/fade-right.swift /tmp/2.png /tmp/3.png 110
+# 4. Trim the empty space above her head, then save it where the site looks for it
+swift scripts/photos/crop-top.swift /tmp/3.png public/images/rev/hero-cutout.png
+```
+
+For a regular portrait, step 1 alone is enough, saved as a `.jpg` in 4:5 proportions (width ÷ height = 0.8):
+`swift scripts/photos/crop.swift photo.jpg public/images/rev/meet-portrait.jpg 40 0 920 1150`.
+
 ## Replacing placeholder photos
 
 Every photo in `public/images/placeholders/` is a stand-in of someone who is **not** Rev. Stella. All of
@@ -44,10 +74,6 @@ them must be replaced before launch. `CREDITS.md` in that folder lists where eac
 
 - Replace a file with one of the **same name** and it appears everywhere that photo is used.
 - Update the photo's `alt` text in the matching `src/content/` file so it describes the new picture.
-- The Home hero uses `hero-cutout.png`: a portrait with the background removed (transparent PNG).
-  It was cut out of `hero-portrait.jpg` with macOS's built-in person segmentation (Vision). Replace it
-  with a cut-out of the real portrait, keeping the same name; the name letters that cross her are drawn
-  as outlines automatically.
 
 ## Not wired up yet
 

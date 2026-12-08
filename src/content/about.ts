@@ -4,7 +4,7 @@ import { collage } from "./collage";
 
 export const aboutContent: AboutContent = {
   hero: {
-    portrait: { src: "/images/placeholders/about-portrait.jpg", alt: "Portrait of Rev. Stella" },
+    portrait: { src: "/images/rev/about-portrait.jpg", alt: "Rev. Stella seated, in a brown beaded dress and hat" },
     collage,
     line: "A life poured out for the Word, the family and the nations.",
   },
@@ -17,7 +17,7 @@ export const aboutContent: AboutContent = {
       "Known for warmth as much as for depth, Rev. Stella has spent decades mentoring women, strengthening families and raising young leaders who carry the same fire.",
       "Today the ministry continues through teaching series, books, conferences and a growing family of believers who gather, online and in person, to grow in grace together.",
     ],
-    portrait: { src: "/images/placeholders/story-portrait.jpg", alt: "Portrait of Rev. Stella" },
+    portrait: { src: "/images/rev/story-portrait.jpg", alt: "Rev. Stella dancing in worship" },
   },
   quote: [
     { text: "The Word you keep in the quiet will keep you in the " },
