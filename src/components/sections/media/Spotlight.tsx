@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FocusEvent, type KeyboardEvent, type MouseEvent, type PointerEvent } from "react";
+import { useAudioPlayer } from "@/components/audio/AudioPlayerProvider";
 import { PlayIcon } from "@/components/audio/icons";
 import { MediaImage } from "@/components/media/MediaImage";
 import { useVideoPlayer } from "@/components/media/VideoPlayerProvider";
@@ -10,10 +11,11 @@ import { Container } from "@/components/ui/Container";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { channelLinks, mediaContent } from "@/content/media";
 import type { Video } from "@/content/types";
-import { wrapIndex } from "@/lib/carousel";
+import { advanceFrom, wrapIndex } from "@/lib/carousel";
 import { formatDate } from "@/lib/format";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { MOTION_OK } from "@/lib/motion";
+import { PREVIEW_DELAY_MS, PREVIEW_MS, SpotlightPreview, usePreviewAllowed } from "./SpotlightPreview";
 
 const SLIDE_MS = 8000;
 const SWIPE_PX = 50;
@@ -55,28 +57,62 @@ const SLIDE_SHAPE = "aspect-[4/5] sm:aspect-video";
 
 /**
  * The newest messages, one large slide at a time with its neighbours peeking (Apple TV-style).
- * Advances every 8 s, pausing on hover, focus, when out of view, when the tab is hidden, while
- * a video is open, or when the visitor pauses it; not at all under reduced motion.
+ * On large screens the active slide plays a muted preview; it advances after the preview, or
+ * every 8 s where previews don't run. Advancing waits while the pointer or focus is in the
+ * carousel; everything (preview included) stops when it is out of view, the tab is hidden, a
+ * video is open, or the visitor pauses it. Nothing advances under reduced motion.
  */
 export function Spotlight({ slides }: { slides: Video[] }) {
   const { openMessage, isOpen: videoOpen } = useVideoPlayer();
+  const { pause: pauseAudio } = useAudioPlayer();
+  const previewAllowed = usePreviewAllowed();
   const sectionRef = useRef<HTMLElement>(null);
   const slideRefs = useRef<(HTMLDivElement | null)[]>([]);
   const placed = useRef(false);
   const drag = useRef<{ x: number; id: number } | null>(null);
   const dragged = useRef(false);
+  /** A preview ended while the pointer or focus held the carousel: advance once released. */
+  const pendingAdvance = useRef(false);
   const [active, setActive] = useState(0);
   const [hovered, setHovered] = useState(false);
   const [focusedIn, setFocusedIn] = useState(false);
   const [inView, setInView] = useState(true);
   const [tabHidden, setTabHidden] = useState(false);
   const [userPaused, setUserPaused] = useState(false);
+  const [muted, setMuted] = useState(true);
+  const [previewPlaying, setPreviewPlaying] = useState(false);
   const total = slides.length;
   const controls = total > 1;
-  const paused = hovered || focusedIn || !inView || tabHidden || userPaused || videoOpen;
+  const held = hovered || focusedIn;
+  const stopped = !inView || tabHidden || userPaused || videoOpen;
+  const paused = held || stopped;
+  const slideMs = previewAllowed ? PREVIEW_DELAY_MS + PREVIEW_MS : SLIDE_MS;
 
-  const go = (step: number) => setActive((current) => wrapIndex(current + step, total));
-  const goTo = (index: number) => setActive(wrapIndex(index, total));
+  const go = (step: number) => {
+    pendingAdvance.current = false;
+    setActive((current) => wrapIndex(current + step, total));
+  };
+  const goTo = (index: number) => {
+    pendingAdvance.current = false;
+    setActive(wrapIndex(index, total));
+  };
+  /** Timed advance off slide `from`: the dash and the preview may both fire for one slide. */
+  const autoAdvance = (from: number) => {
+    pendingAdvance.current = false;
+    setActive((current) => advanceFrom(current, from, total));
+  };
+  const onPreviewEnded = () => {
+    if (!controls) return;
+    if (held) pendingAdvance.current = true;
+    else autoAdvance(active);
+  };
+  const release = () => {
+    if (pendingAdvance.current) autoAdvance(active);
+  };
+  const toggleSound = () => {
+    if (muted) pauseAudio();
+    setMuted(!muted);
+  };
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -120,7 +156,9 @@ export function Spotlight({ slides }: { slides: Video[] }) {
     go(event.key === "ArrowRight" ? 1 : -1);
   };
   const onBlur = (event: FocusEvent<HTMLElement>) => {
-    if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocusedIn(false);
+    if (event.currentTarget.contains(event.relatedTarget as Node | null)) return;
+    setFocusedIn(false);
+    if (!hovered) release();
   };
   const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
     if (!controls || (event.pointerType === "mouse" && event.button !== 0)) return;
@@ -153,7 +191,10 @@ export function Spotlight({ slides }: { slides: Video[] }) {
       onFocus={() => setFocusedIn(true)}
       onBlur={onBlur}
       onPointerEnter={() => setHovered(true)}
-      onPointerLeave={() => setHovered(false)}
+      onPointerLeave={() => {
+        setHovered(false);
+        if (!focusedIn) release();
+      }}
       className="overflow-x-clip pt-28 lg:pt-32"
     >
       <Container>
@@ -194,6 +235,14 @@ export function Spotlight({ slides }: { slides: Video[] }) {
                 className={`absolute inset-x-0 top-0 mx-auto w-(--slide-w) overflow-hidden rounded-[18px] bg-neutral-900 ${SLIDE_SHAPE}`}
               >
                 <MediaImage asset={video.frame} sizes="(min-width: 1024px) 72vw, 100vw" priority={index === 0} />
+                <SpotlightPreview
+                  video={video}
+                  active={isActive && !videoOpen}
+                  paused={stopped}
+                  muted={muted}
+                  onEnded={onPreviewEnded}
+                  onPlayingChange={setPreviewPlaying}
+                />
                 <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
                 <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-black/45 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-5 sm:p-8 lg:max-w-[75%] lg:p-12">
@@ -214,6 +263,16 @@ export function Spotlight({ slides }: { slides: Video[] }) {
                     Watch now
                   </button>
                 </div>
+                {isActive && previewPlaying && (
+                  <button
+                    type="button"
+                    aria-label={muted ? "Turn preview sound on" : "Turn preview sound off"}
+                    onClick={toggleSound}
+                    className={`${GLASS} absolute bottom-5 right-5 sm:bottom-8 sm:right-8 lg:bottom-12 lg:right-12`}
+                  >
+                    <SoundIcon on={!muted} />
+                  </button>
+                )}
               </div>
             );
           })}
@@ -265,8 +324,8 @@ export function Spotlight({ slides }: { slides: Video[] }) {
                     >
                       {isActive && (
                         <span
-                          onAnimationEnd={() => go(1)}
-                          style={{ animationDuration: `${SLIDE_MS}ms`, animationPlayState: paused ? "paused" : "running" }}
+                          onAnimationEnd={() => autoAdvance(active)}
+                          style={{ animationDuration: `${slideMs}ms`, animationPlayState: paused ? "paused" : "running" }}
                           className="absolute inset-0 origin-left bg-paper motion-safe:animate-[spotlight-fill_8000ms_linear_forwards]"
                         />
                       )}
@@ -287,6 +346,22 @@ export function Spotlight({ slides }: { slides: Video[] }) {
         )}
       </Container>
     </section>
+  );
+}
+
+function SoundIcon({ on }: { on: boolean }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4Z" fill="currentColor" stroke="none" />
+      {on ? (
+        <>
+          <path d="M15.5 9a4 4 0 0 1 0 6" />
+          <path d="M18 6.5a7.5 7.5 0 0 1 0 11" />
+        </>
+      ) : (
+        <path d="m16 9.5 5 5m0-5-5 5" />
+      )}
+    </svg>
   );
 }
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatCounter, stepIndex, wrapIndex } from "./carousel";
+import { advanceFrom, formatCounter, stepIndex, wrapIndex } from "./carousel";
 
 describe("wrapIndex", () => {
   it("wraps one step before the start to the last slide", () => {
@@ -44,5 +44,19 @@ describe("stepIndex", () => {
 
   it("returns 0 for an empty list", () => {
     expect(stepIndex(0, 1, 0)).toBe(0);
+  });
+});
+
+describe("advanceFrom", () => {
+  it("moves to the next slide when still on the slide it was timed for", () => {
+    expect(advanceFrom(2, 2, 5)).toBe(3);
+  });
+
+  it("wraps from the last slide to the first", () => {
+    expect(advanceFrom(4, 4, 5)).toBe(0);
+  });
+
+  it("does nothing when the slide has already changed (a second timer for the same slide)", () => {
+    expect(advanceFrom(3, 2, 5)).toBe(3);
   });
 });
