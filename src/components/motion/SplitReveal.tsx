@@ -35,6 +35,8 @@ export function SplitReveal({
           mask: "lines",
           autoSplit: true,
           onSplit(self) {
+            // Line masks clip overflow; pad them so descenders (italic "y", "g") aren't cut off.
+            gsap.set(self.masks, { paddingBottom: "0.14em", marginBottom: "-0.14em" });
             return gsap.from(by === "chars" ? self.chars : self.lines, {
               yPercent: 110,
               duration: by === "chars" ? 0.9 : 1.1,
