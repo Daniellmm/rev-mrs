@@ -1,14 +1,14 @@
 import { MediaImage } from "@/components/media/MediaImage";
+import { PlayVideoLink } from "@/components/media/PlayVideoLink";
 import type { Video } from "@/content/types";
 import { formatViews } from "@/lib/format";
-import { watchUrl } from "@/lib/media";
 
 /** A Short: a rounded portrait cover with the title and views on a bottom gradient. */
 export function ShortCard({ video }: { video: Video }) {
   return (
     <li className="w-[170px] shrink-0 snap-start">
-      <a
-        href={watchUrl(video)}
+      <PlayVideoLink
+        video={video}
         className="group relative block aspect-[9/16] overflow-hidden rounded-[14px] bg-neutral-900 shadow-[0_10px_30px_rgba(0,0,0,0.45)] transition-transform duration-500 ease-out motion-safe:hover:-translate-y-1"
       >
         <MediaImage
@@ -21,7 +21,7 @@ export function ShortCard({ video }: { video: Video }) {
           <span className="line-clamp-3 font-sans text-[13px] font-semibold leading-snug text-paper">{video.title}</span>
           <span className="mt-1 block font-sans text-xs text-paper/70">{formatViews(video.views)}</span>
         </span>
-      </a>
+      </PlayVideoLink>
     </li>
   );
 }

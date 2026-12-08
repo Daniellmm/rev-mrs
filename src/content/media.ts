@@ -19,6 +19,7 @@ export const mediaContent = {
   labels: { latest: "LATEST MESSAGE", message: "MESSAGE" },
   rails: { continue: "Continue listening", messages: "Messages", shorts: "Shorts", listen: "Listen" },
   seeAll: "See all on YouTube",
+  watch: "Watch on YouTube",
   fallback: {
     heading: [{ text: "Watch Rev. Stella on " }, { text: "YouTube", accent: true }] satisfies RichHeading,
     cta: "Open the channel",

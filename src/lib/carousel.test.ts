@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatCounter, wrapIndex } from "./carousel";
+import { formatCounter, stepIndex, wrapIndex } from "./carousel";
 
 describe("wrapIndex", () => {
   it("wraps one step before the start to the last slide", () => {
@@ -26,5 +26,23 @@ describe("formatCounter", () => {
 
   it("pads both sides independently", () => {
     expect(formatCounter(4, 12)).toBe("05 / 12");
+  });
+});
+
+describe("stepIndex", () => {
+  it("stays on the first item when stepping back from it", () => {
+    expect(stepIndex(0, -1, 15)).toBe(0);
+  });
+
+  it("stays on the last item when stepping forward from it", () => {
+    expect(stepIndex(14, 1, 15)).toBe(14);
+  });
+
+  it("moves one step inside the range", () => {
+    expect(stepIndex(3, 1, 15)).toBe(4);
+  });
+
+  it("returns 0 for an empty list", () => {
+    expect(stepIndex(0, 1, 0)).toBe(0);
   });
 });

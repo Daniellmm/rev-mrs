@@ -160,6 +160,7 @@ export function NowPlayingSheet({ returnFocusTo }: { returnFocusTo: RefObject<HT
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
+        data-lenis-prevent
         className="fixed inset-x-0 bottom-0 z-[80] mx-auto flex max-h-svh w-full max-w-[560px] flex-col overflow-y-auto overscroll-contain rounded-t-[28px] border border-b-0 border-paper/10 bg-neutral-950 px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-paper shadow-[0_-24px_80px_rgba(0,0,0,0.7)] sm:px-10"
       >
         <div

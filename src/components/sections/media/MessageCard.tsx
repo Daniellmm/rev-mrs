@@ -1,14 +1,14 @@
 import { MediaImage } from "@/components/media/MediaImage";
+import { PlayVideoLink } from "@/components/media/PlayVideoLink";
 import type { Video } from "@/content/types";
 import { formatDate, formatViews } from "@/lib/format";
-import { watchUrl } from "@/lib/media";
 
 /** A full-length message: its designed thumbnail, with the title, date and views underneath. */
 export function MessageCard({ video }: { video: Video }) {
   return (
     <li className="w-[78vw] shrink-0 snap-start sm:w-[330px]">
-      <a href={watchUrl(video)} className="group block rounded-xl">
-        <div className="relative aspect-video overflow-hidden rounded-xl bg-neutral-900 shadow-[0_10px_30px_rgba(0,0,0,0.45)] transition-transform duration-500 ease-out motion-safe:group-hover:-translate-y-1">
+      <PlayVideoLink video={video} className="group block rounded-xl">
+        <div data-video-frame className="relative aspect-video overflow-hidden rounded-xl bg-neutral-900 shadow-[0_10px_30px_rgba(0,0,0,0.45)] transition-transform duration-500 ease-out motion-safe:group-hover:-translate-y-1">
           <MediaImage
             asset={{ src: video.thumbnail, alt: "" }}
             sizes="(min-width: 640px) 330px, 78vw"
@@ -19,7 +19,7 @@ export function MessageCard({ video }: { video: Video }) {
         <p className="mt-1 font-sans text-[13px] text-paper/55">
           {formatDate(video.publishedAt)} · {formatViews(video.views)}
         </p>
-      </a>
+      </PlayVideoLink>
     </li>
   );
 }

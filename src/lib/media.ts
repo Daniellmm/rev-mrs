@@ -61,9 +61,4 @@ export async function getAudioMessages(): Promise<AudioMessage[]> {
   return audioMessages;
 }
 
-/** The video's page on YouTube. */
-export function watchUrl(video: Video): string {
-  return video.kind === "short"
-    ? `https://www.youtube.com/shorts/${video.id}`
-    : `https://www.youtube.com/watch?v=${video.id}`;
-}
+export { watchUrl } from "./youtube/links";

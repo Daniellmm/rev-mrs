@@ -8,3 +8,9 @@ export function formatCounter(index: number, length: number): string {
   const pad = (n: number) => String(n).padStart(2, "0");
   return `${pad(index + 1)} / ${pad(length)}`;
 }
+
+/** Steps an index by `delta`, stopping at the first and last items (no wrap). 0 for an empty list. */
+export function stepIndex(index: number, delta: number, length: number): number {
+  if (length <= 0) return 0;
+  return Math.min(Math.max(index + delta, 0), length - 1);
+}

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { VideoPlayerProvider } from "@/components/media/VideoPlayerProvider";
 import { AudioCard } from "@/components/sections/media/AudioCard";
 import { ContinueListening } from "@/components/sections/media/ContinueListening";
 import { MessageCard } from "@/components/sections/media/MessageCard";
@@ -18,35 +19,37 @@ export default async function MediaPage() {
     <div className="bg-ink text-paper">
       <h1 className="sr-only">{mediaContent.title}</h1>
 
-      {/* The spotlight carousel goes here. */}
-      <div className="pt-28 lg:pt-32" />
+      <VideoPlayerProvider messages={library.messages} shorts={library.shorts}>
+        {/* The spotlight carousel goes here. */}
+        <div className="pt-28 lg:pt-32" />
 
-      <div className="flex flex-col gap-14 md:gap-20">
-        <ContinueListening />
-        {library.messages.length > 0 && (
-          <Rail id="messages" title={rails.messages} action={{ label: seeAll, href: channelLinks.videos }}>
-            {library.messages.map((video) => (
-              <MessageCard key={video.id} video={video} />
-            ))}
-          </Rail>
-        )}
-        {library.shorts.length > 0 && (
-          <Rail id="shorts" title={rails.shorts} action={{ label: seeAll, href: channelLinks.shorts }}>
-            {library.shorts.map((video) => (
-              <ShortCard key={video.id} video={video} />
-            ))}
-          </Rail>
-        )}
-        {library.audio.length > 0 && (
-          <Rail id="listen" title={rails.listen}>
-            {library.audio.map((track) => (
-              <AudioCard key={track.id} track={track} queue={library.audio} />
-            ))}
-          </Rail>
-        )}
-      </div>
+        <div className="flex flex-col gap-14 md:gap-20">
+          <ContinueListening />
+          {library.messages.length > 0 && (
+            <Rail id="messages" title={rails.messages} action={{ label: seeAll, href: channelLinks.videos }}>
+              {library.messages.map((video) => (
+                <MessageCard key={video.id} video={video} />
+              ))}
+            </Rail>
+          )}
+          {library.shorts.length > 0 && (
+            <Rail id="shorts" title={rails.shorts} action={{ label: seeAll, href: channelLinks.shorts }}>
+              {library.shorts.map((video) => (
+                <ShortCard key={video.id} video={video} />
+              ))}
+            </Rail>
+          )}
+          {library.audio.length > 0 && (
+            <Rail id="listen" title={rails.listen}>
+              {library.audio.map((track) => (
+                <AudioCard key={track.id} track={track} queue={library.audio} />
+              ))}
+            </Rail>
+          )}
+        </div>
 
-      <SubscribeBand />
+        <SubscribeBand />
+      </VideoPlayerProvider>
     </div>
   );
 }
