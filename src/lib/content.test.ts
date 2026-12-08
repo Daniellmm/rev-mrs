@@ -53,9 +53,10 @@ describe("content getters", () => {
     expect(intro.images.length).toBeGreaterThanOrEqual(3);
   });
 
-  it("social links cover the five platforms and are placeholders", async () => {
+  it("social links cover the five platforms, each a real https URL", async () => {
     const links = await getSocialLinks();
     expect(links.map((l) => l.platform)).toEqual(["instagram", "youtube", "facebook", "x", "tiktok"]);
-    expect(links.every((l) => l.href === "#")).toBe(true);
+    for (const link of links) expect(() => new URL(link.href)).not.toThrow();
+    expect(links.every((l) => l.href.startsWith("https://") && !/\s/.test(l.href))).toBe(true);
   });
 });

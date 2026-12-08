@@ -23,10 +23,11 @@ export const siteSettings: SiteSettings = {
   footerLine: "Stay inspired. A fresh word for every season, wherever you are.",
 };
 
+/** From https://linktr.ee/stellaajetomobi, plus the YouTube channel supplied separately. */
 export const socialLinks: SocialLink[] = [
-  { platform: "instagram", label: "Instagram", handle: "@handle", href: "#" },
-  { platform: "youtube", label: "YouTube", handle: "@handle", href: "#" },
-  { platform: "facebook", label: "Facebook", handle: "@handle", href: "#" },
-  { platform: "x", label: "X", handle: "@handle", href: "#" },
-  { platform: "tiktok", label: "TikTok", handle: "@handle", href: "#" },
+  { platform: "instagram", label: "Instagram", handle: "@stella.ajetomobi", href: "https://www.instagram.com/stella.ajetomobi" },
+  { platform: "youtube", label: "YouTube", handle: "@stellaajetomobi", href: "https://www.youtube.com/@stellaajetomobi" },
+  { platform: "facebook", label: "Facebook", handle: "Stella Ajetomobi", href: "https://www.facebook.com/Stella%20Ajetomobi" },
+  { platform: "x", label: "X", handle: "@stellaajetomobi", href: "https://x.com/stellaajetomobi" },
+  { platform: "tiktok", label: "TikTok", handle: "@stellaajetomobi", href: "https://www.tiktok.com/@stellaajetomobi" },
 ];

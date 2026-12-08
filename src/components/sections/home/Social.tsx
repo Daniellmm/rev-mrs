@@ -11,11 +11,11 @@ import { SocialIcon } from "@/components/ui/SocialIcon";
 /** Collage tiles around the edges (memorial poster reference). Tiles 3–6 only show from `md`. */
 const TILES = [
   { box: "left-[3%] top-[6%] w-[30%] md:w-[15%] aspect-[3/4]", speed: -0.6 },
+  { box: "right-[3%] bottom-[4%] hidden md:block w-[14%] aspect-[3/4]", speed: -0.4 },
+  { box: "right-[1%] top-[30%] hidden lg:block w-[10%] aspect-[4/5]", speed: -0.5 },
   { box: "right-[4%] top-[3%] w-[26%] md:w-[13%] aspect-square", speed: 0.5 },
   { box: "left-[4%] bottom-[6%] hidden md:block w-[12%] aspect-[4/5]", speed: 0.4 },
-  { box: "right-[3%] bottom-[4%] hidden md:block w-[14%] aspect-[3/4]", speed: -0.4 },
   { box: "left-[1%] top-[44%] hidden lg:block w-[9%] aspect-square", speed: 0.6 },
-  { box: "right-[1%] top-[30%] hidden lg:block w-[10%] aspect-[4/5]", speed: -0.5 },
 ];
 
 export function Social({ social, links }: { social: HomeContent["social"]; links: SocialLink[] }) {
@@ -49,7 +49,9 @@ export function Social({ social, links }: { social: HomeContent["social"]; links
             <a
               key={link.platform}
               href={link.href}
-              aria-label={`${link.label} (link coming soon)`}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${link.label}, ${link.handle} (opens in a new tab)`}
               className="group flex w-full items-center sm:w-[calc(50%-0.375rem)] lg:w-[calc((100%-1.5rem)/3)] gap-4 rounded-sm border border-paper/15 bg-ink/80 p-5 backdrop-blur-sm transition-colors hover:border-paper/60"
             >
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-paper/25">

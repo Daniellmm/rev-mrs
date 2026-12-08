@@ -64,9 +64,15 @@ export async function Footer() {
             <ul className="mt-5 space-y-3">
               {socials.map((social) => (
                 <li key={social.platform}>
-                  <a href={social.href} className={`${linkClass} inline-flex items-center gap-3`}>
+                  <a
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`${linkClass} inline-flex items-center gap-3`}
+                  >
                     <SocialIcon platform={social.platform} className="h-4 w-4" />
                     {social.label}
+                    <span className="sr-only"> (opens in a new tab)</span>
                   </a>
                 </li>
               ))}
