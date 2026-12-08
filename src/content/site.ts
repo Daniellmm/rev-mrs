@@ -1,0 +1,31 @@
+// PLACEHOLDER CONTENT: replace with the client's real details
+import type { SiteSettings, SocialLink } from "./types";
+
+export const siteSettings: SiteSettings = {
+  wordmark: { caps: "REV.", accent: "Stella" },
+  description:
+    "The ministry of Rev. Stella: teaching the Word, restoring hope and raising a faithful generation through messages, books and gatherings.",
+  timeZone: "Africa/Lagos",
+  nav: [
+    { label: "Home", href: "/" },
+    { label: "About", href: "/about" },
+    { label: "Media", href: "/media" },
+    { label: "Shop", href: "/shop" },
+    { label: "Events", href: "/events" },
+  ],
+  give: { label: "Give", href: "#" },
+  contact: { phone: "+234 000 000 0000", email: "hello@example.com" },
+  scripture: {
+    text: "Arise, shine; for thy light is come, and the glory of the LORD is risen upon thee.",
+    reference: "Isaiah 60:1",
+  },
+  footerLine: "Stay inspired. A fresh word for every season, wherever you are.",
+};
+
+export const socialLinks: SocialLink[] = [
+  { platform: "instagram", label: "Instagram", handle: "@handle", href: "#" },
+  { platform: "youtube", label: "YouTube", handle: "@handle", href: "#" },
+  { platform: "facebook", label: "Facebook", handle: "@handle", href: "#" },
+  { platform: "x", label: "X", handle: "@handle", href: "#" },
+  { platform: "tiktok", label: "TikTok", handle: "@handle", href: "#" },
+];

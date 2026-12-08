@@ -1,0 +1,52 @@
+// PLACEHOLDER CONTENT: replace with the client's real details
+import type { Teaching, TeachingKind } from "./types";
+
+export const TEACHING_HREF: Record<TeachingKind, string> = {
+  "video-series": "/media",
+  book: "/shop",
+};
+
+export const teachings: Teaching[] = [
+  {
+    id: "rooted-in-grace",
+    kind: "video-series",
+    title: "Rooted in Grace",
+    blurb: "A seven-part series on standing firm in every season",
+    image: { src: "/images/placeholders/teaching-video-01.jpg", alt: "A minister speaking from the pulpit" },
+  },
+  {
+    id: "the-praying-woman",
+    kind: "book",
+    title: "The Praying Woman",
+    blurb: "Building an unshakeable life of prayer",
+    image: { src: "/images/placeholders/book-01.jpg", alt: "An open book resting on a table" },
+  },
+  {
+    id: "seasons-of-the-soul",
+    kind: "video-series",
+    title: "Seasons of the Soul",
+    blurb: "Finding God's purpose in waiting, growing and harvest",
+    image: { src: "/images/placeholders/teaching-video-02.jpg", alt: "A congregation lifting hands in worship" },
+  },
+  {
+    id: "wells-of-wisdom",
+    kind: "book",
+    title: "Wells of Wisdom",
+    blurb: "Daily insight from Proverbs for family and work",
+    image: { src: "/images/placeholders/book-02.jpg", alt: "A stack of books beside a window" },
+  },
+  {
+    id: "daughters-of-zion",
+    kind: "video-series",
+    title: "Daughters of Zion",
+    blurb: "Messages from the annual women's conference",
+    image: { src: "/images/placeholders/teaching-video-03.jpg", alt: "A woman praying with eyes closed" },
+  },
+  {
+    id: "a-house-built-on-the-word",
+    kind: "book",
+    title: "A House Built on the Word",
+    blurb: "Raising a home that honours God",
+    image: { src: "/images/placeholders/book-03.jpg", alt: "An open Bible with a pen and notebook" },
+  },
+];

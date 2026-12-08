@@ -1,0 +1,48 @@
+/**
+ * The only way pages and sections read content.
+ * Stage 2 replaces these bodies with Sanity queries; the signatures stay the same.
+ */
+import { aboutContent } from "@/content/about";
+import { wordForToday } from "@/content/events";
+import { homeContent } from "@/content/home";
+import { pageIntros } from "@/content/pages";
+import { siteSettings, socialLinks } from "@/content/site";
+import { teachings } from "@/content/teachings";
+import type {
+  AboutContent,
+  HomeContent,
+  PageIntro,
+  PlaceholderPage,
+  SiteSettings,
+  SocialLink,
+  Teaching,
+  WordForToday,
+} from "@/content/types";
+
+export async function getSiteSettings(): Promise<SiteSettings> {
+  return siteSettings;
+}
+
+export async function getSocialLinks(): Promise<SocialLink[]> {
+  return socialLinks;
+}
+
+export async function getHomeContent(): Promise<HomeContent> {
+  return homeContent;
+}
+
+export async function getAboutContent(): Promise<AboutContent> {
+  return aboutContent;
+}
+
+export async function getTeachings(): Promise<Teaching[]> {
+  return teachings;
+}
+
+export async function getWordForToday(): Promise<WordForToday> {
+  return wordForToday;
+}
+
+export async function getPageIntro(page: PlaceholderPage): Promise<PageIntro> {
+  return pageIntros[page];
+}
