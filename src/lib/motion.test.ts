@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { REVEAL_START, splitAria } from "./motion";
+import { REVEAL_START, splitAria, startsInView } from "./motion";
 
 describe("REVEAL_START", () => {
   // Content near the end of a short page (the footer wordmark at 768px) can never
@@ -23,5 +23,17 @@ describe("splitAria", () => {
     expect(splitAria("P")).toBe("none");
     expect(splitAria("DIV")).toBe("none");
     expect(splitAria("HR")).toBe("none");
+  });
+});
+
+describe("startsInView", () => {
+  // clamp() pins the start of anything already in view on load to scroll 0, where the trigger
+  // never fires until the visitor scrolls. Those reveals must play straight away instead.
+  it("is true for an element whose top is above the 85% line", () => {
+    expect(startsInView(500, 900)).toBe(true);
+  });
+  it("is false for an element at or below the 85% line", () => {
+    expect(startsInView(765, 900)).toBe(false);
+    expect(startsInView(2000, 900)).toBe(false);
   });
 });

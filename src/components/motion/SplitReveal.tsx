@@ -2,7 +2,7 @@
 
 import { useRef, type ReactNode } from "react";
 import { gsap, SplitText, useGSAP } from "@/lib/gsap";
-import { MOTION_OK, REVEAL_START, splitAria } from "@/lib/motion";
+import { MOTION_OK, REVEAL_START, splitAria, startsInView } from "@/lib/motion";
 
 /**
  * Splits text into masked lines (or characters) that rise into place.
@@ -45,7 +45,9 @@ export function SplitReveal({
               ease: "power4.out",
               ...(trigger === "load"
                 ? { delay: 0.4 }
-                : { scrollTrigger: { trigger: target, start: REVEAL_START, once: true } }),
+                : startsInView(target.getBoundingClientRect().top, window.innerHeight)
+                  ? {}
+                  : { scrollTrigger: { trigger: target, start: REVEAL_START, once: true } }),
             });
           },
         });

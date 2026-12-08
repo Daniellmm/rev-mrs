@@ -2,7 +2,7 @@
 
 import { useRef, type ReactNode } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
-import { MOTION_OK, REVEAL_START } from "@/lib/motion";
+import { MOTION_OK, REVEAL_START, startsInView } from "@/lib/motion";
 
 type Tag = "div" | "section" | "li" | "p" | "span" | "figure";
 
@@ -29,13 +29,15 @@ export function Reveal({
     () => {
       const mm = gsap.matchMedia();
       mm.add(MOTION_OK, () => {
-        gsap.from(ref.current, {
+        const el = ref.current;
+        const onScroll = trigger === "scroll" && !!el && !startsInView(el.getBoundingClientRect().top, window.innerHeight);
+        gsap.from(el, {
           opacity: 0,
           y,
           duration: 1.1,
           delay,
           ease: "power3.out",
-          ...(trigger === "scroll" ? { scrollTrigger: { trigger: ref.current, start: REVEAL_START, once: true } } : {}),
+          ...(onScroll ? { scrollTrigger: { trigger: el, start: REVEAL_START, once: true } } : {}),
         });
       });
       return () => mm.revert();
