@@ -6,18 +6,20 @@ import { MOTION_OK } from "@/lib/motion";
 
 type Tag = "div" | "section" | "li" | "p" | "span" | "figure";
 
-/** Fades and rises into place the first time it scrolls into view. */
+/** Fades and rises into place: on page load (`trigger="load"`) or the first time it scrolls into view. */
 export function Reveal({
   children,
   as = "div",
   delay = 0,
   y = 40,
+  trigger = "scroll",
   className,
 }: {
   children: ReactNode;
   as?: Tag;
   delay?: number;
   y?: number;
+  trigger?: "load" | "scroll";
   className?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -33,7 +35,7 @@ export function Reveal({
           duration: 1.1,
           delay,
           ease: "power3.out",
-          scrollTrigger: { trigger: ref.current, start: "top 85%", once: true },
+          ...(trigger === "scroll" ? { scrollTrigger: { trigger: ref.current, start: "top 85%", once: true } } : {}),
         });
       });
       return () => mm.revert();

@@ -19,7 +19,7 @@ function Title({ intro }: { intro: PageIntro }) {
       <SplitReveal by="chars" trigger="load">
         <AccentHeading as="h1" parts={intro.title} className="text-display-lg" />
       </SplitReveal>
-      <Reveal delay={0.6}>
+      <Reveal trigger="load" delay={0.6}>
         <p className="mt-6 max-w-xl font-sans text-lg text-paper/75 md:text-xl">{intro.intro}</p>
       </Reveal>
     </>
@@ -57,7 +57,7 @@ export function PageHero({ intro, variant }: { intro: PageIntro; variant: "strip
             style={{ clipPath: STRIP_SHAPES[index] }}
           >
             <Parallax speed={index === 1 ? -0.5 : 0.5} className="absolute -inset-y-[10%] inset-x-0">
-              <BwImage asset={image} sizes="40vw" priority={index === 0} />
+              <BwImage asset={image} sizes="40vw" priority />
             </Parallax>
           </div>
         ))}
