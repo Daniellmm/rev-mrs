@@ -2,7 +2,7 @@
 
 import { useRef, type ReactNode } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
-import { MOTION_OK } from "@/lib/motion";
+import { MOTION_OK, REVEAL_START } from "@/lib/motion";
 
 type Tag = "div" | "section" | "li" | "p" | "span" | "figure";
 
@@ -35,7 +35,7 @@ export function Reveal({
           duration: 1.1,
           delay,
           ease: "power3.out",
-          ...(trigger === "scroll" ? { scrollTrigger: { trigger: ref.current, start: "top 85%", once: true } } : {}),
+          ...(trigger === "scroll" ? { scrollTrigger: { trigger: ref.current, start: REVEAL_START, once: true } } : {}),
         });
       });
       return () => mm.revert();

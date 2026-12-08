@@ -3,7 +3,7 @@
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-import { gsap, ScrollTrigger } from "@/lib/gsap";
+import { gsap, scheduleRefresh, ScrollTrigger } from "@/lib/gsap";
 import { MOTION_OK } from "@/lib/motion";
 
 const LenisContext = createContext<Lenis | null>(null);
@@ -42,6 +42,8 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
 
     if (query.matches) start();
     query.addEventListener("change", sync);
+    // Late web fonts change line breaks (and SplitText re-splits): measure again.
+    document.fonts?.ready.then(scheduleRefresh);
     return () => {
       query.removeEventListener("change", sync);
       stop();

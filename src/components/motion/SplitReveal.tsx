@@ -2,7 +2,7 @@
 
 import { useRef, type ReactNode } from "react";
 import { gsap, SplitText, useGSAP } from "@/lib/gsap";
-import { MOTION_OK } from "@/lib/motion";
+import { MOTION_OK, REVEAL_START, splitAria } from "@/lib/motion";
 
 /**
  * Splits text into masked lines (or characters) that rise into place.
@@ -33,6 +33,7 @@ export function SplitReveal({
         const split = SplitText.create(target, {
           type: by === "chars" ? "lines,chars" : "lines",
           mask: "lines",
+          aria: splitAria(target.tagName),
           autoSplit: true,
           onSplit(self) {
             // Line masks clip overflow; pad them so descenders (italic "y", "g") aren't cut off.
@@ -44,7 +45,7 @@ export function SplitReveal({
               ease: "power4.out",
               ...(trigger === "load"
                 ? { delay: 0.4 }
-                : { scrollTrigger: { trigger: target, start: "top 85%", once: true } }),
+                : { scrollTrigger: { trigger: target, start: REVEAL_START, once: true } }),
             });
           },
         });

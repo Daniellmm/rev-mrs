@@ -2,7 +2,7 @@
 
 import { useRef, type ReactNode } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
-import { MOTION_OK } from "@/lib/motion";
+import { MOTION_OK, REVEAL_START } from "@/lib/motion";
 
 /** Uncovers its content from the bottom up with a clip-path wipe. */
 export function MaskReveal({
@@ -30,7 +30,7 @@ export function MaskReveal({
             clearProps: "clipPath",
             ...(trigger === "load"
               ? { delay: 0.3 }
-              : { scrollTrigger: { trigger: ref.current, start: "top 85%", once: true } }),
+              : { scrollTrigger: { trigger: ref.current, start: REVEAL_START, once: true } }),
           },
         );
       });

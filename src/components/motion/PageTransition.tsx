@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, type ReactNode } from "react";
+import { scheduleRefresh } from "@/lib/gsap";
 import { useSmoothScroll } from "./SmoothScroll";
 
 let isFirstMount = true;
@@ -13,6 +14,9 @@ export function PageTransition({ children }: { children: ReactNode }) {
   const lenis = useSmoothScroll();
 
   useEffect(() => {
+    // Passive effects run after every useGSAP layout effect in the commit, so all of
+    // this page's triggers (and the footer's) exist by now: measure them properly.
+    scheduleRefresh();
     if (isFirstMount) {
       isFirstMount = false;
       return;
