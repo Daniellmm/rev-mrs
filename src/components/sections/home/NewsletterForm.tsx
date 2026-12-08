@@ -1,15 +1,23 @@
 "use client";
 
-import { useId, useState, type FormEvent } from "react";
+import { useId, useState, useSyncExternalStore, type FormEvent } from "react";
 import { isValidEmail } from "@/lib/validation";
 
 type Status = "idle" | "error" | "success";
+
+const noSubscription = () => () => {};
+
+/** False in the server HTML and during hydration, true once React handles events. */
+function useHydrated(): boolean {
+  return useSyncExternalStore(noSubscription, () => true, () => false);
+}
 
 export function NewsletterForm() {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<Status>("idle");
   const inputId = useId();
   const statusId = useId();
+  const hydrated = useHydrated();
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -46,7 +54,8 @@ export function NewsletterForm() {
         />
         <button
           type="submit"
-          disabled={status === "success" && email === ""}
+          // Disabled until hydrated: a native submit would GET /?email=… (address in the URL and logs).
+          disabled={!hydrated || (status === "success" && email === "")}
           className="rounded-full bg-paper px-8 py-3.5 font-sans text-sm font-semibold text-ink transition-colors hover:bg-neutral-300 disabled:cursor-default disabled:opacity-60"
         >
           Subscribe
