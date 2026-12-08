@@ -6,7 +6,7 @@ export const homeContent: HomeContent = {
   hero: {
     label: "WELCOME TO THE MINISTRY OF",
     tagline: "Teaching the Word. Restoring hope. Raising a faithful generation.",
-    portrait: { src: "/images/placeholders/hero-portrait.jpg", alt: "Portrait of Rev. Stella" },
+    portrait: { src: "/images/placeholders/hero-cutout.png", alt: "Portrait of Rev. Stellamaris Ajetomobi" },
     primaryCta: { label: "Watch messages", href: "/media" },
     secondaryCta: { label: "About Rev. Stella", href: "/about" },
   },

@@ -7,6 +7,7 @@ All photos are from [Unsplash](https://unsplash.com) under the [Unsplash License
 | File | Photographer | Unsplash page |
 |---|---|---|
 | `hero-portrait.jpg` | Lisa Marie Theck | https://unsplash.com/photos/woman-in-blue-headwrap-and-tunic-u00kI4tyUIk |
+| `hero-cutout.png` | Lisa Marie Theck | https://unsplash.com/photos/woman-in-blue-headwrap-and-tunic-u00kI4tyUIk (hero-portrait.jpg with the background removed by macOS Vision person segmentation) |
 | `meet-portrait.jpg` | Lisa Marie Theck | https://unsplash.com/photos/elderly-woman-giving-thumbs-up-39EM74Rsou4 |
 | `about-portrait.jpg` | Lisa Marie Theck | https://unsplash.com/photos/older-woman-in-brown-patterned-tunic-qpwGhR_YSUI |
 | `story-portrait.jpg` | Lisa Marie Theck | https://unsplash.com/photos/woman-in-blue-headwrap-and-tunic-u00kI4tyUIk |

@@ -72,3 +72,98 @@ body {
     display: none;
   }
 }
+
+/*
+ * Navbar link hover (nav-styles.ts): red liquid rises into the pill with a moving wave on
+ * its surface, and drains on leave. The link clips it (overflow: clip + rounded-full).
+ * The element sits one wave-height above the pill, so when full the wave is clipped and
+ * the pill is flat red. Hover only on real pointers (touch fires false hovers); keyboard
+ * focus fills it too. Reduced motion: the fill fades in place, no wave, no rise.
+ */
+:root {
+  /* easeOutCubic: gentle enough that the rising wave stays visible. */
+  --ease-out-cubic: cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+.nav-liquid {
+  --wave: 7px;
+  --wave-tile: 28px;
+  position: absolute;
+  inset: calc(var(--wave) * -1) 0 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(transparent calc(var(--wave) - 1px), var(--color-accent) 0);
+  transform: translateY(calc(100% + var(--wave)));
+  transition: transform 0.4s var(--ease-out-cubic);
+}
+
+.nav-liquid::before,
+.nav-liquid::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(100% + var(--wave-tile));
+  height: var(--wave);
+  background: var(--color-accent);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 7' preserveAspectRatio='none'%3E%3Cpath d='M0 3.5Q7 0 14 3.5T28 3.5V7H0z'/%3E%3C/svg%3E")
+    repeat-x 0 0 / var(--wave-tile) 100%;
+  animation: nav-wave 0.9s linear infinite paused;
+}
+
+/* A paler wave behind, drifting the other way, for depth. */
+.nav-liquid::after {
+  top: -3px;
+  opacity: 0.45;
+  mask-position: calc(var(--wave-tile) / 2) 0;
+  animation-duration: 1.4s;
+  animation-direction: reverse;
+}
+
+@keyframes nav-wave {
+  to {
+    transform: translateX(calc(var(--wave-tile) * -1));
+  }
+}
+
+:focus-visible > .nav-liquid {
+  transform: translateY(0);
+  transition-duration: 0.65s;
+}
+
+:focus-visible > .nav-liquid::before,
+:focus-visible > .nav-liquid::after {
+  animation-play-state: running;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :hover > .nav-liquid {
+    transform: translateY(0);
+    transition-duration: 0.65s;
+  }
+
+  :hover > .nav-liquid::before,
+  :hover > .nav-liquid::after {
+    animation-play-state: running;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-liquid {
+    transform: none;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  .nav-liquid::before,
+  .nav-liquid::after {
+    animation: none;
+  }
+
+  :focus-visible > .nav-liquid,
+  :hover > .nav-liquid {
+    transform: none;
+    opacity: 1;
+    transition-duration: 0.2s;
+  }
+}

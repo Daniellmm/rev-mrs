@@ -74,9 +74,9 @@ The section structure of the Home page follows davidabioyeministries.org. All te
 
 Redesigned at the client's request (2026-12-08) to follow the floating glass navbar of the reference site relixcore-portfolio.vercel.app:
 - A fixed, floating glass bar 12px from the top, 90% wide: a capsule on desktop, a rounded card below `lg`. Translucent black with a light blur, a thin white border and a soft inner glow. It stays in place while scrolling.
-- The wordmark is on the left, the links (Home, About, Media, Shop, Events) are centred as pills, and a dark pill **Give** button is on the right. The current page's pill is filled red; on hover or keyboard focus a red fill rises from the bottom of the pill.
-- **Mobile (below `lg`):** a menu icon opens a black drawer that slides in from the left over a dimmed, blurred page. It holds the wordmark, a close button, the links as pills (current page red) and a full-width Give button. Focus is trapped inside it, Esc or a click outside closes it, and it closes on navigation.
-- The Give button links to a placeholder (`#`) until a giving link is provided.
+- The wordmark is on the left and the links (Home, About, Media, Shop, Events) sit on the right as pills. The current page's pill is filled red. On hover or keyboard focus, red liquid rises into the pill with a moving wave on its surface and drains when the pointer leaves; with reduced motion the fill simply fades in.
+- **Mobile (below `lg`):** a menu icon opens a black drawer that slides in from the left over a dimmed, blurred page. It holds the wordmark, a close button and the links as pills (current page red). Focus is trapped inside it, Esc or a click outside closes it, and it closes on navigation.
+- Give is not in the navbar (changed at the client's request, 2026-12-08); it is a red pill in the footer.
 
 ### Footer
 
@@ -84,7 +84,7 @@ Redesigned at the client's request (2026-12-08) to follow the floating glass nav
   - a short "Stay inspired" line;
   - a scripture verse (Isaiah 60:1, KJV, public domain);
   - quick links to every page;
-  - contact details;
+  - contact details, with a red **Give** pill under them (a placeholder `#` link until a giving link is provided);
   - social links;
   - a "Have a question? Get in touch" line (a `mailto:` link);
   - a copyright line;
@@ -100,7 +100,9 @@ Redesigned at the client's request (2026-12-08) to follow the floating glass nav
 Sections alternate between dark and light backgrounds.
 
 1. **Hero**, dark, full viewport
-   - Giant "REV. *Stella*" with a portrait over it. With the final photos, the portrait is a cut-out PNG on a transparent background, giving the Kevin Spacey layering effect. Until then the placeholder sits in a masked frame.
+   - The pastor's full name, **Rev. Stellamaris Ajetomobi**: a small italic "Rev." above "STELLAMARIS" and "AJETOMOBI" in giant letters. The logo stays "REV. *Stella*".
+   - A cut-out portrait (transparent background) rising from the bottom of the section in front of the name, as in the Kevin Spacey reference; its lower part fades into the black. Where a letter crosses her, only the letter's outline shows: the solid name sits behind the portrait and an outlined copy (hidden from screen readers) sits on top. On mobile the portrait sits under the name, overlapping its last line.
+   - The placeholder cut-out (`hero-cutout.png`) was made from `hero-portrait.jpg` with macOS Vision person segmentation; a real portrait can be cut out the same way.
    - A small "WELCOME TO THE MINISTRY OF" label and the tagline "Teaching the Word. Restoring hope. Raising a faithful generation."
    - Buttons: **Watch messages** (to `/media`) and **About Rev. Stella** (to `/about`).
    - A **Next event** card in the bottom-right corner, with a thumbnail, title and date, linking to `/events`. Its data comes from `getNextEvent()`. When there is no upcoming event, the card is not rendered.
@@ -241,7 +243,7 @@ design-refs/                reference images (not served)
 
 ## 14. Open items (needed from the client, not blocking Stage 1)
 
-- Real photos of Rev. Stella (ideally including one cut-out portrait PNG for the hero)
+- Real photos of Rev. Stella (the hero needs one portrait to cut out; any background works)
 - Bio, stats, ministry timeline and favourite quote or mission statement
 - Social media links, the giving link and contact details
 - YouTube channel confirmation (Stage 3)

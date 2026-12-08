@@ -51,6 +51,12 @@ export async function Footer() {
                 </a>
               </li>
             </ul>
+            <a
+              href={site.give.href}
+              className="mt-8 inline-flex rounded-full bg-accent px-7 py-2.5 font-sans text-sm font-semibold text-paper transition-colors duration-300 hover:bg-accent/85"
+            >
+              {site.give.label}
+            </a>
           </div>
 
           <div>

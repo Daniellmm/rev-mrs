@@ -9,7 +9,7 @@ import { Wordmark } from "@/components/ui/Wordmark";
 import { gsap } from "@/lib/gsap";
 import { MOTION_OK } from "@/lib/motion";
 import { NavActiveMarker } from "./NavActiveMarker";
-import { NAV_FILL, NAV_PILL } from "./nav-styles";
+import { NAV_LIQUID, NAV_PILL } from "./nav-styles";
 
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
@@ -20,11 +20,9 @@ const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1
  */
 export function MobileMenu({
   nav,
-  give,
   wordmark,
 }: {
   nav: NavItem[];
-  give: NavItem;
   wordmark: SiteSettings["wordmark"];
 }) {
   const [open, setOpen] = useState(false);
@@ -144,7 +142,7 @@ export function MobileMenu({
                   {nav.map((item) => (
                     <li key={item.href}>
                       <Link href={item.href} onClick={() => close(false)} className={`${NAV_PILL} flex px-4 py-3 text-lg`}>
-                        <span aria-hidden="true" className={NAV_FILL} />
+                        <span aria-hidden="true" className={NAV_LIQUID} />
                         {item.label}
                         <Suspense fallback={null}>
                           <NavActiveMarker href={item.href} />
@@ -154,15 +152,6 @@ export function MobileMenu({
                   ))}
                 </ul>
               </nav>
-
-              <div className="mx-6 mt-6 border-t border-paper/15 py-6">
-                <a
-                  href={give.href}
-                  className="flex w-full justify-center rounded-full bg-[#335363] px-6 py-3 font-sans text-[15px] font-medium text-paper transition-colors duration-300 hover:bg-[#335363]/80"
-                >
-                  {give.label}
-                </a>
-              </div>
             </div>
           </>,
           document.body,

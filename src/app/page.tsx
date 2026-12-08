@@ -22,7 +22,7 @@ export default async function HomePage() {
 
   return (
     <>
-      <Hero hero={home.hero} wordmark={site.wordmark} nextEvent={nextEvent} timeZone={site.timeZone} />
+      <Hero hero={home.hero} fullName={site.fullName} nextEvent={nextEvent} timeZone={site.timeZone} />
       <MeetPastor meet={home.meet} />
       <Teachings teachings={home.teachings} items={teachings} />
       <WordForToday word={word} />

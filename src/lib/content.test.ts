@@ -16,6 +16,11 @@ describe("content getters", () => {
     expect(site.wordmark).toEqual({ caps: "REV.", accent: "Stella" });
   });
 
+  it("site settings carry the pastor's full name for the home hero", async () => {
+    const site = await getSiteSettings();
+    expect(site.fullName).toEqual({ title: "Rev.", first: "Stellamaris", last: "Ajetomobi" });
+  });
+
   it("teachings are six items with known kinds and alt text", async () => {
     const teachings = await getTeachings();
     expect(teachings).toHaveLength(6);

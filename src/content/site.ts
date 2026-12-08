@@ -3,6 +3,7 @@ import type { SiteSettings, SocialLink } from "./types";
 
 export const siteSettings: SiteSettings = {
   wordmark: { caps: "REV.", accent: "Stella" },
+  fullName: { title: "Rev.", first: "Stellamaris", last: "Ajetomobi" },
   description:
     "The ministry of Rev. Stella: teaching the Word, restoring hope and raising a faithful generation through messages, books and gatherings.",
   timeZone: "Africa/Lagos",

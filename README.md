@@ -26,7 +26,7 @@ All text and image paths live in `src/content/`. Pages read them only through
 
 | File | What it holds |
 |---|---|
-| `site.ts` | Wordmark, navigation, Give link, contact details, footer scripture and line, social links |
+| `site.ts` | Wordmark, the pastor's full name (home hero), navigation, Give link, contact details, footer scripture and line, social links |
 | `home.ts` | Home page: hero, "Meet the pastor" (text and stats), teachings intro, mission words and quote, newsletter text, social section |
 | `teachings.ts` | The teaching cards in the Home slider, and where each kind links (`/media` or `/shop`) |
 | `events.ts` | Events (the earliest upcoming one fills the hero's "Next event" card) and the Word for Today |
@@ -44,13 +44,15 @@ them must be replaced before launch. `CREDITS.md` in that folder lists where eac
 
 - Replace a file with one of the **same name** and it appears everywhere that photo is used.
 - Update the photo's `alt` text in the matching `src/content/` file so it describes the new picture.
-- For the Home hero (`hero-portrait`), a cut-out PNG with a transparent background gives the best
-  result. A PNG has a different extension, so also change its `src` in `src/content/home.ts` to `.png`.
+- The Home hero uses `hero-cutout.png`: a portrait with the background removed (transparent PNG).
+  It was cut out of `hero-portrait.jpg` with macOS's built-in person segmentation (Vision). Replace it
+  with a cut-out of the real portrait, keeping the same name; the name letters that cross her are drawn
+  as outlines automatically.
 
 ## Not wired up yet
 
 - **Newsletter form:** it validates the email and says thank you, but nothing is saved or sent.
 - **Social links:** every profile shows `@handle` and links to `#`.
-- **Give button:** links to `#` until a giving page or provider is chosen.
+- **Give link (footer):** links to `#` until a giving page or provider is chosen.
 - **Contact details:** the phone number and email in `site.ts` are placeholders.
 - **Media, Shop and Events:** each shows a hero and a "Coming soon" panel.

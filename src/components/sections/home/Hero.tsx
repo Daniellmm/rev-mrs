@@ -9,43 +9,66 @@ import { Container } from "@/components/ui/Container";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { NextEventCard } from "./NextEventCard";
 
+/** Shared by the solid name and its outlined copy, so the two line up glyph for glyph. */
+const NAME = "font-display uppercase leading-[0.84] text-[clamp(3.25rem,15.5vw,15rem)] lg:text-[min(15.5vw,25svh)]";
+
+function NameLines({ fullName }: { fullName: SiteSettings["fullName"] }) {
+  return (
+    <>
+      <span className="block pb-[0.08em] font-accent text-[0.3em] font-normal normal-case italic leading-none">
+        {fullName.title}
+      </span>{" "}
+      <span className="block whitespace-nowrap">{fullName.first}</span>{" "}
+      <span className="block whitespace-nowrap lg:text-right">{fullName.last}</span>
+    </>
+  );
+}
+
+/**
+ * The name in three layers: solid letters at the back, the cut-out portrait in front of them,
+ * and an outlined copy of the name on top. Where a letter crosses her, only its outline shows.
+ * The section is the stacking context; nothing between it and the layers sets a z-index.
+ */
 export function Hero({
   hero,
-  wordmark,
+  fullName,
   nextEvent,
   timeZone,
 }: {
   hero: HomeContent["hero"];
-  wordmark: SiteSettings["wordmark"];
+  fullName: SiteSettings["fullName"];
   nextEvent: EventItem | null;
   timeZone: string;
 }) {
   return (
-    <section className="relative overflow-hidden bg-ink text-paper">
-      <Container className="relative flex min-h-svh flex-col pb-10 pt-24 md:pb-14 lg:pt-28">
-        {/* Portrait: in flow on mobile, floated right on desktop. */}
-        <div className="relative ml-auto aspect-[4/5] w-[72%] max-w-[480px] lg:absolute lg:right-[9%] lg:top-[13%] lg:ml-0 lg:w-[30%]">
-          <Parallax speed={-0.5} className="absolute inset-0">
-            <MaskReveal trigger="load" className="relative h-full w-full overflow-hidden">
-              <Photo asset={hero.portrait} sizes="(min-width: 1024px) 40vw, 90vw" priority />
+    <section className="relative isolate overflow-hidden bg-ink text-paper">
+      <Container className="relative flex min-h-svh flex-col pb-10 pt-28 md:pb-14 lg:pt-28">
+        <div className="relative">
+          <SplitReveal by="chars" trigger="load" className="relative z-0">
+            <h1 className={NAME}>
+              <NameLines fullName={fullName} />
+            </h1>
+          </SplitReveal>
+          <SplitReveal by="chars" trigger="load" className="pointer-events-none absolute inset-0 z-20">
+            <p aria-hidden="true" data-name-outline="" className={`${NAME} text-transparent [-webkit-text-stroke:1.5px_var(--color-paper)]`}>
+              <NameLines fullName={fullName} />
+            </p>
+          </SplitReveal>
+        </div>
+
+        {/* Cut-out portrait: in flow under the name on mobile, rising from the bottom edge on desktop; its lower part fades into the black so the copy over it stays readable. */}
+        <div className="relative z-10 mx-auto -mt-[26vw] aspect-[1200/1295] w-[min(94%,32rem)] [mask-image:linear-gradient(to_bottom,black_72%,transparent)] lg:absolute lg:bottom-0 lg:left-1/2 lg:mt-0 lg:h-[min(88svh,64rem)] lg:w-auto lg:-translate-x-[36%]">
+          <Parallax speed={0.6} className="absolute inset-0">
+            <MaskReveal trigger="load" className="relative h-full w-full">
+              <Photo asset={hero.portrait} fit="contain" sizes="(min-width: 1024px) 60vw, 94vw" priority />
             </MaskReveal>
           </Parallax>
         </div>
 
-        {/* Giant name, layered over the portrait. A soft shadow keeps it readable over the colour photo. */}
-        <div className="relative z-20 -mt-[14vw] [text-shadow:0_2px_30px_rgb(0_0_0/0.35)] lg:absolute lg:inset-x-0 lg:top-[31%] lg:mt-0">
-          <SplitReveal by="chars" trigger="load">
-            <h1 className="whitespace-nowrap font-display text-display-xl uppercase lg:text-center">
-              {wordmark.caps}{" "}
-              <em className="font-accent text-[1.05em] font-normal normal-case italic">{wordmark.accent}</em>
-            </h1>
-          </SplitReveal>
-        </div>
-
-        <div className="relative z-20 mt-10 grid gap-10 lg:mt-auto lg:grid-cols-[1fr_auto] lg:items-end">
+        <div className="relative z-30 -mt-6 grid gap-10 lg:mt-auto lg:grid-cols-[1fr_auto] lg:items-end">
           <Reveal trigger="load" delay={0.8}>
             <SectionLabel>{hero.label}</SectionLabel>
-            <p className="mt-4 max-w-md font-sans text-lg text-paper/80 md:text-xl">{hero.tagline}</p>
+            <p className="mt-4 max-w-md font-sans text-lg text-paper/80 md:text-xl lg:max-w-sm">{hero.tagline}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button href={hero.primaryCta.href} variant="solid-light">
                 {hero.primaryCta.label}

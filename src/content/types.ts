@@ -14,6 +14,8 @@ export type SiteSettings = {
   timeZone: string;
   nav: NavItem[];
   give: NavItem;
+  /** Shown in full in the home hero; the wordmark stays the short logo. */
+  fullName: { title: string; first: string; last: string };
   contact: { phone: string; email: string };
   scripture: { text: string; reference: string };
   footerLine: string;
