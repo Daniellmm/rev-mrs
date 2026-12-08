@@ -167,6 +167,8 @@ export function SpotlightPreview({
     <div
       ref={hostRef}
       aria-hidden="true"
+      // Decoration only: keeps YouTube's iframe out of the tab order and the accessibility tree.
+      inert
       className={`pointer-events-none absolute inset-0 scale-[1.2] transition-opacity duration-[800ms] ${visible ? "opacity-100" : "opacity-0"}`}
     />
   );
