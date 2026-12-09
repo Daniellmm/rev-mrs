@@ -1,4 +1,5 @@
 import { audioMessages, videoOverrides } from "@/content/media";
+import { youtubeSnapshot } from "@/content/youtube-snapshot";
 import type { AudioMessage, ImageAsset, MediaLibrary, Video, VideoKind, VideoOverride } from "@/content/types";
 import { type FeedEntry, getChannelFeed } from "./youtube/feed";
 import { youtubeImage } from "./youtube/images";
@@ -36,17 +37,23 @@ function toVideos(entries: FeedEntry[] | null, kind: VideoKind, overrides: Recor
     .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
 }
 
-/** Combines the feeds (null when one failed), the edits for individual videos and the audio. */
+type Feeds = { messages: FeedEntry[] | null; shorts: FeedEntry[] | null };
+
+/**
+ * Combines the feeds (null when one failed), the edits for individual videos and the audio. A
+ * failed feed is replaced by the saved snapshot, when one is given.
+ */
 export function buildLibrary(
-  feeds: { messages: FeedEntry[] | null; shorts: FeedEntry[] | null },
+  feeds: Feeds,
   overrides: Record<string, VideoOverride>,
   audio: AudioMessage[],
+  snapshot?: { messages: FeedEntry[]; shorts: FeedEntry[] },
 ): MediaLibrary {
-  const messages = toVideos(feeds.messages, "message", overrides);
+  const messages = toVideos(feeds.messages ?? snapshot?.messages ?? null, "message", overrides);
   return {
     spotlight: messages.slice(0, SPOTLIGHT_SIZE),
     messages,
-    shorts: toVideos(feeds.shorts, "short", overrides),
+    shorts: toVideos(feeds.shorts ?? snapshot?.shorts ?? null, "short", overrides),
     audio,
   };
 }
@@ -54,7 +61,7 @@ export function buildLibrary(
 /** Everything the Media page shows. The one place to change when a source changes. */
 export async function getMediaLibrary(): Promise<MediaLibrary> {
   const [messages, shorts] = await Promise.all([getChannelFeed("messages"), getChannelFeed("shorts")]);
-  return buildLibrary({ messages, shorts }, videoOverrides, audioMessages);
+  return buildLibrary({ messages, shorts }, videoOverrides, audioMessages, youtubeSnapshot);
 }
 
 export async function getAudioMessages(): Promise<AudioMessage[]> {

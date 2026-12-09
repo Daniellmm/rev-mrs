@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { audioMessages } from "@/content/media";
+import { youtubeSnapshot } from "@/content/youtube-snapshot";
 import { buildLibrary, watchUrl } from "./media";
 import { parseFeed } from "./youtube/feed";
 
@@ -83,6 +84,29 @@ describe("buildLibrary", () => {
 
   it("makes a one-slide spotlight from a single message", () => {
     expect(buildLibrary({ messages: messages.slice(0, 1), shorts: [] }, {}, []).spotlight).toHaveLength(1);
+  });
+});
+
+describe("saved YouTube snapshot", () => {
+  const snapshot = { messages, shorts };
+
+  it("stands in for a feed that failed", () => {
+    const library = buildLibrary({ messages: null, shorts: null }, {}, [], snapshot);
+    expect(library.messages).toHaveLength(snapshot.messages.length);
+    expect(library.spotlight.length).toBeGreaterThan(0);
+    expect(library.shorts).toHaveLength(snapshot.shorts.length);
+  });
+
+  it("is ignored when the live feed answered, even with no videos", () => {
+    const live = snapshot.messages.slice(0, 1);
+    const library = buildLibrary({ messages: live, shorts: [] }, {}, [], snapshot);
+    expect(library.messages.map((video) => video.id)).toEqual([live[0].id]);
+    expect(library.shorts).toEqual([]);
+  });
+
+  it("ships with messages and Shorts in it", () => {
+    expect(youtubeSnapshot.messages.length).toBeGreaterThan(0);
+    expect(youtubeSnapshot.shorts.length).toBeGreaterThan(0);
   });
 });
 

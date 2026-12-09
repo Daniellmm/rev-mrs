@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { feedUrl, parseFeed } from "./feed";
+import { feedUrl, fetchFeedText, parseFeed } from "./feed";
 
 const fixture = (name: string) => fs.readFileSync(path.join(__dirname, "__fixtures__", name), "utf8");
 const messagesXml = fixture("messages.xml");
@@ -57,5 +57,41 @@ describe("feedUrl", () => {
     expect(feedUrl("shorts", "UCIhgk8t2GEJO2vhFm7uYt9g")).toBe(
       "https://www.youtube.com/feeds/videos.xml?playlist_id=UUSHIhgk8t2GEJO2vhFm7uYt9g",
     );
+  });
+});
+
+describe("fetchFeedText", () => {
+  const noWait = async () => {};
+  const reply = (status: number, body = "") => new Response(body, { status });
+
+  it("retries a 503 and returns the feed once YouTube answers", async () => {
+    let calls = 0;
+    const fetchStub = async () => (++calls < 3 ? reply(503) : reply(200, "<feed/>"));
+    await expect(fetchFeedText("https://example.test/feed", { fetch: fetchStub, wait: noWait })).resolves.toBe("<feed/>");
+    expect(calls).toBe(3);
+  });
+
+  it("gives up after three attempts", async () => {
+    let calls = 0;
+    const fetchStub = async () => (calls++, reply(503));
+    await expect(fetchFeedText("https://example.test/feed", { fetch: fetchStub, wait: noWait })).rejects.toThrow("HTTP 503");
+    expect(calls).toBe(3);
+  });
+
+  it("does not retry a 404, which won't fix itself", async () => {
+    let calls = 0;
+    const fetchStub = async () => (calls++, reply(404));
+    await expect(fetchFeedText("https://example.test/feed", { fetch: fetchStub, wait: noWait })).rejects.toThrow("HTTP 404");
+    expect(calls).toBe(1);
+  });
+
+  it("retries a network error", async () => {
+    let calls = 0;
+    const fetchStub = async () => {
+      if (++calls === 1) throw new TypeError("fetch failed");
+      return reply(200, "<feed/>");
+    };
+    await expect(fetchFeedText("https://example.test/feed", { fetch: fetchStub, wait: noWait })).resolves.toBe("<feed/>");
+    expect(calls).toBe(2);
   });
 });
