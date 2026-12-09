@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { EventItem } from "@/content/types";
-import { formatEventDate, selectNextEvent } from "./events";
+import { eventHref, formatEventDate, programmeHref, selectNextEvent } from "./events";
 
 const ev = (id: string, startsAt: string): EventItem => ({
   id,
@@ -48,5 +48,21 @@ describe("formatEventDate", () => {
 
   it("rolls over to the next day when the time zone crosses midnight", () => {
     expect(formatEventDate("2027-03-13T23:30:00Z", "Africa/Lagos")).toBe("Sun 14 Mar 2027");
+  });
+});
+
+describe("event links", () => {
+  it("a programme's page lives under /events", () => {
+    expect(programmeHref("back-to-bethel-retreat")).toBe("/events/back-to-bethel-retreat");
+  });
+
+  it("an event links to its programme's page", () => {
+    expect(eventHref({ ...ev("a", "2027-03-13T10:00:00Z"), programme: "a-night-of-worship" })).toBe(
+      "/events/a-night-of-worship",
+    );
+  });
+
+  it("an event without a programme links to the Events page", () => {
+    expect(eventHref(ev("a", "2027-03-13T10:00:00Z"))).toBe("/events");
   });
 });

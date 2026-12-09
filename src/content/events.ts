@@ -1,5 +1,51 @@
-// PLACEHOLDER CONTENT: replace with the client's real details
-import type { EventItem, WordForToday } from "./types";
+// PLACEHOLDER CONTENT: replace with the client's real details.
+// Only Back to Bethel Retreat (BBR) is a real programme name; its blurb and photo are stand-ins.
+import type { EventItem, EventProgramme, EventsContent, WordForToday } from "./types";
+
+/** The gatherings in the Events menu, in menu order. */
+export const eventProgrammes: EventProgramme[] = [
+  {
+    slug: "back-to-bethel-retreat",
+    title: "Back to Bethel Retreat",
+    heading: [{ text: "Back to " }, { text: "Bethel", accent: true }, { text: " Retreat" }],
+    short: "BBR",
+    blurb: "A retreat to step away, return to the place of first love and meet God afresh.",
+    image: { src: "/images/placeholders/events-hero.jpg", alt: "A raised hand silhouetted against stage lights" },
+  },
+  {
+    slug: "arise-and-shine-conference",
+    title: "Arise & Shine Conference",
+    heading: [{ text: "Arise & " }, { text: "Shine", accent: true }, { text: " Conference" }],
+    blurb: "A conference calling believers to rise into purpose and shine where God has placed them.",
+    image: { src: "/images/placeholders/event-01.jpg", alt: "A packed hall of worshippers raising their hands" },
+  },
+  {
+    slug: "women-of-purpose-retreat",
+    title: "Women of Purpose Retreat",
+    heading: [{ text: "Women of " }, { text: "Purpose", accent: true }, { text: " Retreat" }],
+    blurb: "A weekend for women to rest, be refreshed and be equipped for the next season.",
+    image: { src: "/images/placeholders/event-02.jpg", alt: "A woman with bowed head praying in an auditorium" },
+  },
+  {
+    slug: "a-night-of-worship",
+    title: "A Night of Worship",
+    heading: [{ text: "A Night of " }, { text: "Worship", accent: true }],
+    blurb: "An evening given wholly to worship, prayer and the presence of God.",
+    image: { src: "/images/placeholders/event-03.jpg", alt: "Worshippers raising their hands in front of a stage" },
+  },
+];
+
+export const eventsContent: EventsContent = {
+  menu: {
+    gatherings: "Our gatherings",
+    next: "Next up",
+    all: { label: "See all events", href: "/events" },
+  },
+  programmePage: {
+    comingSoon: "Dates, venue and registration are coming soon. Check back for details.",
+    cta: { label: "All events", href: "/events" },
+  },
+};
 
 export const events: EventItem[] = [
   {
@@ -8,6 +54,7 @@ export const events: EventItem[] = [
     startsAt: "2027-03-13T10:00:00+01:00",
     location: "Lagos, Nigeria",
     image: { src: "/images/placeholders/event-01.jpg", alt: "A packed hall of worshippers raising their hands" },
+    programme: "arise-and-shine-conference",
   },
   {
     id: "women-of-purpose-2027",
@@ -15,6 +62,7 @@ export const events: EventItem[] = [
     startsAt: "2027-06-19T09:00:00+01:00",
     location: "Abuja, Nigeria",
     image: { src: "/images/placeholders/event-02.jpg", alt: "A woman with bowed head praying in an auditorium" },
+    programme: "women-of-purpose-retreat",
   },
   {
     id: "night-of-worship-2027",
@@ -22,6 +70,7 @@ export const events: EventItem[] = [
     startsAt: "2027-10-02T18:00:00+01:00",
     location: "Port Harcourt, Nigeria",
     image: { src: "/images/placeholders/event-03.jpg", alt: "Worshippers raising their hands in front of a stage" },
+    programme: "a-night-of-worship",
   },
 ];
 

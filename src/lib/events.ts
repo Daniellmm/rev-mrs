@@ -31,3 +31,13 @@ export function formatEventDate(iso: string, timeZone: string): string {
   const get = (type: Intl.DateTimeFormatPartTypes) => parts.find((p) => p.type === type)?.value ?? "";
   return `${get("weekday")} ${get("day")} ${get("month")} ${get("year")}`;
 }
+
+/** The page of the programme with this slug. */
+export function programmeHref(slug: string): string {
+  return `/events/${slug}`;
+}
+
+/** Where a card for this event goes: its programme's page, or the Events page. */
+export function eventHref(event: EventItem): string {
+  return event.programme ? programmeHref(event.programme) : "/events";
+}

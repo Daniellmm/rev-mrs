@@ -1,7 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { teachingHref } from "@/content/teachings";
+import { events } from "@/content/events";
 import {
   getAboutContent,
+  getEventProgramme,
+  getEventProgrammes,
+  getEventsContent,
   getHomeContent,
   getSiteSettings,
   getSocialLinks,
@@ -57,5 +61,44 @@ describe("content getters", () => {
     expect(links.map((l) => l.platform)).toEqual(["instagram", "youtube", "facebook", "x", "tiktok"]);
     for (const link of links) expect(() => new URL(link.href)).not.toThrow();
     expect(links.every((l) => l.href.startsWith("https://") && !/\s/.test(l.href))).toBe(true);
+  });
+
+  it("the Events nav item opens the events menu and no other item does", async () => {
+    const site = await getSiteSettings();
+    expect(site.nav.filter((item) => item.menu).map((item) => [item.href, item.menu])).toEqual([
+      ["/events", "events"],
+    ]);
+  });
+
+  it("event programmes start with Back to Bethel Retreat and have unique, URL-safe slugs", async () => {
+    const programmes = await getEventProgrammes();
+    expect(programmes[0]).toMatchObject({ slug: "back-to-bethel-retreat", title: "Back to Bethel Retreat", short: "BBR" });
+    const slugs = programmes.map((p) => p.slug);
+    expect(new Set(slugs).size).toBe(slugs.length);
+    for (const slug of slugs) expect(slug).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
+  });
+
+  it("each programme's heading spells its title, with one accent part", async () => {
+    for (const programme of await getEventProgrammes()) {
+      expect(programme.heading.map((part) => part.text).join("")).toBe(programme.title);
+      expect(programme.heading.filter((part) => part.accent)).toHaveLength(1);
+      expect(programme.blurb.trim()).not.toBe("");
+    }
+  });
+
+  it("every event's programme is a known programme", async () => {
+    const slugs = (await getEventProgrammes()).map((p) => p.slug);
+    for (const event of events) if (event.programme) expect(slugs).toContain(event.programme);
+  });
+
+  it("a programme is found by its slug, and an unknown slug gives undefined", async () => {
+    expect((await getEventProgramme("back-to-bethel-retreat"))?.short).toBe("BBR");
+    expect(await getEventProgramme("no-such-gathering")).toBeUndefined();
+  });
+
+  it("the events menu and programme pages link back to the Events page", async () => {
+    const content = await getEventsContent();
+    expect(content.menu.all.href).toBe("/events");
+    expect(content.programmePage.cta.href).toBe("/events");
   });
 });

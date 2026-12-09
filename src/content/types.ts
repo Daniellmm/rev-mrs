@@ -1,5 +1,7 @@
 export type ImageAsset = { src: string; alt: string };
 export type NavItem = { label: string; href: string };
+/** A main-menu entry. `menu` turns it into a button that opens that mega menu. */
+export type MainNavItem = NavItem & { menu?: "events" };
 
 /** One run of heading text. `accent` parts render in Instrument Serif italic. */
 export type HeadingPart = { text: string; accent?: boolean };
@@ -12,7 +14,7 @@ export type SiteSettings = {
   wordmark: { caps: string; accent: string };
   description: string;
   timeZone: string;
-  nav: NavItem[];
+  nav: MainNavItem[];
   give: NavItem;
   /** Shown in full in the home hero; the wordmark stays the short logo. */
   fullName: { title: string; first: string; last: string };
@@ -27,7 +29,34 @@ export type TeachingKind = "video-series" | "book";
 export type Teaching = { id: string; kind: TeachingKind; title: string; blurb: string; image: ImageAsset };
 
 /** `startsAt` is an ISO 8601 date-time with an explicit offset. */
-export type EventItem = { id: string; title: string; startsAt: string; location: string; image: ImageAsset };
+export type EventItem = {
+  id: string;
+  title: string;
+  startsAt: string;
+  location: string;
+  image: ImageAsset;
+  /** The slug of the programme this is a date of; its cards then link to that programme's page. */
+  programme?: string;
+};
+
+/** A gathering that comes round again, such as Back to Bethel Retreat. Its page is /events/[slug]. */
+export type EventProgramme = {
+  /** URL segment. */
+  slug: string;
+  title: string;
+  /** The title split into parts, with one accent part. */
+  heading: RichHeading;
+  /** What people call it for short: "BBR". */
+  short?: string;
+  blurb: string;
+  image: ImageAsset;
+};
+
+/** The words around the programmes: the Events mega menu and each programme's page. */
+export type EventsContent = {
+  menu: { gatherings: string; next: string; all: NavItem };
+  programmePage: { comingSoon: string; cta: NavItem };
+};
 
 export type WordForToday = { title: string; date: string; excerpt: string; image: ImageAsset; href: string };
 export type Milestone = { year: number; title: string; description: string };

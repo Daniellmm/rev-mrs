@@ -3,7 +3,7 @@
  * Stage 2 replaces these bodies with Sanity queries; the signatures stay the same.
  */
 import { aboutContent } from "@/content/about";
-import { wordForToday } from "@/content/events";
+import { eventProgrammes, eventsContent, wordForToday } from "@/content/events";
 import { homeContent } from "@/content/home";
 import { pageIntros } from "@/content/pages";
 import { shopContent, shopItems } from "@/content/shop";
@@ -11,6 +11,8 @@ import { siteSettings, socialLinks } from "@/content/site";
 import { teachings } from "@/content/teachings";
 import type {
   AboutContent,
+  EventProgramme,
+  EventsContent,
   HomeContent,
   PageIntro,
   PlaceholderPage,
@@ -44,6 +46,20 @@ export async function getTeachings(): Promise<Teaching[]> {
 
 export async function getWordForToday(): Promise<WordForToday> {
   return wordForToday;
+}
+
+export async function getEventsContent(): Promise<EventsContent> {
+  return eventsContent;
+}
+
+/** In menu order. */
+export async function getEventProgrammes(): Promise<EventProgramme[]> {
+  return eventProgrammes;
+}
+
+/** `undefined` for an unknown slug. */
+export async function getEventProgramme(slug: string): Promise<EventProgramme | undefined> {
+  return eventProgrammes.find((programme) => programme.slug === slug);
 }
 
 export async function getPageIntro(page: PlaceholderPage): Promise<PageIntro> {

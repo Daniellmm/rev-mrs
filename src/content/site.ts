@@ -12,7 +12,7 @@ export const siteSettings: SiteSettings = {
     { label: "About", href: "/about" },
     { label: "Media", href: "/media" },
     { label: "Shop", href: "/shop" },
-    { label: "Events", href: "/events" },
+    { label: "Events", href: "/events", menu: "events" },
   ],
   give: { label: "Give", href: "#" },
   contact: { phone: "+234 000 000 0000", email: "hello@example.com" },

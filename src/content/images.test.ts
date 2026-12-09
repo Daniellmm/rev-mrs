@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { aboutContent } from "./about";
-import { events, wordForToday } from "./events";
+import { eventProgrammes, events, wordForToday } from "./events";
 import { homeContent } from "./home";
 import { pageIntros } from "./pages";
 import { shopItems } from "./shop";
@@ -22,7 +22,16 @@ function collectImages(value: unknown, found: ImageAsset[] = []): ImageAsset[] {
   return found;
 }
 
-const images = collectImages([homeContent, aboutContent, teachings, events, wordForToday, pageIntros, shopItems]);
+const images = collectImages([
+  homeContent,
+  aboutContent,
+  teachings,
+  events,
+  eventProgrammes,
+  wordForToday,
+  pageIntros,
+  shopItems,
+]);
 
 describe("content images", () => {
   it("finds images to check", () => {
