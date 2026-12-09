@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { TEACHING_HREF } from "@/content/teachings";
+import { teachingHref } from "@/content/teachings";
 import {
   getAboutContent,
   getHomeContent,
@@ -24,9 +24,14 @@ describe("content getters", () => {
     const teachings = await getTeachings();
     expect(teachings).toHaveLength(6);
     for (const item of teachings) {
-      expect(Object.keys(TEACHING_HREF)).toContain(item.kind);
+      expect(["video-series", "book"]).toContain(item.kind);
       expect(item.image.alt.trim()).not.toBe("");
     }
+  });
+
+  it("book teachings link to their shop page and video series to Media", () => {
+    expect(teachingHref({ id: "the-praying-woman", kind: "book" })).toBe("/shop/the-praying-woman");
+    expect(teachingHref({ id: "rooted-in-grace", kind: "video-series" })).toBe("/media");
   });
 
   it("home content has four stats, six social collage images and the accented Teachings heading", async () => {

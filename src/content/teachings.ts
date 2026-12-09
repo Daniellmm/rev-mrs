@@ -1,10 +1,10 @@
 // PLACEHOLDER CONTENT: replace with the client's real details
-import type { Teaching, TeachingKind } from "./types";
+import type { Teaching } from "./types";
 
-export const TEACHING_HREF: Record<TeachingKind, string> = {
-  "video-series": "/media",
-  book: "/shop",
-};
+/** Books open their own shop page; video series go to Media. */
+export function teachingHref(item: Pick<Teaching, "id" | "kind">): string {
+  return item.kind === "book" ? `/shop/${item.id}` : "/media";
+}
 
 export const teachings: Teaching[] = [
   {

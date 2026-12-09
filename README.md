@@ -28,14 +28,17 @@ All text and image paths live in `src/content/`. Pages read them only through
 |---|---|
 | `site.ts` | Wordmark, the pastor's full name (home hero), navigation, Give link, contact details, footer scripture and line, social links |
 | `home.ts` | Home page: hero, "Meet the pastor" (text and stats), teachings intro, mission words and quote, newsletter text, social section |
-| `teachings.ts` | The teaching cards in the Home slider, and where each kind links (`/media` or `/shop`) |
+| `teachings.ts` | The teaching cards in the Home slider. Video series link to `/media`; books link to their own shop page |
 | `events.ts` | Events (the earliest upcoming one fills the hero's "Next event" card) and the Word for Today |
 | `about.ts` | About page: hero line, story, quote, journey milestones, books, closing call to action |
 | `collage.ts` | The eight ministry photos shared by the About hero and the Home social collage |
-| `pages.ts` | Intro text and hero images for the Media, Shop and Events pages |
+| `pages.ts` | Intro text and hero image for the Events page |
+| `shop.ts` | Shop: catalogue (books, courses, series), formats, prices in ₦ and $, where-to-buy options, and the page wording. A book's `slug` must match its id in `about.ts` and `teachings.ts` |
 | `types.ts` | The shape of all of the above. TypeScript flags any field you miss |
 
 Run `npm test` after editing. It checks that every image path exists and that every image has alt text.
+
+Shop covers are drawn in code. Add `image` to an item in `shop.ts` to use real cover artwork.
 
 ## Photos of Rev. Stella
 
@@ -81,5 +84,6 @@ them must be replaced before launch. `CREDITS.md` in that folder lists where eac
 - **Social links:** every profile shows `@handle` and links to `#`.
 - **Give link (footer):** links to `#` until a giving page or provider is chosen.
 - **Contact details:** the phone number and email in `site.ts` are placeholders.
-- **Media, Shop and Events:** each shows a hero and a "Coming soon" panel.
+- **Shop buying:** every store link is `#`; WhatsApp and email links use the placeholder contact details. How Rev. Stella sells is still to be decided.
+- **Events:** shows a hero and a "Coming soon" panel.
 # rev-mrs

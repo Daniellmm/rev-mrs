@@ -100,7 +100,7 @@ export function BooksSlider({ books }: { books: AboutContent["books"] }) {
               <span aria-hidden="true">→</span>
             </button>
           </div>
-          <Button href="/shop" variant="outline-light">
+          <Button href={`/shop/${books.items[active].id}`} variant="outline-light">
             View in shop
           </Button>
         </Reveal>

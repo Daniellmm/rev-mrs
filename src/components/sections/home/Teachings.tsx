@@ -1,5 +1,5 @@
 import type { HomeContent, Teaching } from "@/content/types";
-import { TEACHING_HREF } from "@/content/teachings";
+import { teachingHref } from "@/content/teachings";
 import { HorizontalScroll } from "@/components/motion/HorizontalScroll";
 import { Reveal } from "@/components/motion/Reveal";
 import { SplitReveal } from "@/components/motion/SplitReveal";
@@ -34,7 +34,7 @@ export function Teachings({ teachings, items }: { teachings: HomeContent["teachi
         {items.map((item) => (
           <PosterCard
             key={item.id}
-            href={TEACHING_HREF[item.kind]}
+            href={teachingHref(item)}
             tag={TAGS[item.kind]}
             title={item.title}
             blurb={item.blurb}
