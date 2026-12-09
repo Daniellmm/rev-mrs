@@ -1,12 +1,14 @@
 // PLACEHOLDER CONTENT: replace with the client's real details
-// Titles beyond the five books, every price, format, detail and buy link here are invented for the demo.
-import type { BuyOption, ItemFormat, ShopContent, ShopItem } from "./types";
+// The five books' titles and covers are real. Their descriptions, years, page counts and prices
+// are placeholders until the client sends the back-cover text; the courses, the series and every
+// buy link are invented for the demo.
+import type { BuyOption, ImageAsset, ItemFormat, ShopContent, ShopItem } from "./types";
 
 export const shopContent: ShopContent = {
   title: "Books and resources",
   description: "Books, courses and teaching series from Rev. Stella to help you grow in faith, prayer and purpose.",
   coverAuthor: "Rev. Stella",
-  featured: { slug: "arise-and-shine", label: "New release" },
+  featured: { slug: "raising-a-balanced-child", label: "New release" },
   sections: {
     books: {
       label: "Books",
@@ -73,12 +75,10 @@ const ebook = (ngn: number, usd: number): ItemFormat => ({
   note: "Instant download: PDF and EPUB",
   buy: DIGITAL,
 });
-const audiobook = (ngn: number, usd: number, length: string): ItemFormat => ({
-  id: "audiobook",
-  label: "Audiobook",
-  price: { ngn, usd },
-  note: `${length}, read by Rev. Stella`,
-  buy: DIGITAL,
+/** The flat front cover, cut from the book's mockup (`/images/rev/books/<slug>.png`). */
+const bookCover = (slug: string, title: string): ImageAsset => ({
+  src: `/images/rev/books/covers/${slug}.jpg`,
+  alt: `Front cover of ${title} by Stella Ajetomobi`,
 });
 const bookDetails = (pages: number, year: number) => [
   { label: "Pages", value: String(pages) },
@@ -88,97 +88,84 @@ const bookDetails = (pages: number, year: number) => [
 
 export const shopItems: ShopItem[] = [
   {
-    slug: "arise-and-shine",
+    slug: "raising-a-balanced-child",
     kind: "book",
-    title: "Arise & Shine",
-    heading: [{ text: "Arise & " }, { text: "Shine", accent: true }],
-    blurb: "A call to walk boldly in your God-given purpose.",
-    year: 2024,
-    cover: "ember",
-    formats: [paperback(7500, 14.99), ebook(4000, 7.99), audiobook(6000, 11.99, "6 h 20 min")],
-    description: [
-      "Isaiah's ancient command still rings out: arise, shine, for your light has come. In this book Rev. Stella calls believers out of hiding and into the purpose God prepared for them before they were born.",
-      "Drawing on decades of ministry, she shows how to shake off the weight of past seasons, discern the assignment in your hands and walk in it with courage, whether in the home, the church or the marketplace.",
-      "Each chapter closes with scriptures to meditate on and questions for personal reflection or group study.",
-    ],
-    details: bookDetails(212, 2024),
-    contents: [
-      "The Call to Arise",
-      "Shaking Off the Dust",
-      "Light for Your Path",
-      "Walking Boldly",
-      "Purpose in the Waiting",
-      "Shining in Dark Places",
-      "The Glory Within",
-      "Rising Together",
-    ],
-    excerpt: [
-      { text: "You were not made to hide your light. You were made to " },
-      { text: "shine", accent: true },
-      { text: "." },
-    ],
-  },
-  {
-    slug: "grace-for-the-waiting",
-    kind: "book",
-    title: "Grace for the Waiting",
-    heading: [{ text: "Grace for the " }, { text: "Waiting", accent: true }],
-    blurb: "Hope and strength for seasons of delay.",
-    year: 2021,
-    cover: "linen",
-    formats: [paperback(6500, 12.99), ebook(3500, 6.99)],
-    description: [
-      "Every believer knows the ache of a promise that has not yet come to pass. Grace for the Waiting is a gentle companion for those seasons, when heaven seems quiet and the answer seems far away.",
-      "Rev. Stella walks through the stories of Abraham, Hannah and Joseph to show that waiting is never wasted in God's hands. It is where character is formed and faith is made strong.",
-    ],
-    details: bookDetails(176, 2021),
-  },
-  {
-    slug: "a-house-built-on-the-word",
-    kind: "book",
-    title: "A House Built on the Word",
-    heading: [{ text: "A House Built on the " }, { text: "Word", accent: true }],
-    blurb: "Raising a home that honours God.",
-    year: 2018,
-    cover: "graphite",
-    formats: [paperback(7000, 13.99), ebook(3500, 6.99), audiobook(5500, 10.99, "5 h 45 min")],
-    description: [
-      "A home is more than the walls that hold it. In this practical and warm-hearted book, Rev. Stella shares how families can build on the one foundation that stands when the storms come.",
-      "From marriage and parenting to prayer at the family altar, each chapter offers biblical wisdom and simple habits that help a household grow together in faith.",
-      "Written for couples, parents and anyone preparing to build a home of their own.",
-    ],
-    details: bookDetails(240, 2018),
-  },
-  {
-    slug: "wells-of-wisdom",
-    kind: "book",
-    title: "Wells of Wisdom",
-    heading: [{ text: "Wells of " }, { text: "Wisdom", accent: true }],
-    blurb: "Daily insight from Proverbs for family and work.",
-    year: 2014,
+    title: "Raising a Balanced Child",
+    heading: [{ text: "Raising a " }, { text: "Balanced", accent: true }, { text: " Child" }],
+    blurb: "Faith-filled parenting in the 21st century.",
+    year: 2025,
     cover: "paper",
-    formats: [paperback(6500, 12.99), ebook(3500, 6.99)],
+    image: bookCover("raising-a-balanced-child", "Raising a Balanced Child in the 21st Century"),
+    formats: [paperback(7500, 14.99), ebook(4000, 7.99)],
     description: [
-      "The book of Proverbs is a well that never runs dry. Wells of Wisdom draws from it day by day, with a short reading and reflection for every morning.",
-      "Rev. Stella applies Solomon's sayings to the choices of ordinary life: how we speak, how we work, how we handle money and how we love the people closest to us.",
+      "Children today grow up with pressures and influences earlier generations never knew. Raising a Balanced Child in the 21st Century is written for parents who want to bring up children who are grounded in faith and whole in every part of life.",
+      "Rev. Stella offers biblical wisdom and practical guidance for raising children who grow in faith, in character and in their relationships with others.",
     ],
-    details: bookDetails(198, 2014),
+    details: bookDetails(184, 2025),
   },
   {
-    slug: "the-praying-woman",
+    slug: "the-prepared-bride",
     kind: "book",
-    title: "The Praying Woman",
-    heading: [{ text: "The Praying " }, { text: "Woman", accent: true }],
-    blurb: "Building an unshakeable life of prayer.",
-    year: 2010,
-    cover: "flare",
-    formats: [paperback(6000, 11.99), ebook(3500, 6.99), audiobook(5000, 9.99, "4 h 50 min")],
+    title: "The Prepared Bride",
+    heading: [{ text: "The Prepared " }, { text: "Bride", accent: true }],
+    blurb: "Making ready for the season God is bringing you into.",
+    year: 2019,
+    cover: "graphite",
+    image: bookCover("the-prepared-bride", "The Prepared Bride"),
+    formats: [paperback(6500, 12.99), ebook(3500, 6.99)],
     description: [
-      "Rev. Stella's first book was born in the prayer meetings where her ministry began. It is an invitation to make prayer the strength of a woman's life, not an afterthought.",
-      "With honesty and encouragement, she teaches how to build a daily rhythm of prayer, how to pray the scriptures and how to stand in the gap for family, church and nation.",
-      "Many women's fellowships have used it as a study guide, and it remains a favourite for new believers.",
+      "Every bride makes herself ready before the wedding day. In The Prepared Bride, Rev. Stella speaks to the heart about preparation: in character, in faith and in purpose.",
+      "A book to read slowly, alone or with others, and to come back to in every season of waiting and making ready.",
     ],
-    details: bookDetails(164, 2010),
+    details: bookDetails(160, 2019),
+  },
+  {
+    slug: "solitude",
+    kind: "book",
+    title: "Solitude",
+    heading: [{ text: "Solitude", accent: true }],
+    blurb: "Alone with God, in the quiet place.",
+    year: 2016,
+    cover: "graphite",
+    image: bookCover("solitude", "Solitude: alone with God"),
+    formats: [paperback(6000, 11.99), ebook(3500, 6.99)],
+    description: [
+      "In a world that is always talking, Solitude is an invitation to come away and be alone with God.",
+      "Rev. Stella shows how time set apart with the Lord becomes the place where His voice is heard, strength is renewed and direction becomes clear. A book for anyone who longs for a deeper, more personal walk with God.",
+    ],
+    details: bookDetails(144, 2016),
+  },
+  {
+    slug: "dressing-for-your-destination",
+    kind: "book",
+    title: "Dressing for Your Destination",
+    heading: [{ text: "Dressing for Your " }, { text: "Destination", accent: true }],
+    blurb: "Preparing today for the future God has promised.",
+    year: 2013,
+    cover: "paper",
+    image: bookCover("dressing-for-your-destination", "Dressing for Your Destination"),
+    formats: [paperback(6500, 12.99), ebook(3500, 6.99)],
+    description: [
+      "Where you are going should shape how you prepare. Dressing for Your Destination is a call to clothe yourself today for the future God has promised.",
+      "Rev. Stella encourages readers to see themselves as God sees them, and to grow in the character, conduct and faith their destiny will require.",
+    ],
+    details: bookDetails(168, 2013),
+  },
+  {
+    slug: "divine-visitation",
+    kind: "book",
+    title: "Divine Visitation",
+    heading: [{ text: "Divine " }, { text: "Visitation", accent: true }],
+    blurb: "Positioning your life for the presence of God.",
+    year: 2010,
+    cover: "linen",
+    image: bookCover("divine-visitation", "Divine Visitation"),
+    formats: [paperback(6000, 11.99), ebook(3500, 6.99)],
+    description: [
+      "When God visits, nothing stays the same. Divine Visitation looks at what it means to be visited by God, and how a life is changed by His presence.",
+      "Rev. Stella encourages believers to make room for God, to recognise the seasons of His visitation and to respond with open hearts.",
+    ],
+    details: bookDetails(152, 2010),
   },
   {
     slug: "school-of-prayer",
@@ -199,7 +186,7 @@ export const shopItems: ShopItem[] = [
       },
     ],
     description: [
-      "School of Prayer takes the teaching of The Praying Woman further, in eight weekly lessons for men and women who want to grow from occasional prayer into a steady life of communion with God.",
+      "School of Prayer is eight weekly lessons for men and women who want to grow from occasional prayer into a steady life of communion with God.",
       "Each lesson is a teaching video from Rev. Stella, followed by exercises in the workbook to practise during the week. Work through it alone at your own pace, or gather a small group and go through it together.",
     ],
     details: [

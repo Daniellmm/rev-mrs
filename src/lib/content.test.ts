@@ -35,7 +35,7 @@ describe("content getters", () => {
   });
 
   it("book teachings link to their shop page and video series to Media", () => {
-    expect(teachingHref({ id: "the-praying-woman", kind: "book" })).toBe("/shop/the-praying-woman");
+    expect(teachingHref({ id: "solitude", kind: "book" })).toBe("/shop/solitude");
     expect(teachingHref({ id: "rooted-in-grace", kind: "video-series" })).toBe("/media");
   });
 

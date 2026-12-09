@@ -15,10 +15,10 @@ export const teachings: Teaching[] = [
     image: { src: "/images/placeholders/teaching-video-01.jpg", alt: "A woman ministering on stage with a microphone" },
   },
   {
-    id: "the-praying-woman",
+    id: "raising-a-balanced-child",
     kind: "book",
-    title: "The Praying Woman",
-    blurb: "Building an unshakeable life of prayer",
+    title: "Raising a Balanced Child",
+    blurb: "Faith-filled parenting in the 21st century",
     image: { src: "/images/placeholders/book-01.jpg", alt: "An open Bible resting outdoors" },
   },
   {
@@ -29,10 +29,10 @@ export const teachings: Teaching[] = [
     image: { src: "/images/placeholders/teaching-video-02.jpg", alt: "A congregation worshipping before a lit stage" },
   },
   {
-    id: "wells-of-wisdom",
+    id: "solitude",
     kind: "book",
-    title: "Wells of Wisdom",
-    blurb: "Daily insight from Proverbs for family and work",
+    title: "Solitude",
+    blurb: "Alone with God, in the quiet place",
     image: { src: "/images/placeholders/book-02.jpg", alt: "An open book on a wooden surface" },
   },
   {
@@ -43,10 +43,10 @@ export const teachings: Teaching[] = [
     image: { src: "/images/placeholders/teaching-video-03.jpg", alt: "A woman in a headwrap singing in worship" },
   },
   {
-    id: "a-house-built-on-the-word",
+    id: "the-prepared-bride",
     kind: "book",
-    title: "A House Built on the Word",
-    blurb: "Raising a home that honours God",
+    title: "The Prepared Bride",
+    blurb: "Making ready for the season God is bringing you into",
     image: { src: "/images/placeholders/book-03.jpg", alt: "A hand turning the page of a Bible" },
   },
 ];

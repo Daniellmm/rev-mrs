@@ -66,8 +66,9 @@ export function BooksSlider({ books }: { books: AboutContent["books"] }) {
                   isActive ? "visible opacity-100" : "invisible opacity-0"
                 }`}
               >
-                <div className="relative aspect-[4/3] w-full max-w-md overflow-hidden bg-neutral-900 md:aspect-[4/5]">
-                  <Photo asset={book.image} sizes="(min-width: 768px) 35vw, 90vw" />
+                {/* The book's 3D mockup on a transparent background, shown whole. */}
+                <div className="relative aspect-4/3 w-full max-w-md md:aspect-4/5">
+                  <Photo asset={book.image} fit="contain" sizes="(min-width: 768px) 35vw, 90vw" />
                 </div>
                 <div>
                   <p className="font-sans text-xs font-semibold uppercase tracking-[0.3em] text-paper/60">{book.year}</p>
