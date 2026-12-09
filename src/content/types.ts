@@ -59,7 +59,7 @@ export type AboutContent = {
   closing: { heading: RichHeading; cta: NavItem };
 };
 
-export type PlaceholderPage = "shop" | "events";
+export type PlaceholderPage = "events";
 export type PageIntro = { title: RichHeading; intro: string; images: ImageAsset[]; comingSoon: string };
 
 export type VideoKind = "message" | "short";

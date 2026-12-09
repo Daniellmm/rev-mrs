@@ -34,5 +34,4 @@ All photos are from [Unsplash](https://unsplash.com) under the [Unsplash License
 | `media-strip-01.jpg` | see page | https://unsplash.com/photos/a-woman-standing-in-front-of-a-crowd-of-people-X0qy43vrwj8 |
 | `media-strip-02.jpg` | see page | https://unsplash.com/photos/people-raising-their-hands-during-daytime-1vR0TtVM9bo |
 | `media-strip-03.jpg` | see page | https://unsplash.com/photos/a-group-of-women-standing-next-to-each-other-PxNOdMpuYCM |
-| `shop-hero.jpg` | see page | https://unsplash.com/photos/bible-page-on-gray-concrete-surface-9zsHNt5OpqE |
 | `events-hero.jpg` | see page | https://unsplash.com/photos/shallow-focus-photography-of-hand-and-people-RAZQiZOX3mU |

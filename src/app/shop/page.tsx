@@ -1,16 +1,19 @@
 import type { Metadata } from "next";
-import { ComingSoon } from "@/components/sections/shared/ComingSoon";
-import { PageHero } from "@/components/sections/shared/PageHero";
-import { getPageIntro } from "@/lib/content";
+import { BooksSection } from "@/components/sections/shop/BooksSection";
+import { getShopContent, getShopItems } from "@/lib/content";
+import { booksNewestFirst } from "@/lib/shop";
 
-export const metadata: Metadata = { title: "Shop" };
+export async function generateMetadata(): Promise<Metadata> {
+  const content = await getShopContent();
+  return { title: "Shop", description: content.description };
+}
 
 export default async function ShopPage() {
-  const intro = await getPageIntro("shop");
+  const [content, items] = await Promise.all([getShopContent(), getShopItems()]);
   return (
     <>
-      <PageHero intro={intro} variant="single" />
-      <ComingSoon text={intro.comingSoon} />
+      <h1 className="sr-only">{content.title}</h1>
+      <BooksSection books={booksNewestFirst(items)} content={content} />
     </>
   );
 }

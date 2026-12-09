@@ -1,22 +1,5 @@
-import type { AudioMessage, CoverStyle } from "@/content/types";
-
-/** The five cover designs from the approved mockup: background, text colour, accent colour. */
-const STYLES: Record<CoverStyle, { box: string; accent: string }> = {
-  ember: {
-    box: "bg-[radial-gradient(circle_at_75%_15%,#e41620_0%,#6d0b10_30%,#140405_70%)] text-paper",
-    accent: "text-paper",
-  },
-  paper: { box: "bg-paper text-ink", accent: "text-accent" },
-  graphite: {
-    box: "bg-[linear-gradient(160deg,#2a2a2a,#0a0a0a)] text-paper ring-1 ring-inset ring-paper/10",
-    accent: "text-accent",
-  },
-  flare: {
-    box: "bg-[radial-gradient(circle_at_20%_90%,#e41620_0%,#3b0609_35%,#0a0a0a_70%)] text-paper",
-    accent: "text-paper",
-  },
-  linen: { box: "bg-[linear-gradient(200deg,#f2efe9,#d9d4cb)] text-ink", accent: "text-accent" },
-};
+import { COVER_STYLES } from "@/components/ui/cover-styles";
+import type { AudioMessage } from "@/content/types";
 
 const SIZES = {
   card: { box: "w-full rounded-md p-4", mark: "text-[10px]", plain: "text-2xl", accent: "text-[1.9rem]" },
@@ -26,7 +9,7 @@ const SIZES = {
 
 /** A typographic cover for an audio message (Drive files have no artwork). Decorative. */
 export function AudioCover({ track, size = "card" }: { track: AudioMessage; size?: keyof typeof SIZES }) {
-  const style = STYLES[track.cover];
+  const style = COVER_STYLES[track.cover];
   const sizing = SIZES[size];
 
   if (size === "art") return <span aria-hidden="true" className={`block ${sizing.box} ${style.box}`} />;
