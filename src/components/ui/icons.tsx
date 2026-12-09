@@ -1,4 +1,4 @@
-/** Plain line icons for the buy rows. Decorative: each row's label says where it goes. */
+/** Plain line icons. Decorative: the text beside each one says what it is. */
 const PROPS = {
   width: 20,
   height: 20,
@@ -33,6 +33,14 @@ export function MailIcon() {
     <svg {...PROPS}>
       <rect x="3" y="5" width="18" height="14" rx="2" />
       <path d="m4 7 8 6 8-6" />
+    </svg>
+  );
+}
+
+export function PhoneIcon() {
+  return (
+    <svg {...PROPS}>
+      <path d="M5 4h3.5l1.5 4-2 1.5a11 11 0 0 0 6.5 6.5l1.5-2 4 1.5V19a1.5 1.5 0 0 1-1.6 1.5A16 16 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4Z" />
     </svg>
   );
 }

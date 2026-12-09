@@ -8,7 +8,7 @@ import { gsap, useGSAP } from "@/lib/gsap";
 import { MOTION_OK } from "@/lib/motion";
 import { buyLink, itemLabel, orderMessage } from "@/lib/shop";
 import { FormatPicker } from "./FormatPicker";
-import { BagIcon, ChatIcon, MailIcon } from "./icons";
+import { BagIcon, ChatIcon, MailIcon } from "@/components/ui/icons";
 import { ItemCover } from "./ItemCover";
 import { Price } from "./Price";
 

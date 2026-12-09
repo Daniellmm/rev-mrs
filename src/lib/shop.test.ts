@@ -3,7 +3,6 @@ import type { ItemFormat, ShopItem } from "@/content/types";
 import {
   booksNewestFirst,
   buyLink,
-  emailHref,
   formatPrice,
   fromPrice,
   itemLabel,
@@ -12,7 +11,6 @@ import {
   relatedItems,
   sectionOrder,
   titleCount,
-  whatsappHref,
 } from "./shop";
 
 function make(partial: Partial<ShopItem> & Pick<ShopItem, "slug" | "kind" | "year">): ShopItem {
@@ -98,7 +96,7 @@ describe("relatedItems", () => {
   it("returns nothing for a catalogue of one", () => expect(relatedItems([b2018], b2018)).toEqual([]));
 });
 
-describe("order links", () => {
+describe("orderMessage", () => {
   it("writes the order message", () =>
     expect(orderMessage({ title: "Arise & Shine" }, { label: "Paperback" }, "order")).toBe(
       "Hello, I'd like to order Arise & Shine (Paperback).",
@@ -107,16 +105,6 @@ describe("order links", () => {
     expect(orderMessage({ title: "School of Prayer" }, { label: "Online course" }, "sign up for")).toBe(
       "Hello, I'd like to sign up for School of Prayer (Online course).",
     ));
-  it("builds a WhatsApp link from the digits of the phone number", () =>
-    expect(whatsappHref("+234 000 000 0000", "Hello, I'd like to order Arise & Shine (Paperback).")).toBe(
-      "https://wa.me/2340000000000?text=Hello%2C%20I'd%20like%20to%20order%20Arise%20%26%20Shine%20(Paperback).",
-    ));
-  it("builds a mailto link with subject and body", () =>
-    expect(emailHref("hello@example.com", "Order: Arise & Shine (Paperback)", "Hi")).toBe(
-      "mailto:hello@example.com?subject=Order%3A%20Arise%20%26%20Shine%20(Paperback)&body=Hi",
-    ));
-  it("leaves the body out when there is none", () =>
-    expect(emailHref("hello@example.com", "Bulk order")).toBe("mailto:hello@example.com?subject=Bulk%20order"));
 });
 
 describe("buyLink", () => {

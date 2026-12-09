@@ -4,7 +4,7 @@ import { AccentHeading } from "@/components/ui/AccentHeading";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import type { ShopContent } from "@/content/types";
-import { emailHref } from "@/lib/shop";
+import { emailHref } from "@/lib/links";
 
 /** Closing band: bulk orders by email. */
 export function OrderBand({ closing, email }: { closing: ShopContent["closing"]; email: string }) {

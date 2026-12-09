@@ -1,4 +1,5 @@
 import type { BuyOption, ItemFormat, Price, ShopItem, ShopItemKind, SiteSettings } from "@/content/types";
+import { emailHref, whatsappHref } from "./links";
 
 const NAIRA = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
 const DOLLARS = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
@@ -49,15 +50,6 @@ export function relatedItems(items: ShopItem[], item: ShopItem, count = 3): Shop
 
 export function orderMessage(item: Pick<ShopItem, "title">, format: Pick<ItemFormat, "label">, verb: string): string {
   return `Hello, I'd like to ${verb} ${item.title} (${format.label}).`;
-}
-
-export function whatsappHref(phone: string, message: string): string {
-  return `https://wa.me/${phone.replace(/\D/g, "")}?text=${encodeURIComponent(message)}`;
-}
-
-export function emailHref(email: string, subject: string, body?: string): string {
-  const query = `subject=${encodeURIComponent(subject)}${body ? `&body=${encodeURIComponent(body)}` : ""}`;
-  return `mailto:${email}?${query}`;
 }
 
 /**
