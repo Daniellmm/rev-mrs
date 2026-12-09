@@ -11,7 +11,7 @@ import { gsap, useGSAP } from "@/lib/gsap";
 import { watchUrl } from "@/lib/youtube/links";
 import { MOTION_OK } from "@/lib/motion";
 import { MediaImage } from "./MediaImage";
-import { useDialog } from "./use-dialog";
+import { useDialog } from "@/components/ui/use-dialog";
 import { createPlayer, type PlayerHandle } from "./youtube-player";
 
 /** One wheel or trackpad gesture moves one Short. */

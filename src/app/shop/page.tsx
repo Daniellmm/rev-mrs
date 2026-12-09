@@ -3,6 +3,7 @@ import { BooksSection } from "@/components/sections/shop/BooksSection";
 import { OrderBand } from "@/components/sections/shop/OrderBand";
 import { ResourcesSection } from "@/components/sections/shop/ResourcesSection";
 import { ShopHero } from "@/components/sections/shop/ShopHero";
+import { BuyButton } from "@/components/shop/BuyButton";
 import { getShopContent, getShopItem, getShopItems, getSiteSettings } from "@/lib/content";
 import { booksNewestFirst, itemsOfKind } from "@/lib/shop";
 
@@ -29,7 +30,14 @@ export default async function ShopPage() {
   return (
     <>
       <h1 className="sr-only">{content.title}</h1>
-      {featured && <ShopHero item={featured} content={content} jump={jump} />}
+      {featured && (
+        <ShopHero
+          item={featured}
+          content={content}
+          jump={jump}
+          actions={<BuyButton item={featured} content={content} contact={site.contact} />}
+        />
+      )}
       <BooksSection books={books} content={content} />
       <ResourcesSection courses={courses} series={series} content={content} />
       <OrderBand closing={content.closing} email={site.contact.email} />
