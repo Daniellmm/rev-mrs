@@ -4,14 +4,89 @@ import Link from "next/link";
 import { Suspense, useCallback, useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useSmoothScroll } from "@/components/motion/SmoothScroll";
-import type { NavItem, SiteSettings } from "@/content/types";
+import type { MainNavItem, SiteSettings } from "@/content/types";
 import { Wordmark } from "@/components/ui/Wordmark";
 import { gsap } from "@/lib/gsap";
 import { MOTION_OK } from "@/lib/motion";
+import type { EventsMenuData } from "./EventsMenu";
 import { NavActiveMarker } from "./NavActiveMarker";
 import { NAV_LIQUID, NAV_PILL } from "./nav-styles";
 
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+/** Controls Tab can reach: not the ones inside a collapsed (inert) group. */
+function focusables(panel: HTMLElement): HTMLElement[] {
+  return [...panel.querySelectorAll<HTMLElement>(FOCUSABLE)].filter((el) => !el.closest("[inert]"));
+}
+
+/**
+ * Events in the drawer: a button that opens the programmes and "All events" below it, instead of
+ * going straight to /events. The list grows open (instantly under reduced motion) and is inert
+ * while closed, so Tab skips it.
+ */
+function EventsGroup({ events, onNavigate }: { events: EventsMenuData; onNavigate: () => void }) {
+  const [expanded, setExpanded] = useState(false);
+  const listId = useId();
+
+  return (
+    <>
+      <button
+        type="button"
+        aria-expanded={expanded}
+        aria-controls={listId}
+        onClick={() => setExpanded((value) => !value)}
+        className={`${NAV_PILL} flex w-full items-center justify-between px-4 py-3 text-lg aria-expanded:text-paper`}
+      >
+        <span aria-hidden="true" className={NAV_LIQUID} />
+        {events.label}
+        <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 transition-transform duration-300 group-aria-expanded:rotate-180" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M6 9l6 6 6-6" />
+        </svg>
+        <Suspense fallback={null}>
+          <NavActiveMarker href={events.href} />
+        </Suspense>
+      </button>
+      <div
+        id={listId}
+        inert={!expanded}
+        className={`grid transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none ${
+          expanded ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+        }`}
+      >
+        <div className="min-h-0 overflow-hidden">
+          <ul className="space-y-1 pl-4 pt-1">
+            {events.programmes.map((programme) => (
+              <li key={programme.href}>
+                <Link
+                  href={programme.href}
+                  onClick={onNavigate}
+                  className="flex items-baseline gap-2 rounded-full px-4 py-2 font-sans text-base text-paper/70 transition-colors hover:text-paper focus-visible:text-paper"
+                >
+                  {programme.title}
+                  {programme.short && (
+                    <span className="rounded-full border border-paper/30 px-1.5 text-[0.6rem] font-semibold tracking-[0.2em]">
+                      {programme.short}
+                    </span>
+                  )}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <Link
+                href={events.all.href}
+                onClick={onNavigate}
+                className="flex items-center gap-2 rounded-full px-4 py-2 font-sans text-base font-semibold text-paper/85 transition-colors hover:text-paper focus-visible:text-paper"
+              >
+                {events.all.label}
+                <span aria-hidden="true">→</span>
+              </Link>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </>
+  );
+}
 
 /**
  * Drawer that slides in from the left below `lg`, over a dimmed, blurred page.
@@ -21,9 +96,12 @@ const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1
 export function MobileMenu({
   nav,
   wordmark,
+  events,
 }: {
-  nav: NavItem[];
+  nav: MainNavItem[];
   wordmark: SiteSettings["wordmark"];
+  /** When set, the Events item opens into this list. */
+  events?: EventsMenuData;
 }) {
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -53,7 +131,7 @@ export function MobileMenu({
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     lenis?.stop();
-    panel?.querySelector<HTMLElement>(FOCUSABLE)?.focus();
+    if (panel) focusables(panel)[0]?.focus();
 
     const mm = gsap.matchMedia();
     mm.add(MOTION_OK, () => {
@@ -68,7 +146,7 @@ export function MobileMenu({
         return;
       }
       if (event.key !== "Tab" || !panel) return;
-      const items = [...panel.querySelectorAll<HTMLElement>(FOCUSABLE)];
+      const items = focusables(panel);
       if (items.length === 0) return;
       const first = items[0];
       const last = items[items.length - 1];
@@ -141,13 +219,17 @@ export function MobileMenu({
                 <ul className="space-y-2">
                   {nav.map((item) => (
                     <li key={item.href}>
-                      <Link href={item.href} onClick={() => close(false)} className={`${NAV_PILL} flex px-4 py-3 text-lg`}>
-                        <span aria-hidden="true" className={NAV_LIQUID} />
-                        {item.label}
-                        <Suspense fallback={null}>
-                          <NavActiveMarker href={item.href} />
-                        </Suspense>
-                      </Link>
+                      {item.menu === "events" && events ? (
+                        <EventsGroup events={events} onNavigate={() => close(false)} />
+                      ) : (
+                        <Link href={item.href} onClick={() => close(false)} className={`${NAV_PILL} flex px-4 py-3 text-lg`}>
+                          <span aria-hidden="true" className={NAV_LIQUID} />
+                          {item.label}
+                          <Suspense fallback={null}>
+                            <NavActiveMarker href={item.href} />
+                          </Suspense>
+                        </Link>
+                      )}
                     </li>
                   ))}
                 </ul>

@@ -137,6 +137,11 @@ body {
 }
 
 @media (hover: hover) and (pointer: fine) {
+  /*
+   * A menu button stays filled while its menu is open (EventsMenu), on mouse devices only: on touch,
+   * a filled pill means the current page.
+   */
+  [aria-expanded="true"] > .nav-liquid,
   :hover > .nav-liquid {
     transform: translateY(0);
     transition-duration: 0.65s;
@@ -165,6 +170,12 @@ body {
     transform: none;
     opacity: 1;
     transition-duration: 0.2s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) and (hover: hover) and (pointer: fine) {
+  [aria-expanded="true"] > .nav-liquid {
+    opacity: 1;
   }
 }
 
