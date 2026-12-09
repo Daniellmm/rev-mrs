@@ -127,20 +127,24 @@ describe("buyLink", () => {
     expect(buyLink({ kind: "store", label: "Buy on Selar", href: "https://selar.co/x" }, order, contact)).toEqual({
       href: "https://selar.co/x",
       newTab: true,
+      placeholder: false,
     }));
-  it("keeps a placeholder store link in the same tab", () =>
+  it("keeps a placeholder store link in the same tab and marks it, so a click can go nowhere", () =>
     expect(buyLink({ kind: "store", label: "Buy on Amazon", href: "#" }, order, contact)).toEqual({
       href: "#",
       newTab: false,
+      placeholder: true,
     }));
   it("sends WhatsApp orders to the ministry's number in a new tab", () =>
     expect(buyLink({ kind: "whatsapp", label: "Order on WhatsApp" }, order, contact)).toEqual({
       href: "https://wa.me/2340000000000?text=Hello",
       newTab: true,
+      placeholder: false,
     }));
   it("sends email orders to the ministry's address", () =>
     expect(buyLink({ kind: "email", label: "Order by email" }, order, contact)).toEqual({
       href: "mailto:hello@example.com?subject=Order%3A%20X%20(Ebook)&body=Hello",
       newTab: false,
+      placeholder: false,
     }));
 });

@@ -142,6 +142,7 @@ export function WhereToBuySheet({
                 <a
                   href={link.href}
                   {...(link.newTab ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  onClick={link.placeholder ? (event) => event.preventDefault() : undefined}
                   className="group flex items-center gap-4 py-4"
                 >
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-paper/10 transition-colors group-hover:bg-paper group-hover:text-ink">

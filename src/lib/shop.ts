@@ -62,19 +62,22 @@ export function emailHref(email: string, subject: string, body?: string): string
 
 /**
  * Where a buy option goes. Stores and WhatsApp open in a new tab, except a placeholder `#`
- * store link, which would only open a second copy of the page.
+ * store link: a new tab would only be a second copy of the page, and following it in place would
+ * scroll the page behind the sheet to the top. `placeholder` tells the sheet to cancel the click.
  */
 export function buyLink(
   option: BuyOption,
   order: { message: string; subject: string },
   contact: SiteSettings["contact"],
-): { href: string; newTab: boolean } {
+): { href: string; newTab: boolean; placeholder: boolean } {
   switch (option.kind) {
-    case "store":
-      return { href: option.href, newTab: option.href !== "#" };
+    case "store": {
+      const placeholder = option.href === "#";
+      return { href: option.href, newTab: !placeholder, placeholder };
+    }
     case "whatsapp":
-      return { href: whatsappHref(contact.phone, order.message), newTab: true };
+      return { href: whatsappHref(contact.phone, order.message), newTab: true, placeholder: false };
     case "email":
-      return { href: emailHref(contact.email, order.subject, order.message), newTab: false };
+      return { href: emailHref(contact.email, order.subject, order.message), newTab: false, placeholder: false };
   }
 }
