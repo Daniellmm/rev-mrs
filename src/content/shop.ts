@@ -34,6 +34,8 @@ export const shopContent: ShopContent = {
     close: "Close",
     orderSubject: "Order",
     jumpNav: "Shop sections",
+    aboutLead: "About the",
+    excerptLead: "From the",
     related: [{ text: "More from Rev. " }, { text: "Stella", accent: true }],
   },
   closing: {
@@ -234,7 +236,7 @@ export const shopItems: ShopItem[] = [
     formats: [
       {
         id: "mentorship",
-        label: "Mentorship",
+        label: "Live online",
         price: { ngn: 60000, usd: 69 },
         note: "Live online sessions, limited places",
         buy: [ORDER_ON_WHATSAPP, ORDER_BY_EMAIL],

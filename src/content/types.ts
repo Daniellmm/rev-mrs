@@ -199,6 +199,10 @@ export type ShopContent = {
     orderSubject: string;
     /** The jump links' nav label. */
     jumpNav: string;
+    /** "About the", before the kind's noun: "About the book". */
+    aboutLead: string;
+    /** "From the", before the kind's noun: the excerpt's caption. */
+    excerptLead: string;
     related: RichHeading;
   };
   closing: { heading: RichHeading; text: string; cta: string; subject: string };
