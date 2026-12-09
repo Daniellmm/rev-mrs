@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, type ReactNode } from "react";
-import { gsap, useGSAP } from "@/lib/gsap";
+import { gsap, markScrubbed, useGSAP } from "@/lib/gsap";
 import { MOTION_OK } from "@/lib/motion";
 
 /** Background that eases from 1.15× to 1× while its section scrolls through the viewport. */
@@ -12,6 +12,7 @@ export function ScrubZoom({ children, className }: { children: ReactNode; classN
     () => {
       const mm = gsap.matchMedia();
       mm.add(MOTION_OK, () => {
+        markScrubbed(ref.current);
         gsap.fromTo(
           ref.current,
           { scale: 1.15 },

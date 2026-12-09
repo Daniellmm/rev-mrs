@@ -9,6 +9,16 @@ gsap.registerPlugin(Flip, ScrollTrigger, SplitText, useGSAP);
 
 export { Flip, gsap, ScrollTrigger, SplitText, useGSAP };
 
+/**
+ * Marks elements that GSAP moves on every scroll frame (scrubbed tweens). Without the hint, Chrome
+ * re-rasters the layer at each new fractional offset or scale; at Retina size that saturates a
+ * laptop GPU and scrolling drops frames. Call it inside the gsap.matchMedia (or context) that runs
+ * the animation, so its revert() takes the hint off again.
+ */
+export function markScrubbed(targets: Element | Element[] | null): void {
+  if (targets) gsap.set(targets, { willChange: "transform" });
+}
+
 let pendingRefresh = 0;
 
 /**

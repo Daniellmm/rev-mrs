@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, type ReactNode } from "react";
-import { gsap, useGSAP } from "@/lib/gsap";
+import { gsap, markScrubbed, useGSAP } from "@/lib/gsap";
 import { DESKTOP, MOTION_OK } from "@/lib/motion";
 
 /**
@@ -26,6 +26,7 @@ export function Parallax({
         const { motion, desktop } = context.conditions as { motion: boolean; desktop: boolean };
         if (!motion) return;
         const travel = (speed * 20 * (desktop ? 1 : 0.5)) / 2;
+        markScrubbed(ref.current);
         gsap.fromTo(
           ref.current,
           { yPercent: -travel },

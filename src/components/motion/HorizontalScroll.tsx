@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
-import { gsap, useGSAP } from "@/lib/gsap";
+import { gsap, markScrubbed, useGSAP } from "@/lib/gsap";
 import { scrollForItem } from "@/lib/horizontal";
 import { DESKTOP, MOTION_OK } from "@/lib/motion";
 import { useSmoothScroll } from "./SmoothScroll";
@@ -41,6 +41,8 @@ export function HorizontalScroll({
         const bar = barRef.current;
         if (!track || !bar) return;
         track.dataset.pinned = "";
+        // The bar too: scaled on every update, it would otherwise repaint the whole pinned section.
+        markScrubbed([track, bar]);
         const distance = () => Math.max(0, track.scrollWidth - window.innerWidth);
 
         const tween = gsap.to(track, {
