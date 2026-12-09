@@ -113,3 +113,95 @@ export type AudioMessage = {
 };
 
 export type MediaLibrary = { spotlight: Video[]; messages: Video[]; shorts: Video[]; audio: AudioMessage[] };
+
+/** Both prices of a shop format. */
+export type Price = { ngn: number; usd: number };
+
+/** One way to buy a format. WhatsApp and email links are built from the site's contact details. */
+export type BuyOption =
+  | { kind: "store"; label: string; detail?: string; href: string }
+  | { kind: "whatsapp"; label: string; detail?: string }
+  | { kind: "email"; label: string; detail?: string };
+
+export type ItemFormat = {
+  /** "paperback", "ebook", "audiobook", "course"… unique within its item. */
+  id: string;
+  label: string;
+  price: Price;
+  /** "Ships in 3–5 days" */
+  note?: string;
+  /** At least one. */
+  buy: BuyOption[];
+};
+
+export type ShopItemKind = "book" | "course" | "series";
+
+export type ShopItem = {
+  /** URL segment. Books reuse the About and Home ids. */
+  slug: string;
+  kind: ShopItemKind;
+  title: string;
+  /** The title split into parts; accent parts drive the cover and headings. */
+  heading: RichHeading;
+  blurb: string;
+  /** Books show it in their label; books are sorted newest first. */
+  year: number;
+  /** Courses and series (required for them): "8 weeks · Online". */
+  meta?: string;
+  /** Reuses the Media audio-cover palettes. */
+  cover: CoverStyle;
+  /** A real front cover. */
+  image?: ImageAsset;
+  /** At least one. */
+  formats: ItemFormat[];
+  description: string[];
+  details: { label: string; value: string }[];
+  /** Chapters, lessons or messages. */
+  contents?: string[];
+  excerpt?: RichHeading;
+};
+
+/** Words that change with the item's kind. */
+export type ShopKindWords = {
+  /** "Book": the start of its label, uppercased. */
+  label: string;
+  /** "book": "About the book", "From the book". */
+  noun: string;
+  /** "Chapters", "Lessons" or "Messages". */
+  contents: string;
+  /** "order" or "sign up for", in the order message. */
+  verb: string;
+};
+
+export type ShopContent = {
+  /** The visually hidden h1. */
+  title: string;
+  description: string;
+  /** On covers and spines. */
+  coverAuthor: string;
+  featured: { slug: string; label: string };
+  sections: {
+    /** `label`, `courses` and `series` are both the jump-link pills and the group headings. */
+    books: { label: string; heading: RichHeading; count: { one: string; other: string } };
+    resources: { heading: RichHeading; courses: string; series: string };
+  };
+  kinds: Record<ShopItemKind, ShopKindWords>;
+  ui: {
+    buy: string;
+    details: string;
+    from: string;
+    back: string;
+    /** The format picker's hidden legend. */
+    format: string;
+    sheetTitle: string;
+    close: string;
+    /** "Order", the start of an order email's subject. */
+    orderSubject: string;
+    /** The jump links' nav label. */
+    jumpNav: string;
+    related: RichHeading;
+  };
+  closing: { heading: RichHeading; text: string; cta: string; subject: string };
+  /** The sheet's placeholder note; "" hides it. */
+  notice: string;
+};
