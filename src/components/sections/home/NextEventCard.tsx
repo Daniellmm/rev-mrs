@@ -1,13 +1,13 @@
 import Link from "next/link";
 import type { EventItem } from "@/content/types";
-import { formatEventDate } from "@/lib/events";
+import { eventHref, formatEventDate } from "@/lib/events";
 import { Photo } from "@/components/ui/Photo";
 
 /** Small "Next event" card in the hero (Tony Robbins reference). */
 export function NextEventCard({ event, timeZone }: { event: EventItem; timeZone: string }) {
   return (
     <Link
-      href="/events"
+      href={eventHref(event)}
       className="group flex w-full max-w-sm items-center gap-4 rounded-sm border border-paper/20 bg-ink/70 p-3 pr-5 backdrop-blur-md transition-colors hover:border-paper/50"
     >
       <div className="relative aspect-square w-20 shrink-0 overflow-hidden rounded-sm">
