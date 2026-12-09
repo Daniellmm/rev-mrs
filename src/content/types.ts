@@ -238,3 +238,38 @@ export type ShopContent = {
   /** The sheet's placeholder note; "" hides it. */
   notice: string;
 };
+
+/** A reason to get in touch. Its Email and WhatsApp links open with `subject` and `message` filled in. */
+export type ContactTopic = {
+  id: string;
+  title: string;
+  blurb: string;
+  /** The email's subject. */
+  subject: string;
+  /** The WhatsApp message, and the email's body. */
+  message: string;
+  /** A page on the site that may answer it first, such as the Shop for orders. */
+  link?: NavItem;
+};
+
+/** The Contact page's words. The email address and phone number come from the site settings. */
+export type ContactContent = {
+  hero: { label: string; title: RichHeading; intro: string };
+  channels: {
+    /** The cards' hidden list label. */
+    label: string;
+    email: { label: string; action: string; subject: string };
+    phone: { label: string; action: string };
+    whatsapp: { label: string; action: string; message: string };
+  };
+  topics: {
+    label: string;
+    heading: RichHeading;
+    intro: string;
+    /** Each topic's link labels. */
+    email: string;
+    whatsapp: string;
+    items: ContactTopic[];
+  };
+  follow: { label: string; heading: RichHeading; intro: string };
+};

@@ -3,6 +3,7 @@ import { teachingHref } from "@/content/teachings";
 import { events } from "@/content/events";
 import {
   getAboutContent,
+  getContactContent,
   getEventProgramme,
   getEventProgrammes,
   getEventsContent,
@@ -13,9 +14,9 @@ import {
 } from "./content";
 
 describe("content getters", () => {
-  it("site settings expose the five pages and the wordmark", async () => {
+  it("site settings expose the six pages and the wordmark", async () => {
     const site = await getSiteSettings();
-    expect(site.nav.map((item) => item.href)).toEqual(["/", "/about", "/media", "/shop", "/events"]);
+    expect(site.nav.map((item) => item.href)).toEqual(["/", "/about", "/media", "/shop", "/events", "/contact"]);
     expect(site.wordmark).toEqual({ caps: "REV.", accent: "Stella" });
   });
 
@@ -100,5 +101,17 @@ describe("content getters", () => {
     const content = await getEventsContent();
     expect(content.menu.all.href).toBe("/events");
     expect(content.programmePage.cta.href).toBe("/events");
+  });
+
+  it("contact topics have unique ids and a subject and message for the links they prefill", async () => {
+    const { topics } = await getContactContent();
+    const ids = topics.items.map((topic) => topic.id);
+    expect(ids.length).toBeGreaterThan(0);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const topic of topics.items) {
+      expect(topic.subject.trim()).not.toBe("");
+      expect(topic.message.trim()).not.toBe("");
+      if (topic.link) expect(topic.link.href).toMatch(/^\//);
+    }
   });
 });

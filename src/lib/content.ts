@@ -3,6 +3,7 @@
  * Stage 2 replaces these bodies with Sanity queries; the signatures stay the same.
  */
 import { aboutContent } from "@/content/about";
+import { contactContent } from "@/content/contact";
 import { eventProgrammes, eventsContent, wordForToday } from "@/content/events";
 import { homeContent } from "@/content/home";
 import { pageIntros } from "@/content/pages";
@@ -11,6 +12,7 @@ import { siteSettings, socialLinks } from "@/content/site";
 import { teachings } from "@/content/teachings";
 import type {
   AboutContent,
+  ContactContent,
   EventProgramme,
   EventsContent,
   HomeContent,
@@ -38,6 +40,10 @@ export async function getHomeContent(): Promise<HomeContent> {
 
 export async function getAboutContent(): Promise<AboutContent> {
   return aboutContent;
+}
+
+export async function getContactContent(): Promise<ContactContent> {
+  return contactContent;
 }
 
 export async function getTeachings(): Promise<Teaching[]> {

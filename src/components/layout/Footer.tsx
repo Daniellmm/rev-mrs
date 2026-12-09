@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getSiteSettings, getSocialLinks } from "@/lib/content";
+import { telHref } from "@/lib/links";
 import { Reveal } from "@/components/motion/Reveal";
 import { Container } from "@/components/ui/Container";
 import { SectionLabel } from "@/components/ui/SectionLabel";
@@ -41,7 +42,7 @@ export async function Footer() {
             <SectionLabel>Get in touch</SectionLabel>
             <ul className="mt-5 space-y-3">
               <li>
-                <a href={`tel:${site.contact.phone.replace(/\s/g, "")}`} className={linkClass}>
+                <a href={telHref(site.contact.phone)} className={linkClass}>
                   {site.contact.phone}
                 </a>
               </li>
@@ -83,9 +84,9 @@ export async function Footer() {
         <div className="mt-16 flex flex-col gap-3 border-t border-paper/10 pt-6 font-sans text-sm text-paper/60 md:flex-row md:items-center md:justify-between">
           <p>
             Have a question?{" "}
-            <a href={`mailto:${site.contact.email}`} className="text-paper underline underline-offset-4">
+            <Link href="/contact" className="text-paper underline underline-offset-4">
               Get in touch
-            </a>
+            </Link>
           </p>
           <p>© 2026 Rev. Stella. All rights reserved.</p>
         </div>
