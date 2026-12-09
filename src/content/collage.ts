@@ -3,12 +3,12 @@ import type { ImageAsset } from "./types";
 
 /** Ministry moments shared by the About hero collage and the Home social collage. */
 export const collage: ImageAsset[] = [
-  { src: "/images/rev/story-portrait.jpg", alt: "Worshippers lifting their hands in a church hall" },
+  { src: "/images/rev/story-portrait.jpg", alt: "Rev. Stella dancing in worship in a yellow outfit" },
   { src: "/images/placeholders/about-collage-02.jpg", alt: "A woman raising her hand during a worship service" },
-  { src: "/images/rev/about-portrait.jpg", alt: "A woman in a headwrap worshipping with eyes closed" },
-  { src: "/images/placeholders/about-collage-04.jpg", alt: "A woman praying with her hands together" },
-  { src: "/images/rev/meet-portrait.jpg", alt: "Women worshipping together at a church gathering" },
-  { src: "/images/placeholders/about-collage-06.jpg", alt: "A preacher at a pulpit beside a tall arched window" },
+  { src: "/images/rev/about-portrait.jpg", alt: "Rev. Stella seated, in a brown beaded dress and hat" },
+  { src: "/images/rev/nine.jpg", alt: "Rev. Stella laying hands in prayer on a minister at a conference" },
+  { src: "/images/rev/meet-portrait.jpg", alt: "Rev. Stella smiling in a yellow outfit and matching hat" },
+  { src: "/images/rev/eight.jpg", alt: "Rev. Stella in a red headwrap speaking at a conference podium" },
   { src: "/images/placeholders/about-collage-07.jpg", alt: "An open Bible on a weathered wooden table" },
-  { src: "/images/placeholders/about-collage-08.jpg", alt: "A woman in a headwrap praying during a service" },
+  { src: "/images/rev/ten.jpg", alt: "Rev. Stella in a blue headwrap praying into a microphone at a podium" },
 ];
