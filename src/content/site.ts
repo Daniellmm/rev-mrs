@@ -16,7 +16,17 @@ export const siteSettings: SiteSettings = {
     { label: "Contact", href: "/contact" },
   ],
   give: { label: "Give", href: "#" },
-  contact: { phone: "+234 000 000 0000", email: "hello@example.com" },
+  contact: {
+    phone: "+234 701 325 7472",
+    email: "hello@stellaajetomobi.com",
+    office: {
+      name: "Men of Issachar Vision HQ",
+      address: ["144 Oyo Road, Olororo Bus Stop", "Ojoo, Ibadan, Oyo State"],
+      // Google's own listing name and id for the HQ: they put the pin on the church, not on the road.
+      mapQuery: "Men Of Issachar Vision Church, Olororo Ojoo, Ibadan",
+      placeId: "ChIJS6za3XjtORARzIFtn1mxQwM",
+    },
+  },
   scripture: {
     text: "Arise, shine; for thy light is come, and the glory of the LORD is risen upon thee.",
     reference: "Isaiah 60:1",

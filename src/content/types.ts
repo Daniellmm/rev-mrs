@@ -18,10 +18,13 @@ export type SiteSettings = {
   give: NavItem;
   /** Shown in full in the home hero; the wordmark stays the short logo. */
   fullName: { title: string; first: string; last: string };
-  contact: { phone: string; email: string };
+  contact: { phone: string; email: string; office: Office };
   scripture: { text: string; reference: string };
   footerLine: string;
 };
+
+/** Where the ministry's office is. `mapQuery` and `placeId` are how Google Maps lists it. */
+export type Office = { name: string; address: string[]; mapQuery: string; placeId: string };
 
 export type Stat = { value: number; suffix: string; label: string };
 
@@ -270,6 +273,14 @@ export type ContactContent = {
     email: string;
     whatsapp: string;
     items: ContactTopic[];
+  };
+  visit: {
+    label: string;
+    heading: RichHeading;
+    intro: string;
+    directions: string;
+    /** The map's title, for screen readers. */
+    map: string;
   };
   follow: { label: string; heading: RichHeading; intro: string };
 };

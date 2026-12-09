@@ -13,7 +13,7 @@ export const contactContent: ContactContent = {
     phone: { label: "Call", action: "Call the ministry" },
     whatsapp: {
       label: "WhatsApp",
-      action: "Start a chat",
+      action: "Start a chat", 
       message: "Hello, I'd like to get in touch with the ministry.",
     },
   },
@@ -61,6 +61,13 @@ export const contactContent: ContactContent = {
         message: "Hello, I'd like to get in touch with the ministry.",
       },
     ],
+  },
+  visit: {
+    label: "Visit",
+    heading: [{ text: "Visit the " }, { text: "office", accent: true }],
+    intro: "Rev. Stella's office is at the headquarters of Men of Issachar Vision in Ojoo, Ibadan.",
+    directions: "Get directions",
+    map: "Map showing the office",
   },
   follow: {
     label: "Follow",

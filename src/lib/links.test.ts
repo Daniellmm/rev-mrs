@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { emailHref, telHref, whatsappHref } from "./links";
+import { directionsHref, emailHref, mapEmbedHref, telHref, whatsappHref } from "./links";
 
 describe("whatsappHref", () => {
   it("builds a WhatsApp link from the digits of the phone number", () =>
@@ -22,4 +22,22 @@ describe("telHref", () => {
     expect(telHref("+234 803 000 0000")).toBe("tel:+2348030000000"));
   it("drops the dashes, dots and brackets people write numbers with", () =>
     expect(telHref("(0803) 000-00.00")).toBe("tel:08030000000"));
+});
+
+describe("mapEmbedHref", () => {
+  it("builds a Google Maps embed that searches for the place", () =>
+    expect(mapEmbedHref("Men Of Issachar Vision Church, Olororo Ojoo, Ibadan")).toBe(
+      "https://www.google.com/maps?q=Men%20Of%20Issachar%20Vision%20Church%2C%20Olororo%20Ojoo%2C%20Ibadan&z=16&output=embed",
+    ));
+});
+
+describe("directionsHref", () => {
+  it("asks Google Maps for directions to the exact listing", () =>
+    expect(directionsHref("Men Of Issachar Vision Church, Ibadan", "ChIJS6za3XjtORARzIFtn1mxQwM")).toBe(
+      "https://www.google.com/maps/dir/?api=1&destination=Men%20Of%20Issachar%20Vision%20Church%2C%20Ibadan&destination_place_id=ChIJS6za3XjtORARzIFtn1mxQwM",
+    ));
+  it("falls back to the search text when there is no place id", () =>
+    expect(directionsHref("144 Oyo Road, Ibadan")).toBe(
+      "https://www.google.com/maps/dir/?api=1&destination=144%20Oyo%20Road%2C%20Ibadan",
+    ));
 });

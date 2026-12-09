@@ -60,7 +60,7 @@ export function orderMessage(item: Pick<ShopItem, "title">, format: Pick<ItemFor
 export function buyLink(
   option: BuyOption,
   order: { message: string; subject: string },
-  contact: SiteSettings["contact"],
+  contact: Pick<SiteSettings["contact"], "phone" | "email">,
 ): { href: string; newTab: boolean; placeholder: boolean } {
   switch (option.kind) {
     case "store": {

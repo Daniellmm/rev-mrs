@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getSiteSettings, getSocialLinks } from "@/lib/content";
-import { telHref } from "@/lib/links";
+import { directionsHref, telHref } from "@/lib/links";
 import { Reveal } from "@/components/motion/Reveal";
 import { Container } from "@/components/ui/Container";
 import { SectionLabel } from "@/components/ui/SectionLabel";
@@ -49,6 +49,23 @@ export async function Footer() {
               <li>
                 <a href={`mailto:${site.contact.email}`} className={linkClass}>
                   {site.contact.email}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={directionsHref(site.contact.office.mapQuery, site.contact.office.placeId)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`${linkClass} block`}
+                >
+                  <address className="not-italic">
+                    {[site.contact.office.name, ...site.contact.office.address].map((line) => (
+                      <span key={line} className="block">
+                        {line}
+                      </span>
+                    ))}
+                  </address>
+                  <span className="sr-only"> (directions in Google Maps, opens in a new tab)</span>
                 </a>
               </li>
             </ul>
