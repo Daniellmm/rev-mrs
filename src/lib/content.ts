@@ -6,6 +6,7 @@ import { aboutContent } from "@/content/about";
 import { wordForToday } from "@/content/events";
 import { homeContent } from "@/content/home";
 import { pageIntros } from "@/content/pages";
+import { shopContent, shopItems } from "@/content/shop";
 import { siteSettings, socialLinks } from "@/content/site";
 import { teachings } from "@/content/teachings";
 import type {
@@ -13,6 +14,8 @@ import type {
   HomeContent,
   PageIntro,
   PlaceholderPage,
+  ShopContent,
+  ShopItem,
   SiteSettings,
   SocialLink,
   Teaching,
@@ -45,4 +48,17 @@ export async function getWordForToday(): Promise<WordForToday> {
 
 export async function getPageIntro(page: PlaceholderPage): Promise<PageIntro> {
   return pageIntros[page];
+}
+
+export async function getShopContent(): Promise<ShopContent> {
+  return shopContent;
+}
+
+export async function getShopItems(): Promise<ShopItem[]> {
+  return shopItems;
+}
+
+/** `undefined` for an unknown slug. */
+export async function getShopItem(slug: string): Promise<ShopItem | undefined> {
+  return shopItems.find((item) => item.slug === slug);
 }
