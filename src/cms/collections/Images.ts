@@ -1,5 +1,5 @@
 import path from "node:path";
-import { APIError, type CollectionConfig } from "payload";
+import { APIError, type CollectionBeforeOperationHook, type CollectionConfig } from "payload";
 import { anyone, loggedIn } from "@/cms/access";
 import { uploadsDir } from "@/cms/env";
 import { preventDeletingUsedImage } from "@/cms/hooks/image-usage";
@@ -8,6 +8,18 @@ import { fileSizeWithin, nonBlank } from "@/cms/validation";
 
 /** Images keep Payload's 20 MB default; the root limit is raised to 200 MB for audio (spec §3.6). */
 const MAX_IMAGE_BYTES = 20 * 1024 * 1024;
+
+/**
+ * Refuses an image over the limit. It runs before the operation because Payload, once it has
+ * read an image it doesn't re-encode, replaces `req.file` with one whose `size` is undefined.
+ */
+export const limitImageSize: CollectionBeforeOperationHook = ({ args, req }) => {
+  if (req.file) {
+    const verdict = fileSizeWithin(req.file.size, MAX_IMAGE_BYTES);
+    if (verdict !== true) throw new APIError(verdict, 413);
+  }
+  return args;
+};
 
 export const Images: CollectionConfig = {
   slug: "images",
@@ -36,15 +48,7 @@ export const Images: CollectionConfig = {
     },
   ],
   hooks: {
-    beforeValidate: [
-      ({ data, req }) => {
-        if (req.file) {
-          const verdict = fileSizeWithin(req.file.size, MAX_IMAGE_BYTES);
-          if (verdict !== true) throw new APIError(verdict, 413);
-        }
-        return data;
-      },
-    ],
+    beforeOperation: [limitImageSize],
     beforeDelete: [preventDeletingUsedImage],
     ...revalidateCollection("images"),
   },
