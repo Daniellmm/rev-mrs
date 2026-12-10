@@ -72,7 +72,6 @@ src/
                              about/, contact/, events/, media/, shop/, globals.css
       next/preview/route.ts       turns on Draft Mode (§3.4)
       next/exit-preview/route.ts  turns it off
-      uploads/audio/[file]/route.ts  serves audio with Range support (§3.6)
     (payload)/               Payload's admin and REST API, copied from Payload's blank template
     global-not-found.tsx     the 404 for unmatched URLs (§3.5)
   cms/
@@ -151,13 +150,9 @@ The site and the admin each need their own root layout, so there is no single la
 
 - Uploads are saved under `UPLOADS_DIR`: `images/` and `audio/`. In dev this is `./media`, which git ignores.
 - **Images** use Payload's own file URL (`/api/images/file/<name>`). The Images collection has public read access, so these URLs work for visitors. `next/image` resizes them, as it does today, and Payload only makes a thumbnail for the admin.
-- **Audio** needs HTTP Range requests (status `206`) so listeners can skip ahead. Payload's file route does not support them yet: the pull request "added range handling for file requests" is still open. So audio is served by our own route, `/uploads/audio/[file]`. It:
-  - reads from `UPLOADS_DIR/audio`;
-  - answers Range requests;
-  - rejects any path that tries to leave that folder.
-
-  `map.ts` builds audio URLs to point at this route. On the VPS, nginx may serve this path directly instead.
-- **Upload limits:** images up to 20 MB, which is Payload's default; audio up to 200 MB. For audio, set the collection's `upload.limits.fileSize` and raise the request size limit to match. Supported formats:
+- **Audio** needs HTTP Range requests (status `206`) so listeners can skip ahead. Payload's file route supports them as of 3.95.0, the version this stage pins: it answers a Range request with `206`, an unsatisfiable range with `416`, and rejects any file name that tries to leave the upload folder. So audio also uses Payload's own file URL (`/api/audio-messages/file/<name>`), and there is no custom audio route.
+  - Visitors may read **published** audio messages only (read access is `true` for a logged-in user, otherwise `_status` equals `published`). Payload applies the same rule to the file URL, so the file of an unpublished message is not served either.
+- **Upload limits:** images up to 20 MB, which is Payload's default; audio up to 200 MB. Payload's request limit is set in the root config (`upload.limits.fileSize`), not per collection, so it is raised to 200 MB there, and the Images collection checks its own 20 MB limit in a hook. Supported formats:
   - images: JPEG, PNG, WebP and AVIF;
   - audio: MP3, M4A/AAC and WAV.
 
@@ -185,7 +180,7 @@ The site and the admin each need their own root layout, so there is no single la
 | **Event programmes** (`event-programmes`) | URL slug; heading (**exactly one** accent); title (filled in from the heading); short name; blurb; image. **Drag-and-drop order** (`orderable: true`) sets the menu order |
 | **Event dates** (`event-dates`) | Title; date and time (Africa/Lagos); location; image; programme (optional link to a programme) |
 | **Video edits** (`video-edits`) | YouTube ID (required, unique, checked to be a valid ID); optional title, heading, summary, frame (Still 1, Still 2, Still 3, or Custom image plus an image), preview start in seconds, and hide |
-| **Audio messages** (`audio-messages`) | The audio file; title; heading (accent heading); recorded date and time; cover style (one of the five designs); duration (**read from the file**, read-only); "show Placeholder note" switch. Read needs a login, like every collection except Images: with drafts on, public read would let anyone fetch unpublished messages through `/api/audio-messages?draft=true`. Visitors get the files from our own audio route (§3.6) |
+| **Audio messages** (`audio-messages`) | The audio file; title; heading (accent heading); recorded date and time; cover style (one of the five designs); duration (**read from the file**, read-only); "show Placeholder note" switch. Visitors may read published messages only (§3.6): with drafts on, plain public read would let anyone fetch unpublished messages through `/api/audio-messages?draft=true` |
 | **Users** (`users`) | Name, email, password, role (Admin or Editor) |
 
 ### 4.3 What stays in code (`src/content/ui.ts`)
@@ -269,11 +264,11 @@ Every field has a one-line hint written for a non-technical editor. The login sc
 
 | Action | Admin | Editor | Public |
 |---|---|---|---|
-| Read published content | ✓ | ✓ | Local API only (the site), plus the Images and Audio file URLs |
+| Read published content | ✓ | ✓ | Local API only (the site), plus Images and published Audio messages (their documents and file URLs) |
 | Create, edit, publish, delete content | ✓ | ✓ | |
 | Manage users | ✓ | Own account only | |
 
-- Payload's REST API stays closed to the public: its default is that a logged-in user is required. The site does not use it.
+- Payload's REST API stays closed to the public, except for those two collections: its default is that a logged-in user is required. The site does not use it.
 - The first admin is created by the seed.
 - Password-reset emails need an email service. Until the VPS has one, an admin resets passwords by hand.
 
@@ -354,7 +349,7 @@ This is for whoever sets up the church's server. Deployment scripts come later.
 
    **If it fails in production:** stop and decide with the user. The fallback is to run the admin as a small separate Next app without `cacheComponents`, sharing `src/cms`. The site keeps the Local API, and saves notify it through a secret-protected route that clears the cache.
 2. **TypeScript 6 changes defaults.** It is upgraded and fixed on its own, before Payload, so any breakage is clearly from the upgrade.
-3. **Audio seeking.** This is covered by our own Range route (§3.6). The plan checks it with `curl -H "Range: bytes=0-1"`, which should return `206`.
+3. **Audio seeking.** This relies on Payload's file route handling Range requests (§3.6). The plan checks it with `curl -H "Range: bytes=0-1"`, which should return `206`, and re-checks it whenever Payload is upgraded.
 4. **The build needs the database.** This is true in dev and on the VPS (§3.2). It would matter if a CI build were added later.
 5. **Payload's release pace.** Versions are pinned, and upgrades are done one at a time with the full test run.
 
@@ -367,7 +362,7 @@ This is for whoever sets up the church's server. Deployment scripts come later.
 | Mapping | No | Accent heading parse and format round trip; paragraphs; images with focus point; books from shop items for About and Home; merging with `ui.ts` |
 | Cache clearing | No | Each collection and global clears its own tag on change and delete, and clears nothing when `disableRevalidate` is set (`next/cache` mocked) |
 | **Round trip** (`npm run test:integration`) | Yes, `revstella_test` | Reset, seed, read everything through `queries.ts`, and compare with the seed data. Everything must be equal, except that image and audio URLs are checked to point at uploaded files with the right original names |
-| Audio route | Yes | A Range request returns `206` with the right bytes. A path that tries to leave the audio folder returns `404` |
+| Audio files | Yes | Through Payload's file URL, a Range request returns `206` with the right bytes, and a logged-out request for an unpublished message's file is refused |
 | **Screenshots** (Puppeteer) | Yes | Every page at 390px and 1440px with reduced motion on, taken **before** the move (baseline) and after seeding. They must match |
 | Admin flows (Puppeteer) | Yes | Edit the Home heading → Save draft → Preview shows the draft while a logged-out visitor sees the published heading → Publish → a refresh shows it live. Upload an image without alt text → blocked. Shop item with no format → blocked |
 
@@ -384,7 +379,7 @@ The plan follows this order:
 6. Mapping and getters.
 7. Seed.
 8. Preview and drafts.
-9. Audio route.
+9. Audio file checks.
 10. The tests above.
 
 ## 13. Open items (from the client)
