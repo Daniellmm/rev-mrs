@@ -7,10 +7,11 @@ import { Rail } from "@/components/sections/media/Rail";
 import { ShortCard } from "@/components/sections/media/ShortCard";
 import { Spotlight } from "@/components/sections/media/Spotlight";
 import { SubscribeBand } from "@/components/sections/media/SubscribeBand";
-import { channelLinks, mediaContent } from "@/content/media";
+import { mediaPage } from "@/cms/seed/data/media";
+import { channelLinks, mediaContent } from "@/content/ui";
 import { getMediaLibrary } from "@/lib/media";
 
-export const metadata: Metadata = { title: "Media", description: mediaContent.description };
+export const metadata: Metadata = { title: "Media", description: mediaPage.description };
 
 export default async function MediaPage() {
   const library = await getMediaLibrary();
@@ -18,7 +19,7 @@ export default async function MediaPage() {
 
   return (
     <div className="bg-ink text-paper">
-      <h1 className="sr-only">{mediaContent.title}</h1>
+      <h1 className="sr-only">{mediaPage.title}</h1>
 
       <VideoPlayerProvider messages={library.messages} shorts={library.shorts}>
         <Spotlight slides={library.spotlight} />

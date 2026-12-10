@@ -1,5 +1,5 @@
 import { cacheLife } from "next/cache";
-import { events } from "@/content/events";
+import { events } from "@/cms/seed/data/events";
 import type { EventItem } from "@/content/types";
 import { selectNextEvent } from "./events";
 

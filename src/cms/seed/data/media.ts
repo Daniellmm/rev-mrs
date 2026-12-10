@@ -1,36 +1,22 @@
-// Channel details are real. AUDIO IS PLACEHOLDER CONTENT: replace when the hosting is decided (spec §9).
-import type { AudioMessage, RichHeading, VideoOverride } from "./types";
+// AUDIO IS PLACEHOLDER CONTENT: replace when the hosting is decided (spec §9).
+import type { AudioMessage, RichHeading, VideoOverride } from "@/content/types";
 
-/** Rev. Stella's YouTube channel (@stellaajetomobi). */
-export const CHANNEL_ID = "UCIhgk8t2GEJO2vhFm7uYt9g";
-
-const CHANNEL = "https://www.youtube.com/@stellaajetomobi";
-
-export const channelLinks = {
-  channel: CHANNEL,
-  videos: `${CHANNEL}/videos`,
-  shorts: `${CHANNEL}/shorts`,
-  subscribe: `${CHANNEL}?sub_confirmation=1`,
+type MediaPageContent = {
+  title: string;
+  description: string;
+  fallbackHeading: RichHeading;
+  subscribe: { heading: RichHeading; text: string };
 };
 
-export const mediaContent = {
+/** The Media page's own words; the interface words are `mediaContent` in `@/content/ui`. */
+export const mediaPage: MediaPageContent = {
   title: "Messages and media",
   description: "Watch Rev. Stella's messages and Shorts, and listen to her audio teachings, all in one place.",
-  labels: { latest: "LATEST MESSAGE", message: "MESSAGE" },
-  rails: { continue: "Continue listening", messages: "Messages", shorts: "Shorts", listen: "Listen" },
-  seeAll: "See all on YouTube",
-  watch: "Watch on YouTube",
-  fallback: {
-    heading: [{ text: "Watch Rev. Stella on " }, { text: "YouTube", accent: true }] satisfies RichHeading,
-    cta: "Open the channel",
-  },
+  fallbackHeading: [{ text: "Watch Rev. Stella on " }, { text: "YouTube", accent: true }],
   subscribe: {
-    heading: [{ text: "Never miss a " }, { text: "message", accent: true }] satisfies RichHeading,
+    heading: [{ text: "Never miss a " }, { text: "message", accent: true }],
     text: "Subscribe to Rev. Stella's channel to hear each new message as soon as it's out.",
-    cta: "Subscribe on YouTube",
   },
-  audioError: "This message couldn't be played",
-  artist: "Rev. Stella Ajetomobi",
 };
 
 /**

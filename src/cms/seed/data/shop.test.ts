@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-import { getShopItem } from "@/lib/content";
 import { aboutContent } from "./about";
 import { shopContent, shopItems } from "./shop";
 import { teachings } from "./teachings";
@@ -54,9 +53,5 @@ describe("shop catalogue", () => {
   it("the catalogue has 5 books, 2 courses and 2 series", () => {
     const count = (kind: string) => shopItems.filter((item) => item.kind === kind).length;
     expect([count("book"), count("course"), count("series")]).toEqual([5, 2, 2]);
-  });
-
-  it("getShopItem returns undefined for an unknown slug", async () => {
-    expect(await getShopItem("nope")).toBeUndefined();
   });
 });

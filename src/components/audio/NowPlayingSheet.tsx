@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import { useSmoothScroll } from "@/components/motion/SmoothScroll";
 import { AudioCover } from "@/components/sections/media/AudioCover";
 import { SectionLabel } from "@/components/ui/SectionLabel";
-import { mediaContent } from "@/content/media";
+import { mediaContent } from "@/content/ui";
 import { nextRate } from "@/lib/audio-progress";
 import { formatClock } from "@/lib/format";
 import { gsap } from "@/lib/gsap";

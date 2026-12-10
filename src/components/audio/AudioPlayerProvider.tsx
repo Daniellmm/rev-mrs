@@ -11,7 +11,7 @@ import {
   useSyncExternalStore,
   type ReactNode,
 } from "react";
-import { mediaContent } from "@/content/media";
+import { mediaContent } from "@/content/ui";
 import type { AudioMessage } from "@/content/types";
 import { type ProgressStore, isInProgress } from "@/lib/audio-progress";
 import { forgetLastTrack, getServerSnapshot, getSnapshot, recordPosition, subscribe } from "./progress-store";

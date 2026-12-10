@@ -1,6 +1,6 @@
 import { XMLParser } from "fast-xml-parser";
 import { cacheLife, cacheTag } from "next/cache";
-import { CHANNEL_ID } from "@/content/media";
+import { CHANNEL_ID } from "@/content/ui";
 
 export type FeedKind = "messages" | "shorts";
 export type FeedEntry = { id: string; title: string; publishedAt: string; views: number };

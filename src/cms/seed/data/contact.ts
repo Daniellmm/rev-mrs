@@ -1,5 +1,6 @@
 // PLACEHOLDER CONTENT: replace with the client's real details
-import type { ContactContent } from "./types";
+import type { ContactContent } from "@/content/types";
+import { contactUi } from "@/content/ui";
 
 export const contactContent: ContactContent = {
   hero: {
@@ -8,38 +9,34 @@ export const contactContent: ContactContent = {
     intro: "Write, call or send a WhatsApp message to the ministry. We'd love to hear from you.",
   },
   channels: {
-    label: "Ways to reach the ministry",
-    email: { label: "Email", action: "Write to us", subject: "Hello from the website" },
-    phone: { label: "Call", action: "Call the ministry" },
-    whatsapp: {
-      label: "WhatsApp",
-      action: "Start a chat", 
-      message: "Hello, I'd like to get in touch with the ministry.",
-    },
+    label: contactUi.channels.label,
+    email: { ...contactUi.channels.email, subject: "Hello from the website" },
+    phone: contactUi.channels.phone,
+    whatsapp: { ...contactUi.channels.whatsapp, message: "Hello, I'd like to get in touch with the ministry." },
   },
   topics: {
     label: "What it's about",
     heading: [{ text: "How can we " }, { text: "help", accent: true }, { text: "?" }],
     intro: "Choose what you're writing about and your message will start with the details we need.",
-    email: "Email",
-    whatsapp: "WhatsApp",
+    email: contactUi.topicLinks.email,
+    whatsapp: contactUi.topicLinks.whatsapp,
     items: [
       {
-        id: "invitations",
+        id: "invite-rev-stella",
         title: "Invite Rev. Stella",
         blurb: "To minister at your church, conference or retreat. Tell us the date, the place and the kind of gathering.",
         subject: "Ministry invitation",
         message: "Hello, I'd like to invite Rev. Stella to minister at our gathering.",
       },
       {
-        id: "prayer",
+        id: "prayer-requests",
         title: "Prayer requests",
         blurb: "Share what you would like the ministry to stand with you in prayer about.",
         subject: "Prayer request",
         message: "Hello, I'd like to send a prayer request.",
       },
       {
-        id: "orders",
+        id: "books-and-bulk-orders",
         title: "Books and bulk orders",
         blurb: "Questions about an order, or books for a church, bookshop or conference book table.",
         subject: "Book order",
@@ -47,14 +44,14 @@ export const contactContent: ContactContent = {
         link: { label: "Visit the shop", href: "/shop" },
       },
       {
-        id: "media",
+        id: "media-and-partnerships",
         title: "Media and partnerships",
         blurb: "Interviews, features, and partnering with the work of the ministry.",
         subject: "Media and partnerships",
         message: "Hello, I'm getting in touch about media or a partnership.",
       },
       {
-        id: "general",
+        id: "anything-else",
         title: "Anything else",
         blurb: "Questions, testimonies or a word of encouragement.",
         subject: "Hello from the website",
@@ -66,8 +63,8 @@ export const contactContent: ContactContent = {
     label: "Visit",
     heading: [{ text: "Visit the " }, { text: "office", accent: true }],
     intro: "Rev. Stella's office is at the headquarters of Men of Issachar Vision in Ojoo, Ibadan.",
-    directions: "Get directions",
-    map: "Map showing the office",
+    directions: contactUi.visit.directions,
+    map: contactUi.visit.map,
   },
   follow: {
     label: "Follow",

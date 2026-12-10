@@ -1,21 +1,15 @@
 // PLACEHOLDER CONTENT: replace with the client's real details
-import type { SiteSettings, SocialLink } from "./types";
+import type { SiteSettings, SocialLink } from "@/content/types";
+import { siteUi, socialLabels } from "@/content/ui";
 
 export const siteSettings: SiteSettings = {
-  wordmark: { caps: "REV.", accent: "Stella" },
+  wordmark: siteUi.wordmark,
   fullName: { title: "Rev.", first: "Stellamaris", last: "Ajetomobi" },
   description:
     "The ministry of Rev. Stella: teaching the Word, restoring hope and raising a faithful generation through messages, books and gatherings.",
-  timeZone: "Africa/Lagos",
-  nav: [
-    { label: "Home", href: "/" },
-    { label: "About", href: "/about" },
-    { label: "Media", href: "/media" },
-    { label: "Shop", href: "/shop" },
-    { label: "Events", href: "/events", menu: "events" },
-    { label: "Contact", href: "/contact" },
-  ],
-  give: { label: "Give", href: "#" },
+  timeZone: siteUi.timeZone,
+  nav: siteUi.nav,
+  give: { label: siteUi.giveLabel, href: "#" },
   contact: {
     phone: "+234 701 325 7472",
     email: "hello@stellaajetomobi.com",
@@ -36,9 +30,9 @@ export const siteSettings: SiteSettings = {
 
 /** From https://linktr.ee/stellaajetomobi, plus the YouTube channel supplied separately. */
 export const socialLinks: SocialLink[] = [
-  { platform: "instagram", label: "Instagram", handle: "@stella.ajetomobi", href: "https://www.instagram.com/stella.ajetomobi" },
-  { platform: "youtube", label: "YouTube", handle: "@stellaajetomobi", href: "https://www.youtube.com/@stellaajetomobi" },
-  { platform: "facebook", label: "Facebook", handle: "Stella Ajetomobi", href: "https://www.facebook.com/Stella%20Ajetomobi" },
-  { platform: "x", label: "X", handle: "@stellaajetomobi", href: "https://x.com/stellaajetomobi" },
-  { platform: "tiktok", label: "TikTok", handle: "@stellaajetomobi", href: "https://www.tiktok.com/@stellaajetomobi" },
+  { platform: "instagram", label: socialLabels.instagram, handle: "@stella.ajetomobi", href: "https://www.instagram.com/stella.ajetomobi" },
+  { platform: "youtube", label: socialLabels.youtube, handle: "@stellaajetomobi", href: "https://www.youtube.com/@stellaajetomobi" },
+  { platform: "facebook", label: socialLabels.facebook, handle: "Stella Ajetomobi", href: "https://www.facebook.com/Stella%20Ajetomobi" },
+  { platform: "x", label: socialLabels.x, handle: "@stellaajetomobi", href: "https://x.com/stellaajetomobi" },
+  { platform: "tiktok", label: socialLabels.tiktok, handle: "@stellaajetomobi", href: "https://www.tiktok.com/@stellaajetomobi" },
 ];

@@ -3,11 +3,13 @@ import { SplitReveal } from "@/components/motion/SplitReveal";
 import { AccentHeading } from "@/components/ui/AccentHeading";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { channelLinks, mediaContent } from "@/content/media";
+import { mediaPage } from "@/cms/seed/data/media";
+import { channelLinks, mediaContent } from "@/content/ui";
 
 /** Closing call to subscribe to the channel. */
 export function SubscribeBand() {
-  const { heading, text, cta } = mediaContent.subscribe;
+  const { heading, text } = mediaPage.subscribe;
+  const { cta } = mediaContent.subscribe;
   return (
     <section className="relative overflow-hidden py-28 text-center md:py-40">
       <div

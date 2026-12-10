@@ -1,6 +1,7 @@
 // PLACEHOLDER CONTENT: replace with the client's real details.
 // Only Back to Bethel Retreat (BBR) is a real programme name; its blurb and photo are stand-ins.
-import type { EventItem, EventProgramme, EventsContent, WordForToday } from "./types";
+import type { EventItem, EventProgramme, EventsContent, WordForToday } from "@/content/types";
+import { eventsUi } from "@/content/ui";
 
 /** The gatherings in the Events menu, in menu order. */
 export const eventProgrammes: EventProgramme[] = [
@@ -36,14 +37,10 @@ export const eventProgrammes: EventProgramme[] = [
 ];
 
 export const eventsContent: EventsContent = {
-  menu: {
-    gatherings: "Our gatherings",
-    next: "Next up",
-    all: { label: "See all events", href: "/events" },
-  },
+  menu: eventsUi.menu,
   programmePage: {
     comingSoon: "Dates, venue and registration are coming soon. Check back for details.",
-    cta: { label: "All events", href: "/events" },
+    cta: eventsUi.programmeCta,
   },
 };
 

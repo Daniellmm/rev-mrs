@@ -1,5 +1,5 @@
 import type { HomeContent, Teaching } from "@/content/types";
-import { teachingHref } from "@/content/teachings";
+import { teachingHref } from "@/lib/teachings";
 import { HorizontalScroll } from "@/components/motion/HorizontalScroll";
 import { Reveal } from "@/components/motion/Reveal";
 import { SplitReveal } from "@/components/motion/SplitReveal";

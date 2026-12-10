@@ -1,8 +1,8 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { homeContent } from "@/content/home";
-import { siteSettings } from "@/content/site";
+import { homeContent } from "@/cms/seed/data/home";
+import { siteSettings } from "@/cms/seed/data/site";
 import { Hero } from "./Hero";
 
 const html = renderToStaticMarkup(

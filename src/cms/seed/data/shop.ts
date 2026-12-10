@@ -2,18 +2,19 @@
 // The five books' titles and covers are real. Their descriptions, years, page counts and prices
 // are placeholders until the client sends the back-cover text; the courses, the series and every
 // buy link are invented for the demo.
-import type { BuyOption, ImageAsset, ItemFormat, ShopContent, ShopItem } from "./types";
+import type { BuyOption, ImageAsset, ItemFormat, ShopContent, ShopItem } from "@/content/types";
+import { shopUi } from "@/content/ui";
 
 export const shopContent: ShopContent = {
   title: "Books and resources",
   description: "Books, courses and teaching series from Rev. Stella to help you grow in faith, prayer and purpose.",
-  coverAuthor: "Rev. Stella",
+  coverAuthor: shopUi.coverAuthor,
   featured: { slug: "raising-a-balanced-child", label: "New release" },
   sections: {
     books: {
       label: "Books",
       heading: [{ text: "The " }, { text: "Library", accent: true }],
-      count: { one: "title", other: "titles" },
+      count: shopUi.count,
     },
     resources: {
       heading: [{ text: "Grow in the " }, { text: "Word", accent: true }],
@@ -21,29 +22,12 @@ export const shopContent: ShopContent = {
       series: "Teaching series",
     },
   },
-  kinds: {
-    book: { label: "Book", noun: "book", contents: "Chapters", verb: "order" },
-    course: { label: "Course", noun: "course", contents: "Lessons", verb: "sign up for" },
-    series: { label: "Series", noun: "series", contents: "Messages", verb: "order" },
-  },
-  ui: {
-    buy: "Buy",
-    details: "Details",
-    from: "from",
-    back: "All books & resources",
-    format: "Format",
-    sheetTitle: "Where to buy",
-    close: "Close",
-    orderSubject: "Order",
-    jumpNav: "Shop sections",
-    aboutLead: "About the",
-    excerptLead: "From the",
-    related: [{ text: "More from Rev. " }, { text: "Stella", accent: true }],
-  },
+  kinds: shopUi.kinds,
+  ui: shopUi.ui,
   closing: {
     heading: [{ text: "Ordering for a church or " }, { text: "group", accent: true }, { text: "?" }],
     text: "For bulk orders, bookshops and conference book tables, write to the ministry and we'll help you place your order.",
-    cta: "Email the ministry",
+    cta: shopUi.closingCta,
     subject: "Bulk order",
   },
   notice: "Ordering is being set up. These links are placeholders.",
@@ -178,7 +162,7 @@ export const shopItems: ShopItem[] = [
     cover: "graphite",
     formats: [
       {
-        id: "course",
+        id: "online-course",
         label: "Online course",
         price: { ngn: 45000, usd: 49 },
         note: "Self-paced video lessons and a workbook",
@@ -222,7 +206,7 @@ export const shopItems: ShopItem[] = [
     cover: "linen",
     formats: [
       {
-        id: "mentorship",
+        id: "live-online",
         label: "Live online",
         price: { ngn: 60000, usd: 69 },
         note: "Live online sessions, limited places",
@@ -252,7 +236,7 @@ export const shopItems: ShopItem[] = [
     formats: [
       { id: "audio", label: "Audio", price: { ngn: 6000, usd: 12 }, note: "MP3 download", buy: DIGITAL },
       {
-        id: "audio-notes",
+        id: "audio-study-notes",
         label: "Audio + study notes",
         price: { ngn: 8000, usd: 15 },
         note: "MP3 download and a PDF study guide",
@@ -291,7 +275,7 @@ export const shopItems: ShopItem[] = [
     year: 2023,
     meta: "5 messages · Audio",
     cover: "flare",
-    formats: [{ id: "audio", label: "Audio download", price: { ngn: 5000, usd: 10 }, note: "MP3 download", buy: DIGITAL }],
+    formats: [{ id: "audio-download", label: "Audio download", price: { ngn: 5000, usd: 10 }, note: "MP3 download", buy: DIGITAL }],
     description: [
       "\"The fire shall ever be burning upon the altar; it shall never go out.\" These five messages, first preached at a week of revival meetings, call believers back to the place of prayer.",
       "Rev. Stella speaks plainly about what quenches a spiritual fire and what keeps it alive, and closes the series with a message on carrying revival from the meeting into everyday life.",

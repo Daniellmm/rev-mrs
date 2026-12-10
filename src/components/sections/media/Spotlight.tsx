@@ -9,7 +9,8 @@ import { AccentHeading } from "@/components/ui/AccentHeading";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { SectionLabel } from "@/components/ui/SectionLabel";
-import { channelLinks, mediaContent } from "@/content/media";
+import { mediaPage } from "@/cms/seed/data/media";
+import { channelLinks, mediaContent } from "@/content/ui";
 import type { Video } from "@/content/types";
 import { advanceFrom, wrapIndex } from "@/lib/carousel";
 import { formatDate } from "@/lib/format";
@@ -373,7 +374,7 @@ function SpotlightFallback() {
         <div className="relative mx-auto flex aspect-[4/5] max-h-[72vh] w-full items-end sm:aspect-video overflow-hidden rounded-[18px] bg-ink bg-[radial-gradient(circle_at_80%_20%,rgba(228,22,32,0.55),transparent_60%)] p-6 ring-1 ring-inset ring-paper/10 sm:p-10 lg:w-[72%] lg:p-12">
           <div>
             <AccentHeading
-              parts={mediaContent.fallback.heading}
+              parts={mediaPage.fallbackHeading}
               as="h2"
               className="text-[clamp(2.25rem,5vw,3.75rem)] leading-[0.9] [&_em]:text-accent"
             />

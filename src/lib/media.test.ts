@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { audioMessages } from "@/content/media";
+import { audioMessages } from "@/cms/seed/data/media";
 import { youtubeSnapshot } from "@/content/youtube-snapshot";
 import { buildLibrary, watchUrl } from "./media";
 import { parseFeed } from "./youtube/feed";

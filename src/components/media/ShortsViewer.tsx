@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useId, useRef, useState, type TouchEvent, type WheelEvent } from "react";
 import { createPortal } from "react-dom";
 import { Button } from "@/components/ui/Button";
-import { mediaContent } from "@/content/media";
+import { mediaContent } from "@/content/ui";
 import type { Video } from "@/content/types";
 import { stepIndex } from "@/lib/carousel";
 import { formatViews } from "@/lib/format";

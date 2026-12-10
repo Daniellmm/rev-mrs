@@ -1,5 +1,5 @@
 // PLACEHOLDER CONTENT: replace with the client's real details
-import type { PageIntro, PlaceholderPage } from "./types";
+import type { PageIntro, PlaceholderPage } from "@/content/types";
 
 export const pageIntros: Record<PlaceholderPage, PageIntro> = {
   events: {

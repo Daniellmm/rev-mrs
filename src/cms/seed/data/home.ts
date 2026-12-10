@@ -1,5 +1,6 @@
 // PLACEHOLDER CONTENT: replace with the client's real details
-import type { HomeContent } from "./types";
+import type { HomeContent } from "@/content/types";
+import { homeUi } from "@/content/ui";
 import { collage } from "./collage";
 
 export const homeContent: HomeContent = {
@@ -7,8 +8,8 @@ export const homeContent: HomeContent = {
     label: "WELCOME TO THE MINISTRY OF",
     tagline: "Teaching the Word. Restoring hope. Raising a faithful generation.",
     portrait: { src: "/images/rev/hero-cutout.png", alt: "Rev. Stellamaris Ajetomobi preaching into a microphone" },
-    primaryCta: { label: "Watch messages", href: "/media" },
-    secondaryCta: { label: "About Rev. Stella", href: "/about" },
+    primaryCta: homeUi.primaryCta,
+    secondaryCta: homeUi.secondaryCta,
   },
   meet: {
     sideLabel: "OUR PASTOR",
@@ -24,17 +25,14 @@ export const homeContent: HomeContent = {
       { value: 20, suffix: "+", label: "Nations reached" },
       { value: 1994, suffix: "", label: "Ordained" },
     ],
-    portrait: { src: "/images/rev/seven.jpg", alt: "Rev. Stella smiling warmly, in a green dress and hat" },
-    cta: { label: "Learn more about Rev. Stella", href: "/about" },
+    portrait: { src: "/images/rev/seven.jpg", alt: "Rev. Stella smiling in a white gown with gold embellishments and a pearl necklace" },
+    cta: homeUi.meetCta,
   },
   teachings: {
     label: "DISCOVER",
     heading: [{ text: "A treasury of the " }, { text: "Word", accent: true }],
     intro: "Messages, series and books to strengthen your walk with God, wherever you are on the journey.",
-    ctas: [
-      { label: "Explore messages", href: "/media" },
-      { label: "Browse the shop", href: "/shop" },
-    ],
+    ctas: homeUi.teachingsCtas,
   },
   mission: {
     words: ["Faith", "Hope", "Love", "Purpose"],

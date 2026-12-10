@@ -1,15 +1,15 @@
 /**
  * The only way pages and sections read content.
- * Stage 2 replaces these bodies with Sanity queries; the signatures stay the same.
+ * Stage 2 replaces these bodies with Payload queries; the signatures stay the same.
  */
-import { aboutContent } from "@/content/about";
-import { contactContent } from "@/content/contact";
-import { eventProgrammes, eventsContent, wordForToday } from "@/content/events";
-import { homeContent } from "@/content/home";
-import { pageIntros } from "@/content/pages";
-import { shopContent, shopItems } from "@/content/shop";
-import { siteSettings, socialLinks } from "@/content/site";
-import { teachings } from "@/content/teachings";
+import { aboutContent } from "@/cms/seed/data/about";
+import { contactContent } from "@/cms/seed/data/contact";
+import { eventProgrammes, eventsContent, wordForToday } from "@/cms/seed/data/events";
+import { homeContent } from "@/cms/seed/data/home";
+import { pageIntros } from "@/cms/seed/data/pages";
+import { shopContent, shopItems } from "@/cms/seed/data/shop";
+import { siteSettings, socialLinks } from "@/cms/seed/data/site";
+import { teachings } from "@/cms/seed/data/teachings";
 import type {
   AboutContent,
   ContactContent,

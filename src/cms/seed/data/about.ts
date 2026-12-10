@@ -1,5 +1,6 @@
 // PLACEHOLDER CONTENT: replace with the client's real details
-import type { AboutContent } from "./types";
+import type { AboutContent } from "@/content/types";
+import { aboutUi } from "@/content/ui";
 import { collage } from "./collage";
 
 export const aboutContent: AboutContent = {
@@ -49,6 +50,6 @@ export const aboutContent: AboutContent = {
   },
   closing: {
     heading: [{ text: "See where Rev. " }, { text: "Stella", accent: true }, { text: " is ministering next" }],
-    cta: { label: "Upcoming events", href: "/events" },
+    cta: aboutUi.closingCta,
   },
 };

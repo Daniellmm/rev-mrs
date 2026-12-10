@@ -3,7 +3,7 @@
 import { useState, useSyncExternalStore } from "react";
 import { useAudioPlayer } from "@/components/audio/AudioPlayerProvider";
 import { PlayAudioButton } from "@/components/audio/PlayAudioButton";
-import { mediaContent } from "@/content/media";
+import { mediaContent } from "@/content/ui";
 import { inProgressIds, minutesLeft } from "@/lib/audio-progress";
 import { AudioCover } from "./AudioCover";
 import { Rail } from "./Rail";

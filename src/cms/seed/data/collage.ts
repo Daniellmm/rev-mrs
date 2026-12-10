@@ -1,5 +1,5 @@
 // PLACEHOLDER CONTENT: replace with the client's real details
-import type { ImageAsset } from "./types";
+import type { ImageAsset } from "@/content/types";
 
 /** Ministry moments shared by the About hero collage and the Home social collage. */
 export const collage: ImageAsset[] = [

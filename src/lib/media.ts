@@ -1,4 +1,4 @@
-import { audioMessages, videoOverrides } from "@/content/media";
+import { audioMessages, videoOverrides } from "@/cms/seed/data/media";
 import { youtubeSnapshot } from "@/content/youtube-snapshot";
 import type { AudioMessage, ImageAsset, MediaLibrary, Video, VideoKind, VideoOverride } from "@/content/types";
 import { type FeedEntry, getChannelFeed } from "./youtube/feed";

@@ -7,7 +7,7 @@ import { homeContent } from "./home";
 import { pageIntros } from "./pages";
 import { shopItems } from "./shop";
 import { teachings } from "./teachings";
-import type { ImageAsset } from "./types";
+import type { ImageAsset } from "@/content/types";
 
 function collectImages(value: unknown, found: ImageAsset[] = []): ImageAsset[] {
   if (Array.isArray(value)) {

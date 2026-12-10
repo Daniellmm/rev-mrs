@@ -2,7 +2,7 @@
 
 import { useRef, type KeyboardEvent, type ReactNode, type Ref } from "react";
 import { AudioCover } from "@/components/sections/media/AudioCover";
-import { mediaContent } from "@/content/media";
+import { mediaContent } from "@/content/ui";
 import { formatClock } from "@/lib/format";
 import { useAudioPlayer } from "./AudioPlayerProvider";
 import { PlayIcon } from "./icons";

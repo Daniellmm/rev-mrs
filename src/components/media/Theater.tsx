@@ -4,7 +4,7 @@ import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { AccentHeading } from "@/components/ui/AccentHeading";
 import { Button } from "@/components/ui/Button";
-import { mediaContent } from "@/content/media";
+import { mediaContent } from "@/content/ui";
 import type { Video } from "@/content/types";
 import { formatDate } from "@/lib/format";
 import { Flip, gsap, useGSAP } from "@/lib/gsap";
