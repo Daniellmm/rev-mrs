@@ -119,7 +119,9 @@ export async function findImageUsage(payload: Payload, id: Id): Promise<string[]
   return usage;
 }
 
-export const preventDeletingUsedImage: CollectionBeforeDeleteHook = async ({ id, req }) => {
+/** `context.skipImageUsageCheck` is set only by the seed's reset, which rewrites every page afterwards. */
+export const preventDeletingUsedImage: CollectionBeforeDeleteHook = async ({ id, req, context }) => {
+  if (context?.skipImageUsageCheck) return;
   const usage = await findImageUsage(req.payload, id);
   if (usage.length > 0) {
     throw new APIError(`This image is used on: ${usage.join(", ")}. Replace it there first.`, 400);

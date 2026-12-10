@@ -74,4 +74,9 @@ describe("findImageUsage", () => {
     );
     await expect(preventDeletingUsedImage({ id: 4, req: { payload } } as never)).resolves.toBeUndefined();
   });
+
+  it("lets the seed's reset delete images still in use, since it rewrites every page after", async () =>
+    expect(
+      preventDeletingUsedImage({ id: 2, req: { payload }, context: { skipImageUsageCheck: true } } as never),
+    ).resolves.toBeUndefined());
 });
