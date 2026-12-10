@@ -1,12 +1,10 @@
-import type { Metadata } from "next";
 import { SplitReveal } from "@/components/motion/SplitReveal";
 import { AccentHeading } from "@/components/ui/AccentHeading";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 
-export const metadata: Metadata = { title: "Page not found" };
-
-export default function NotFound() {
+/** The 404 page's body, shared by `(site)/not-found.tsx` and the global 404. */
+export function NotFoundContent() {
   return (
     <section className="flex min-h-[90svh] items-center bg-ink pb-20 pt-32 text-paper">
       <Container>
