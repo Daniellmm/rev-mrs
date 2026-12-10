@@ -1,6 +1,6 @@
 // Full-page screenshots of every public page at a phone and a desktop width.
 // Usage: node scripts/screenshots.mjs --base-url http://localhost:3200 --out .screenshots/baseline
-import { mkdir } from "node:fs/promises";
+import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { parseArgs } from "node:util";
 import puppeteer from "puppeteer";
@@ -54,6 +54,25 @@ async function settle(page, viewportHeight) {
   await page.waitForFunction(() => [...document.images].every((img) => img.complete), {
     timeout: 120_000,
   });
+  // `complete` can be true before the image is decoded, which paints it half-drawn. Wait for the
+  // decodes, then two frames so they reach the screen.
+  await page.evaluate(async () => {
+    await Promise.all([...document.images].map((img) => img.decode().catch(() => {})));
+    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  });
+}
+
+// Under load, Chrome can take a full-page shot before it has drawn every layer below the fold
+// (3D-transformed covers came out blank or half-drawn). Shoot until two shots in a row match.
+async function settledScreenshot(page, attempts = 6) {
+  let previous = Buffer.from(await page.screenshot({ fullPage: true }));
+  for (let i = 1; i < attempts; i++) {
+    await new Promise((resolve) => setTimeout(resolve, 500));
+    const next = Buffer.from(await page.screenshot({ fullPage: true }));
+    if (next.equals(previous)) return next;
+    previous = next;
+  }
+  throw new Error(`${page.url()}: screenshots never settled after ${attempts} tries`);
 }
 
 async function capture(browser, name, route, viewport) {
@@ -66,7 +85,7 @@ async function capture(browser, name, route, viewport) {
     await page.addStyleTag({ content: STABILISE_CSS });
     await settle(page, viewport.height);
     const file = path.join(outDir, `${name}@${viewport.width}.png`);
-    await page.screenshot({ path: file, fullPage: true });
+    await writeFile(file, await settledScreenshot(page));
     return file;
   } finally {
     await context.close();
