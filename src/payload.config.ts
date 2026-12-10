@@ -3,7 +3,13 @@ import { fileURLToPath } from "node:url";
 import { postgresAdapter } from "@payloadcms/db-postgres";
 import { buildConfig } from "payload";
 import sharp from "sharp";
+import { AudioMessages } from "./cms/collections/AudioMessages";
+import { EventDates } from "./cms/collections/EventDates";
+import { EventProgrammes } from "./cms/collections/EventProgrammes";
+import { Images } from "./cms/collections/Images";
+import { ShopItems } from "./cms/collections/ShopItems";
 import { Users } from "./cms/collections/Users";
+import { VideoEdits } from "./cms/collections/VideoEdits";
 import { requiredEnv } from "./cms/env";
 
 const srcDir = path.dirname(fileURLToPath(import.meta.url));
@@ -25,5 +31,6 @@ export default buildConfig({
     },
   },
   typescript: { outputFile: path.resolve(srcDir, "payload-types.ts") },
-  collections: [Users],
+  // In sidebar order: Shop, Events, Media, Admin (spec §5).
+  collections: [ShopItems, EventProgrammes, EventDates, Images, VideoEdits, AudioMessages, Users],
 });

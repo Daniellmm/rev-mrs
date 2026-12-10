@@ -20,6 +20,12 @@ export interface Config {
   };
   blocks: {};
   collections: {
+    'shop-items': ShopItem;
+    'event-programmes': EventProgramme;
+    'event-dates': EventDate;
+    images: Image;
+    'video-edits': VideoEdit;
+    'audio-messages': AudioMessage;
     users: User;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
@@ -28,6 +34,12 @@ export interface Config {
   };
   collectionsJoins: {};
   collectionsSelect: {
+    'shop-items': ShopItemsSelect<false> | ShopItemsSelect<true>;
+    'event-programmes': EventProgrammesSelect<false> | EventProgrammesSelect<true>;
+    'event-dates': EventDatesSelect<false> | EventDatesSelect<true>;
+    images: ImagesSelect<false> | ImagesSelect<true>;
+    'video-edits': VideoEditsSelect<false> | VideoEditsSelect<true>;
+    'audio-messages': AudioMessagesSelect<false> | AudioMessagesSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -70,11 +82,346 @@ export interface UserAuthOperations {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "shop-items".
+ */
+export interface ShopItem {
+  id: number;
+  /**
+   * Books are listed first, then courses, then teaching series.
+   */
+  kind: 'book' | 'course' | 'series';
+  /**
+   * Part of the page's address. Changing it changes the address.
+   */
+  slug?: string | null;
+  /**
+   * The title as shown on the item's page and cover. Put asterisks around the accent words, like A voice of *grace*.
+   */
+  heading: string;
+  /**
+   * Filled in from the heading when you save.
+   */
+  title?: string | null;
+  /**
+   * One short line for the card.
+   */
+  blurb: string;
+  /**
+   * The year it came out. Books are listed newest first.
+   */
+  year: number;
+  /**
+   * Shown on the card, like 8 weeks · Online.
+   */
+  meta?: string | null;
+  /**
+   * The design of the drawn cover, used when there is no cover photo.
+   */
+  cover: 'ember' | 'paper' | 'graphite' | 'flare' | 'linen';
+  /**
+   * A photo of the flat front cover. Leave empty to use the drawn cover.
+   */
+  image?: (number | null) | Image;
+  /**
+   * The 3D book picture shown whole on About and Home.
+   */
+  mockup?: (number | null) | Image;
+  /**
+   * Each way it is sold, like Paperback or Ebook, with its prices and where to buy it.
+   */
+  formats?:
+    | {
+        /**
+         * Paperback, Ebook, Audio download…
+         */
+        label: string;
+        priceNgn: number;
+        priceUsd: number;
+        /**
+         * A short line under the price, like Ships in 3–5 days.
+         */
+        note?: string | null;
+        /**
+         * At least one: a store link, WhatsApp or email.
+         */
+        buy?:
+          | (
+              | {
+                  /**
+                   * The button's words, like Buy on Selar.
+                   */
+                  label: string;
+                  /**
+                   * An optional line under it, like Pay by card and download straight away.
+                   */
+                  detail?: string | null;
+                  /**
+                   * The full link, starting with https://. Type # while the store isn't ready.
+                   */
+                  href: string;
+                  id?: string | null;
+                  blockName?: string | null;
+                  blockType: 'store';
+                }
+              | {
+                  /**
+                   * The button's words, like Order on WhatsApp. The chat opens with the ministry's number.
+                   */
+                  label: string;
+                  /**
+                   * An optional line under it.
+                   */
+                  detail?: string | null;
+                  id?: string | null;
+                  blockName?: string | null;
+                  blockType: 'whatsapp';
+                }
+              | {
+                  /**
+                   * The button's words, like Order by email. The email goes to the ministry's address.
+                   */
+                  label: string;
+                  /**
+                   * An optional line under it.
+                   */
+                  detail?: string | null;
+                  id?: string | null;
+                  blockName?: string | null;
+                  blockType: 'email';
+                }
+            )[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * The text on the item's page. Leave a blank line between paragraphs.
+   */
+  description: string;
+  /**
+   * Facts listed on the page, like Pages: 184.
+   */
+  details?:
+    | {
+        label: string;
+        value: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * The chapters, lessons or messages. One per line.
+   */
+  contents?: string | null;
+  /**
+   * An optional line quoted from it, shown large on the page. Put asterisks around the accent words, like A voice of *grace*.
+   */
+  excerpt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * Every photo on the site. Set the focus point so crops keep the important part in view.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "images".
+ */
+export interface Image {
+  id: number;
+  /**
+   * What the picture shows, for people who can't see it.
+   */
+  alt: string;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+  sizes?: {
+    thumbnail?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+  };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "event-programmes".
+ */
+export interface EventProgramme {
+  id: number;
+  _order?: string | null;
+  /**
+   * Part of the page's address. Changing it changes the address.
+   */
+  slug?: string | null;
+  /**
+   * The name as shown on its page. Put asterisks around the one accent word, like Back to *Bethel* Retreat.
+   */
+  heading: string;
+  /**
+   * Filled in from the heading when you save.
+   */
+  title?: string | null;
+  /**
+   * What people call it for short, like BBR. Optional.
+   */
+  short?: string | null;
+  /**
+   * One or two sentences for the menu and its page.
+   */
+  blurb: string;
+  /**
+   * The photo for the menu and the top of its page.
+   */
+  image: number | Image;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "event-dates".
+ */
+export interface EventDate {
+  id: number;
+  /**
+   * The name of the gathering.
+   */
+  title: string;
+  /**
+   * When it starts, in Lagos time.
+   */
+  startsAt: string;
+  startsAt_tz: SupportedTimezones;
+  /**
+   * The city and country, like Lagos, Nigeria.
+   */
+  location: string;
+  /**
+   * The photo on its card.
+   */
+  image: number | Image;
+  /**
+   * Optional. If this is a date of a programme, its card links to that programme's page.
+   */
+  programme?: (number | null) | EventProgramme;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * Videos come from YouTube by themselves. Add an edit only to change how one of them appears.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "video-edits".
+ */
+export interface VideoEdit {
+  id: number;
+  /**
+   * The 11 characters after watch?v= in the video's link, like mKO4UDsEkzI.
+   */
+  youtubeId: string;
+  /**
+   * Optional. A cleaner title than the one on YouTube.
+   */
+  title?: string | null;
+  /**
+   * Optional. Which words of the title take the accent. Leave empty to accent the last word. Put asterisks around the accent words, like A voice of *grace*.
+   */
+  heading?: string | null;
+  /**
+   * Optional. A sentence or two shown in the spotlight.
+   */
+  summary?: string | null;
+  /**
+   * Optional. One of YouTube's three stills, or your own image. Leave empty for Still 2.
+   */
+  frame?: ('still-1' | 'still-2' | 'still-3' | 'custom') | null;
+  /**
+   * The image to show instead of a still.
+   */
+  customImage?: (number | null) | Image;
+  /**
+   * Optional. Where the silent spotlight preview starts. Leave empty for 30.
+   */
+  previewStart?: number | null;
+  /**
+   * Hidden videos don't appear on the site.
+   */
+  hidden?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "audio-messages".
+ */
+export interface AudioMessage {
+  id: number;
+  /**
+   * The message's title, as listeners see it.
+   */
+  title: string;
+  /**
+   * The title as drawn on the cover. Put asterisks around the accent words, like A voice of *grace*.
+   */
+  heading: string;
+  /**
+   * When it was preached, in Lagos time. Newest are listed first.
+   */
+  recordedAt: string;
+  recordedAt_tz: SupportedTimezones;
+  /**
+   * The design of the drawn cover.
+   */
+  cover: 'ember' | 'paper' | 'graphite' | 'flare' | 'linen';
+  /**
+   * Read from the file when you upload it.
+   */
+  duration?: number | null;
+  /**
+   * Marks a stand-in recording on its card.
+   */
+  placeholder?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
 export interface User {
   id: number;
-  name?: string | null;
+  /**
+   * Shown in the dashboard.
+   */
+  name: string;
+  /**
+   * Editors can change all the content. Admins can also add and remove accounts.
+   */
+  role: 'admin' | 'editor';
   updatedAt: string;
   createdAt: string;
   email: string;
@@ -118,10 +465,35 @@ export interface PayloadKv {
  */
 export interface PayloadLockedDocument {
   id: number;
-  document?: {
-    relationTo: 'users';
-    value: number | User;
-  } | null;
+  document?:
+    | ({
+        relationTo: 'shop-items';
+        value: number | ShopItem;
+      } | null)
+    | ({
+        relationTo: 'event-programmes';
+        value: number | EventProgramme;
+      } | null)
+    | ({
+        relationTo: 'event-dates';
+        value: number | EventDate;
+      } | null)
+    | ({
+        relationTo: 'images';
+        value: number | Image;
+      } | null)
+    | ({
+        relationTo: 'video-edits';
+        value: number | VideoEdit;
+      } | null)
+    | ({
+        relationTo: 'audio-messages';
+        value: number | AudioMessage;
+      } | null)
+    | ({
+        relationTo: 'users';
+        value: number | User;
+      } | null);
   globalSlug?: string | null;
   user: {
     relationTo: 'users';
@@ -166,10 +538,183 @@ export interface PayloadMigration {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "shop-items_select".
+ */
+export interface ShopItemsSelect<T extends boolean = true> {
+  kind?: T;
+  slug?: T;
+  heading?: T;
+  title?: T;
+  blurb?: T;
+  year?: T;
+  meta?: T;
+  cover?: T;
+  image?: T;
+  mockup?: T;
+  formats?:
+    | T
+    | {
+        label?: T;
+        priceNgn?: T;
+        priceUsd?: T;
+        note?: T;
+        buy?:
+          | T
+          | {
+              store?:
+                | T
+                | {
+                    label?: T;
+                    detail?: T;
+                    href?: T;
+                    id?: T;
+                    blockName?: T;
+                  };
+              whatsapp?:
+                | T
+                | {
+                    label?: T;
+                    detail?: T;
+                    id?: T;
+                    blockName?: T;
+                  };
+              email?:
+                | T
+                | {
+                    label?: T;
+                    detail?: T;
+                    id?: T;
+                    blockName?: T;
+                  };
+            };
+        id?: T;
+      };
+  description?: T;
+  details?:
+    | T
+    | {
+        label?: T;
+        value?: T;
+        id?: T;
+      };
+  contents?: T;
+  excerpt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "event-programmes_select".
+ */
+export interface EventProgrammesSelect<T extends boolean = true> {
+  _order?: T;
+  slug?: T;
+  heading?: T;
+  title?: T;
+  short?: T;
+  blurb?: T;
+  image?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "event-dates_select".
+ */
+export interface EventDatesSelect<T extends boolean = true> {
+  title?: T;
+  startsAt?: T;
+  startsAt_tz?: T;
+  location?: T;
+  image?: T;
+  programme?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "images_select".
+ */
+export interface ImagesSelect<T extends boolean = true> {
+  alt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+  sizes?:
+    | T
+    | {
+        thumbnail?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+      };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "video-edits_select".
+ */
+export interface VideoEditsSelect<T extends boolean = true> {
+  youtubeId?: T;
+  title?: T;
+  heading?: T;
+  summary?: T;
+  frame?: T;
+  customImage?: T;
+  previewStart?: T;
+  hidden?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "audio-messages_select".
+ */
+export interface AudioMessagesSelect<T extends boolean = true> {
+  title?: T;
+  heading?: T;
+  recordedAt?: T;
+  recordedAt_tz?: T;
+  cover?: T;
+  duration?: T;
+  placeholder?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users_select".
  */
 export interface UsersSelect<T extends boolean = true> {
   name?: T;
+  role?: T;
   updatedAt?: T;
   createdAt?: T;
   email?: T;
