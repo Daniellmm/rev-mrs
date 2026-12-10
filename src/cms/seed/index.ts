@@ -7,14 +7,14 @@
 import config from "@payload-config";
 import { getPayload } from "payload";
 import { requiredEnv } from "@/cms/env";
-import { SeedRefusedError, seed } from "./seed";
+import { SEED_ASSETS_DIR, SeedRefusedError, seed } from "./seed";
 
 const payload = await getPayload({ config });
 
 try {
   await seed(payload, {
     reset: process.argv.includes("--reset"),
-    assetsDir: "public",
+    assetsDir: SEED_ASSETS_DIR,
     admin: { email: requiredEnv("ADMIN_EMAIL"), password: requiredEnv("ADMIN_PASSWORD") },
   });
   payload.logger.info("Seeded: the content, and the admin user from ADMIN_EMAIL.");

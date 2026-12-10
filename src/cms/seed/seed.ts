@@ -29,6 +29,9 @@ export class SeedRefusedError extends Error {
   }
 }
 
+/** Where the seed's image and audio files live; their `src` paths are relative to it. */
+export const SEED_ASSETS_DIR = "src/cms/seed/assets";
+
 export type SeedOptions = {
   /** Delete every document first, users included. */
   reset: boolean;

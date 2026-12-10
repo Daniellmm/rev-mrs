@@ -7,11 +7,11 @@ import { ItemTop } from "@/components/sections/shop/ItemTop";
 import { RelatedItems } from "@/components/sections/shop/RelatedItems";
 import { getShopContent, getShopItem, getShopItems, getSiteSettings } from "@/lib/content";
 import { relatedItems } from "@/lib/shop";
+import { slugParams } from "@/lib/static-params";
 
 /** Every item page is built ahead of time. (Cache Components: no `dynamicParams`; unknown slugs 404.) */
 export async function generateStaticParams() {
-  const items = await getShopItems();
-  return items.map(({ slug }) => ({ slug }));
+  return slugParams((await getShopItems()).map(({ slug }) => slug));
 }
 
 export async function generateMetadata({ params }: PageProps<"/shop/[slug]">): Promise<Metadata> {

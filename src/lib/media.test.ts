@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { audioMessages } from "@/cms/seed/data/media";
+import { SEED_ASSETS_DIR } from "@/cms/seed/seed";
 import { youtubeSnapshot } from "@/content/youtube-snapshot";
 import { buildLibrary, watchUrl } from "./media";
 import { parseFeed } from "./youtube/feed";
@@ -121,10 +122,10 @@ describe("watchUrl", () => {
 });
 
 describe("placeholder audio", () => {
-  it("has five tracks whose files exist in public/", () => {
+  it("has five tracks whose files are in the seed's assets", () => {
     expect(audioMessages).toHaveLength(5);
     for (const track of audioMessages) {
-      expect(fs.existsSync(path.join(process.cwd(), "public", track.src)), track.src).toBe(true);
+      expect(fs.existsSync(path.join(process.cwd(), SEED_ASSETS_DIR, track.src)), track.src).toBe(true);
     }
   });
 });

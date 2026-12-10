@@ -8,6 +8,7 @@ import { pageIntros } from "./pages";
 import { shopItems } from "./shop";
 import { teachings } from "./teachings";
 import type { ImageAsset } from "@/content/types";
+import { SEED_ASSETS_DIR } from "../seed";
 
 function collectImages(value: unknown, found: ImageAsset[] = []): ImageAsset[] {
   if (Array.isArray(value)) {
@@ -38,10 +39,10 @@ describe("content images", () => {
     expect(images.length).toBeGreaterThan(20);
   });
 
-  it("every referenced image exists in public/", () => {
+  it("every referenced image is in the seed's assets", () => {
     const missing = images
       .map((image) => image.src)
-      .filter((src) => !fs.existsSync(path.join(process.cwd(), "public", src)));
+      .filter((src) => !fs.existsSync(path.join(process.cwd(), SEED_ASSETS_DIR, src)));
     expect([...new Set(missing)]).toEqual([]);
   });
 

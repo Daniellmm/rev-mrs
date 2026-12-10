@@ -4,11 +4,11 @@ import { Suspense } from "react";
 import { ComingSoon } from "@/components/sections/shared/ComingSoon";
 import { PageHero } from "@/components/sections/shared/PageHero";
 import { getEventProgramme, getEventProgrammes, getEventsContent } from "@/lib/content";
+import { slugParams } from "@/lib/static-params";
 
 /** Every programme page is built ahead of time. (Cache Components: no `dynamicParams`; unknown slugs 404.) */
 export async function generateStaticParams() {
-  const programmes = await getEventProgrammes();
-  return programmes.map(({ slug }) => ({ slug }));
+  return slugParams((await getEventProgrammes()).map(({ slug }) => slug));
 }
 
 export async function generateMetadata({ params }: PageProps<"/events/[slug]">): Promise<Metadata> {

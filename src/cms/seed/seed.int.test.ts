@@ -31,7 +31,7 @@ import { pageIntros } from "./data/pages";
 import { shopContent, shopItems } from "./data/shop";
 import { siteSettings, socialLinks } from "./data/site";
 import { teachings } from "./data/teachings";
-import { SeedRefusedError, seed, seedImages } from "./seed";
+import { SEED_ASSETS_DIR, SeedRefusedError, seed, seedImages } from "./seed";
 
 const admin = { email: "admin@example.com", password: "integration-test-password" };
 const basename = (src: string) => path.posix.basename(src);
@@ -40,7 +40,7 @@ let payload: Payload;
 
 beforeAll(async () => {
   payload = await getTestPayload();
-  await seed(payload, { reset: true, assetsDir: "public", admin });
+  await seed(payload, { reset: true, assetsDir: SEED_ASSETS_DIR, admin });
 });
 
 afterAll(async () => {
@@ -80,10 +80,10 @@ it("uploads files under their original names", async () => {
 });
 
 it("refuses to run over existing content without --reset", async () =>
-  expect(seed(payload, { reset: false, assetsDir: "public", admin })).rejects.toBeInstanceOf(SeedRefusedError));
+  expect(seed(payload, { reset: false, assetsDir: SEED_ASSETS_DIR, admin })).rejects.toBeInstanceOf(SeedRefusedError));
 
 it("creates one admin, and reseeding does not duplicate anything", async () => {
-  await seed(payload, { reset: true, assetsDir: "public", admin });
+  await seed(payload, { reset: true, assetsDir: SEED_ASSETS_DIR, admin });
   expect((await payload.find({ collection: "users" })).docs.map((u) => u.role)).toEqual(["admin"]);
   expect((await payload.count({ collection: "shop-items" })).totalDocs).toBe(shopItems.length);
 });

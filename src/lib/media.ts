@@ -1,6 +1,6 @@
-import { audioMessages, videoOverrides } from "@/cms/seed/data/media";
 import { youtubeSnapshot } from "@/content/youtube-snapshot";
 import type { AudioMessage, ImageAsset, MediaLibrary, Video, VideoKind, VideoOverride } from "@/content/types";
+import { getAudioMessages, getVideoOverrides } from "./content";
 import { type FeedEntry, getChannelFeed } from "./youtube/feed";
 import { youtubeImage } from "./youtube/images";
 import { cleanTitle, toHeading } from "./youtube/titles";
@@ -60,12 +60,16 @@ export function buildLibrary(
 
 /** Everything the Media page shows. The one place to change when a source changes. */
 export async function getMediaLibrary(): Promise<MediaLibrary> {
-  const [messages, shorts] = await Promise.all([getChannelFeed("messages"), getChannelFeed("shorts")]);
-  return buildLibrary({ messages, shorts }, videoOverrides, audioMessages, youtubeSnapshot);
+  const [messages, shorts, overrides, audio] = await Promise.all([
+    getChannelFeed("messages"),
+    getChannelFeed("shorts"),
+    getVideoOverrides(),
+    getAudioMessages(),
+  ]);
+  return buildLibrary({ messages, shorts }, overrides, audio, youtubeSnapshot);
 }
 
-export async function getAudioMessages(): Promise<AudioMessage[]> {
-  return audioMessages;
-}
+/** The site's audio player reads these on every page. */
+export { getAudioMessages };
 
 export { watchUrl } from "./youtube/links";

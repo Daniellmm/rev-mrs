@@ -1,18 +1,12 @@
 /**
- * The only way pages and sections read content.
- * Stage 2 replaces these bodies with Payload queries; the signatures stay the same.
+ * The only way pages and sections read content. Each getter is cached until the dashboard
+ * clears one of its tags (spec §3.3); in Draft Mode it reads the latest drafts and caches nothing.
  */
-import { aboutContent } from "@/cms/seed/data/about";
-import { contactContent } from "@/cms/seed/data/contact";
-import { eventProgrammes, eventsContent, wordForToday } from "@/cms/seed/data/events";
-import { homeContent } from "@/cms/seed/data/home";
-import { mediaPage } from "@/cms/seed/data/media";
-import { pageIntros } from "@/cms/seed/data/pages";
-import { shopContent, shopItems } from "@/cms/seed/data/shop";
-import { siteSettings, socialLinks } from "@/cms/seed/data/site";
-import { teachings } from "@/cms/seed/data/teachings";
+import { cacheLife, cacheTag } from "next/cache";
+import { draftMode } from "next/headers";
 import type {
   AboutContent,
+  AudioMessage,
   ContactContent,
   EventProgramme,
   EventsContent,
@@ -25,68 +19,155 @@ import type {
   SiteSettings,
   SocialLink,
   Teaching,
+  VideoOverride,
   WordForToday,
 } from "@/content/types";
+import { getCms } from "./cms/client";
+import {
+  queryAbout,
+  queryAudioMessages,
+  queryContact,
+  queryEventProgramme,
+  queryEventProgrammes,
+  queryEventsContent,
+  queryHome,
+  queryMediaPage,
+  queryPageIntro,
+  queryShopContent,
+  queryShopItem,
+  queryShopItems,
+  querySiteSettings,
+  querySocialLinks,
+  queryTeachings,
+  queryVideoOverrides,
+  queryWordForToday,
+} from "./cms/queries";
+
+/** Read inside each cached getter, which Next allows for Draft Mode alone. */
+async function isDraft(): Promise<boolean> {
+  return (await draftMode()).isEnabled;
+}
 
 export async function getSiteSettings(): Promise<SiteSettings> {
-  return siteSettings;
+  "use cache";
+  cacheLife("max");
+  cacheTag("site-settings");
+  return querySiteSettings(await getCms(), await isDraft());
 }
 
 export async function getSocialLinks(): Promise<SocialLink[]> {
-  return socialLinks;
+  "use cache";
+  cacheLife("max");
+  cacheTag("site-settings");
+  return querySocialLinks(await getCms(), await isDraft());
 }
 
 export async function getHomeContent(): Promise<HomeContent> {
-  return homeContent;
+  "use cache";
+  cacheLife("max");
+  cacheTag("home", "images");
+  return queryHome(await getCms(), await isDraft());
 }
 
 export async function getAboutContent(): Promise<AboutContent> {
-  return aboutContent;
+  "use cache";
+  cacheLife("max");
+  cacheTag("about", "shop-items", "images");
+  return queryAbout(await getCms(), await isDraft());
 }
 
 export async function getContactContent(): Promise<ContactContent> {
-  return contactContent;
+  "use cache";
+  cacheLife("max");
+  cacheTag("contact");
+  return queryContact(await getCms(), await isDraft());
 }
 
 export async function getTeachings(): Promise<Teaching[]> {
-  return teachings;
+  "use cache";
+  cacheLife("max");
+  cacheTag("home", "shop-items", "images");
+  return queryTeachings(await getCms(), await isDraft());
 }
 
 export async function getWordForToday(): Promise<WordForToday> {
-  return wordForToday;
+  "use cache";
+  cacheLife("max");
+  cacheTag("word-for-today", "images");
+  return queryWordForToday(await getCms(), await isDraft());
 }
 
 export async function getEventsContent(): Promise<EventsContent> {
-  return eventsContent;
+  "use cache";
+  cacheLife("max");
+  cacheTag("events-page", "images");
+  return queryEventsContent(await getCms(), await isDraft());
 }
 
 /** In menu order. */
 export async function getEventProgrammes(): Promise<EventProgramme[]> {
-  return eventProgrammes;
+  "use cache";
+  cacheLife("max");
+  cacheTag("event-programmes", "images");
+  return queryEventProgrammes(await getCms(), await isDraft());
 }
 
 /** `undefined` for an unknown slug. */
 export async function getEventProgramme(slug: string): Promise<EventProgramme | undefined> {
-  return eventProgrammes.find((programme) => programme.slug === slug);
+  "use cache";
+  cacheLife("max");
+  cacheTag("event-programmes", "images");
+  return queryEventProgramme(await getCms(), await isDraft(), slug);
 }
 
 export async function getMediaPageContent(): Promise<MediaPageContent> {
-  return mediaPage;
+  "use cache";
+  cacheLife("max");
+  cacheTag("media-page");
+  return queryMediaPage(await getCms(), await isDraft());
+}
+
+/** Keyed by YouTube ID. */
+export async function getVideoOverrides(): Promise<Record<string, VideoOverride>> {
+  "use cache";
+  cacheLife("max");
+  cacheTag("video-edits", "images");
+  return queryVideoOverrides(await getCms(), await isDraft());
+}
+
+/** Newest first. The site's audio player reads them on every page. */
+export async function getAudioMessages(): Promise<AudioMessage[]> {
+  "use cache";
+  cacheLife("max");
+  cacheTag("audio-messages");
+  return queryAudioMessages(await getCms(), await isDraft());
 }
 
 export async function getPageIntro(page: PlaceholderPage): Promise<PageIntro> {
-  return pageIntros[page];
+  "use cache";
+  cacheLife("max");
+  cacheTag("events-page", "images");
+  return queryPageIntro(await getCms(), await isDraft(), page);
 }
 
 export async function getShopContent(): Promise<ShopContent> {
-  return shopContent;
+  "use cache";
+  cacheLife("max");
+  cacheTag("shop-page", "shop-items");
+  return queryShopContent(await getCms(), await isDraft());
 }
 
 export async function getShopItems(): Promise<ShopItem[]> {
-  return shopItems;
+  "use cache";
+  cacheLife("max");
+  cacheTag("shop-items", "images");
+  return queryShopItems(await getCms(), await isDraft());
 }
 
 /** `undefined` for an unknown slug. */
 export async function getShopItem(slug: string): Promise<ShopItem | undefined> {
-  return shopItems.find((item) => item.slug === slug);
+  "use cache";
+  cacheLife("max");
+  cacheTag("shop-items", "images");
+  return queryShopItem(await getCms(), await isDraft(), slug);
 }
