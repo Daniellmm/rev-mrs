@@ -6,6 +6,7 @@ import { aboutContent } from "@/cms/seed/data/about";
 import { contactContent } from "@/cms/seed/data/contact";
 import { eventProgrammes, eventsContent, wordForToday } from "@/cms/seed/data/events";
 import { homeContent } from "@/cms/seed/data/home";
+import { mediaPage } from "@/cms/seed/data/media";
 import { pageIntros } from "@/cms/seed/data/pages";
 import { shopContent, shopItems } from "@/cms/seed/data/shop";
 import { siteSettings, socialLinks } from "@/cms/seed/data/site";
@@ -16,6 +17,7 @@ import type {
   EventProgramme,
   EventsContent,
   HomeContent,
+  MediaPageContent,
   PageIntro,
   PlaceholderPage,
   ShopContent,
@@ -66,6 +68,10 @@ export async function getEventProgrammes(): Promise<EventProgramme[]> {
 /** `undefined` for an unknown slug. */
 export async function getEventProgramme(slug: string): Promise<EventProgramme | undefined> {
   return eventProgrammes.find((programme) => programme.slug === slug);
+}
+
+export async function getMediaPageContent(): Promise<MediaPageContent> {
+  return mediaPage;
 }
 
 export async function getPageIntro(page: PlaceholderPage): Promise<PageIntro> {

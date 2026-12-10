@@ -9,9 +9,8 @@ import { AccentHeading } from "@/components/ui/AccentHeading";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { SectionLabel } from "@/components/ui/SectionLabel";
-import { mediaPage } from "@/cms/seed/data/media";
 import { channelLinks, mediaContent } from "@/content/ui";
-import type { Video } from "@/content/types";
+import type { RichHeading, Video } from "@/content/types";
 import { advanceFrom, wrapIndex } from "@/lib/carousel";
 import { formatDate } from "@/lib/format";
 import { gsap, useGSAP } from "@/lib/gsap";
@@ -63,7 +62,7 @@ const SLIDE_SHAPE = "aspect-[4/5] sm:aspect-video";
  * carousel; everything (preview included) stops when it is out of view, the tab is hidden, a
  * video is open, or the visitor pauses it. Nothing advances under reduced motion.
  */
-export function Spotlight({ slides }: { slides: Video[] }) {
+export function Spotlight({ slides, fallbackHeading }: { slides: Video[]; fallbackHeading: RichHeading }) {
   const { openMessage, isOpen: videoOpen } = useVideoPlayer();
   const { pause: pauseAudio } = useAudioPlayer();
   const previewAllowed = usePreviewAllowed();
@@ -148,7 +147,7 @@ export function Spotlight({ slides }: { slides: Video[] }) {
     { dependencies: [active, total], scope: sectionRef },
   );
 
-  if (total === 0) return <SpotlightFallback />;
+  if (total === 0) return <SpotlightFallback heading={fallbackHeading} />;
 
   const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {
     if (!controls || (event.key !== "ArrowLeft" && event.key !== "ArrowRight")) return;
@@ -367,14 +366,14 @@ function SoundIcon({ on }: { on: boolean }) {
 }
 
 /** Shown when there are no videos at all (the feed failed and nothing is cached). */
-function SpotlightFallback() {
+function SpotlightFallback({ heading }: { heading: RichHeading }) {
   return (
     <section aria-label="Featured messages" className="pt-28 lg:pt-32">
       <Container>
         <div className="relative mx-auto flex aspect-[4/5] max-h-[72vh] w-full items-end sm:aspect-video overflow-hidden rounded-[18px] bg-ink bg-[radial-gradient(circle_at_80%_20%,rgba(228,22,32,0.55),transparent_60%)] p-6 ring-1 ring-inset ring-paper/10 sm:p-10 lg:w-[72%] lg:p-12">
           <div>
             <AccentHeading
-              parts={mediaPage.fallbackHeading}
+              parts={heading}
               as="h2"
               className="text-[clamp(2.25rem,5vw,3.75rem)] leading-[0.9] [&_em]:text-accent"
             />

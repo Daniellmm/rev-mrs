@@ -1,4 +1,11 @@
-export type ImageAsset = { src: string; alt: string };
+export type ImageAsset = {
+  src: string;
+  alt: string;
+  width?: number;
+  height?: number;
+  /** The editor's focus point, as percentages from the top left. */
+  focal?: { x: number; y: number };
+};
 export type NavItem = { label: string; href: string };
 /** A main-menu entry. `menu` turns it into a button that opens that mega menu. */
 export type MainNavItem = NavItem & { menu?: "events" };
@@ -145,6 +152,15 @@ export type AudioMessage = {
 };
 
 export type MediaLibrary = { spotlight: Video[]; messages: Video[]; shorts: Video[]; audio: AudioMessage[] };
+
+/** The Media page's editable words. Its interface words are `mediaContent` in `ui.ts`. */
+export type MediaPageContent = {
+  title: string;
+  description: string;
+  /** Shown when YouTube can't be reached. */
+  fallbackHeading: RichHeading;
+  subscribe: { heading: RichHeading; text: string };
+};
 
 /** Both prices of a shop format. */
 export type Price = { ngn: number; usd: number };

@@ -7,22 +7,25 @@ import { Rail } from "@/components/sections/media/Rail";
 import { ShortCard } from "@/components/sections/media/ShortCard";
 import { Spotlight } from "@/components/sections/media/Spotlight";
 import { SubscribeBand } from "@/components/sections/media/SubscribeBand";
-import { mediaPage } from "@/cms/seed/data/media";
 import { channelLinks, mediaContent } from "@/content/ui";
+import { getMediaPageContent } from "@/lib/content";
 import { getMediaLibrary } from "@/lib/media";
 
-export const metadata: Metadata = { title: "Media", description: mediaPage.description };
+export async function generateMetadata(): Promise<Metadata> {
+  const content = await getMediaPageContent();
+  return { title: "Media", description: content.description };
+}
 
 export default async function MediaPage() {
-  const library = await getMediaLibrary();
+  const [library, content] = await Promise.all([getMediaLibrary(), getMediaPageContent()]);
   const { rails, seeAll } = mediaContent;
 
   return (
     <div className="bg-ink text-paper">
-      <h1 className="sr-only">{mediaPage.title}</h1>
+      <h1 className="sr-only">{content.title}</h1>
 
       <VideoPlayerProvider messages={library.messages} shorts={library.shorts}>
-        <Spotlight slides={library.spotlight} />
+        <Spotlight slides={library.spotlight} fallbackHeading={content.fallbackHeading} />
 
         <div className="mt-14 flex flex-col gap-14 md:mt-20 md:gap-20">
           <ContinueListening />
@@ -49,7 +52,7 @@ export default async function MediaPage() {
           )}
         </div>
 
-        <SubscribeBand />
+        <SubscribeBand heading={content.subscribe.heading} text={content.subscribe.text} />
       </VideoPlayerProvider>
     </div>
   );

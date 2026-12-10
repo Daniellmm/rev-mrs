@@ -1,12 +1,5 @@
 // AUDIO IS PLACEHOLDER CONTENT: replace when the hosting is decided (spec §9).
-import type { AudioMessage, RichHeading, VideoOverride } from "@/content/types";
-
-type MediaPageContent = {
-  title: string;
-  description: string;
-  fallbackHeading: RichHeading;
-  subscribe: { heading: RichHeading; text: string };
-};
+import type { AudioMessage, MediaPageContent, VideoOverride } from "@/content/types";
 
 /** The Media page's own words; the interface words are `mediaContent` in `@/content/ui`. */
 export const mediaPage: MediaPageContent = {
