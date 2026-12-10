@@ -39,6 +39,7 @@ export function Teachings({ teachings, items }: { teachings: HomeContent["teachi
             title={item.title}
             blurb={item.blurb}
             image={item.image}
+            cutout={item.kind === "book"}
             className="w-[78vw] snap-start sm:w-[46vw] lg:w-[28vw]"
           />
         ))}

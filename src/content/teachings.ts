@@ -1,7 +1,7 @@
 // PLACEHOLDER CONTENT: replace with the client's real details
 import type { Teaching } from "./types";
 
-/** Books open their own shop page; video series go to Media. */
+/** Books open their own shop page; video series go to Media. A book's image is its mockup, shown whole. */
 export function teachingHref(item: Pick<Teaching, "id" | "kind">): string {
   return item.kind === "book" ? `/shop/${item.id}` : "/media";
 }
@@ -19,7 +19,7 @@ export const teachings: Teaching[] = [
     kind: "book",
     title: "Raising a Balanced Child",
     blurb: "Faith-filled parenting in the 21st century",
-    image: { src: "/images/placeholders/book-01.jpg", alt: "An open Bible resting outdoors" },
+    image: { src: "/images/rev/books/raising-a-balanced-child.png", alt: "The book Raising a Balanced Child by Stella Ajetomobi" },
   },
   {
     id: "seasons-of-the-soul",
@@ -33,7 +33,7 @@ export const teachings: Teaching[] = [
     kind: "book",
     title: "Solitude",
     blurb: "Alone with God, in the quiet place",
-    image: { src: "/images/placeholders/book-02.jpg", alt: "An open book on a wooden surface" },
+    image: { src: "/images/rev/books/solitude.png", alt: "The book Solitude by Stella Ajetomobi" },
   },
   {
     id: "daughters-of-zion",
@@ -47,6 +47,6 @@ export const teachings: Teaching[] = [
     kind: "book",
     title: "The Prepared Bride",
     blurb: "Making ready for the season God is bringing you into",
-    image: { src: "/images/placeholders/book-03.jpg", alt: "A hand turning the page of a Bible" },
+    image: { src: "/images/rev/books/the-prepared-bride.png", alt: "The book The Prepared Bride by Stella Ajetomobi" },
   },
 ];
