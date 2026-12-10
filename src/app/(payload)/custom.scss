@@ -1,0 +1,5 @@
+// The corner logo is the REV. Stella wordmark (spec §5), wider than Payload's 18px
+// icon slot: let the slot take the wordmark's width.
+.step-nav__home {
+  width: auto;
+}

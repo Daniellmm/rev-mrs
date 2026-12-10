@@ -1,0 +1,92 @@
+import type { CollectionConfig, Field, GlobalConfig } from "payload";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+vi.mock("next/cache", () => ({ revalidateTag: vi.fn() }));
+
+import { revalidateTag } from "next/cache";
+import { AudioMessages } from "./collections/AudioMessages";
+import { EventDates } from "./collections/EventDates";
+import { EventProgrammes } from "./collections/EventProgrammes";
+import { Images } from "./collections/Images";
+import { ShopItems } from "./collections/ShopItems";
+import { Users } from "./collections/Users";
+import { VideoEdits } from "./collections/VideoEdits";
+import { globals } from "./globals";
+
+const contentCollections: CollectionConfig[] = [ShopItems, EventProgrammes, EventDates, VideoEdits, AudioMessages];
+const collections: CollectionConfig[] = [...contentCollections, Images, Users];
+const everything: Array<CollectionConfig | GlobalConfig> = [...collections, ...globals];
+
+const hookArgs = { context: {}, doc: { id: 1 }, previousDoc: { id: 1 }, req: {}, operation: "update" } as never;
+
+const groupsBySlug = () => Object.fromEntries(everything.map((entity) => [entity.slug, entity.admin?.group]));
+
+/** Named fields with no hint for the editor. Rows, tabs and other layout-only fields need none. */
+function fieldsWithoutDescription(): string[] {
+  const missing: string[] = [];
+  const walk = (fields: Field[], at: string) => {
+    for (const field of fields) {
+      if (field.type === "ui") continue;
+      const name = "name" in field && field.name ? field.name : undefined;
+      const where = name ? `${at}.${name}` : at;
+      const description = (field as { admin?: { description?: unknown } }).admin?.description;
+      if (name && !description) missing.push(where);
+      if ("fields" in field) walk(field.fields, where);
+      if (field.type === "blocks") for (const block of field.blocks ?? []) walk(block.fields, `${where}.${block.slug}`);
+      if (field.type === "tabs") for (const tab of field.tabs) walk(tab.fields, "name" in tab && tab.name ? `${where}.${tab.name}` : where);
+    }
+  };
+  for (const entity of everything) walk(entity.fields, entity.slug);
+  return missing;
+}
+
+describe("dashboard config", () => {
+  beforeEach(() => vi.mocked(revalidateTag).mockClear());
+
+  it("has the eight globals of spec §4.1", () =>
+    expect(globals.map((g) => g.slug).sort()).toEqual(
+      ["about", "contact", "events-page", "home", "media-page", "shop-page", "site-settings", "word-for-today"].sort(),
+    ));
+
+  it("every content collection and global keeps 20 drafted versions", () => {
+    for (const c of contentCollections) expect(c.versions, c.slug).toMatchObject({ drafts: true, maxPerDoc: 20 });
+    for (const g of globals) expect(g.versions, g.slug).toMatchObject({ drafts: true, max: 20 });
+  });
+
+  it("every collection and global clears its own tag", async () => {
+    for (const c of [...contentCollections, Images]) {
+      vi.mocked(revalidateTag).mockClear();
+      for (const hook of [...(c.hooks?.afterChange ?? []), ...(c.hooks?.afterDelete ?? [])]) await hook(hookArgs);
+      expect(vi.mocked(revalidateTag).mock.calls, c.slug).toEqual([
+        [c.slug, { expire: 0 }],
+        [c.slug, { expire: 0 }],
+      ]);
+    }
+    for (const g of globals) {
+      vi.mocked(revalidateTag).mockClear();
+      for (const hook of g.hooks?.afterChange ?? []) await hook(hookArgs);
+      expect(vi.mocked(revalidateTag).mock.calls, g.slug).toEqual([[g.slug, { expire: 0 }]]);
+    }
+  });
+
+  it("the sidebar groups follow the spec", () =>
+    expect(groupsBySlug()).toEqual({
+      home: "Pages",
+      about: "Pages",
+      contact: "Pages",
+      "events-page": "Pages",
+      "shop-page": "Pages",
+      "media-page": "Pages",
+      "site-settings": "Site",
+      "word-for-today": "Site",
+      "shop-items": "Shop",
+      "event-programmes": "Events",
+      "event-dates": "Events",
+      images: "Media",
+      "video-edits": "Media",
+      "audio-messages": "Media",
+      users: "Admin",
+    }));
+
+  it("every field has a hint", () => expect(fieldsWithoutDescription()).toEqual([]));
+});

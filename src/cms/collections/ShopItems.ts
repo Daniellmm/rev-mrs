@@ -114,8 +114,8 @@ export const ShopItems: CollectionConfig = {
           type: "row",
           fields: [
             { name: "label", type: "text", required: true, admin: { description: "Paperback, Ebook, Audio download…" } },
-            { name: "priceNgn", type: "number", label: "Price (₦)", required: true, min: 0 },
-            { name: "priceUsd", type: "number", label: "Price ($)", required: true, min: 0 },
+            { name: "priceNgn", type: "number", label: "Price (₦)", required: true, min: 0, admin: { description: "In naira, like 7500." } },
+            { name: "priceUsd", type: "number", label: "Price ($)", required: true, min: 0, admin: { description: "In dollars, like 14.99." } },
           ],
         },
         { name: "note", type: "text", admin: { description: "A short line under the price, like Ships in 3–5 days." } },
@@ -138,8 +138,8 @@ export const ShopItems: CollectionConfig = {
         {
           type: "row",
           fields: [
-            { name: "label", type: "text", required: true },
-            { name: "value", type: "text", required: true },
+            { name: "label", type: "text", required: true, admin: { description: "Like Pages." } },
+            { name: "value", type: "text", required: true, admin: { description: "Like 184." } },
           ],
         },
       ],

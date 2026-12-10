@@ -11,6 +11,7 @@ import { ShopItems } from "./cms/collections/ShopItems";
 import { Users } from "./cms/collections/Users";
 import { VideoEdits } from "./cms/collections/VideoEdits";
 import { requiredEnv } from "./cms/env";
+import { globals } from "./cms/globals";
 
 const srcDir = path.dirname(fileURLToPath(import.meta.url));
 
@@ -25,6 +26,9 @@ export default buildConfig({
     user: Users.slug,
     importMap: { baseDir: srcDir },
     meta: { titleSuffix: " · Rev. Stella" },
+    components: {
+      graphics: { Logo: "/cms/components/Logo#Logo", Icon: "/cms/components/Icon#Icon" },
+    },
     timezones: {
       supportedTimezones: [{ label: "Lagos (WAT)", value: "Africa/Lagos" }],
       defaultTimezone: "Africa/Lagos",
@@ -33,4 +37,5 @@ export default buildConfig({
   typescript: { outputFile: path.resolve(srcDir, "payload-types.ts") },
   // In sidebar order: Shop, Events, Media, Admin (spec §5).
   collections: [ShopItems, EventProgrammes, EventDates, Images, VideoEdits, AudioMessages, Users],
+  globals,
 });

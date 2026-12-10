@@ -50,8 +50,26 @@ export interface Config {
     defaultIDType: number;
   };
   fallbackLocale: null;
-  globals: {};
-  globalsSelect: {};
+  globals: {
+    home: Home;
+    about: About;
+    contact: Contact;
+    'events-page': EventsPage;
+    'shop-page': ShopPage;
+    'media-page': MediaPage;
+    'site-settings': SiteSetting;
+    'word-for-today': WordForToday;
+  };
+  globalsSelect: {
+    home: HomeSelect<false> | HomeSelect<true>;
+    about: AboutSelect<false> | AboutSelect<true>;
+    contact: ContactSelect<false> | ContactSelect<true>;
+    'events-page': EventsPageSelect<false> | EventsPageSelect<true>;
+    'shop-page': ShopPageSelect<false> | ShopPageSelect<true>;
+    'media-page': MediaPageSelect<false> | MediaPageSelect<true>;
+    'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
+    'word-for-today': WordForTodaySelect<false> | WordForTodaySelect<true>;
+  };
   locale: null;
   widgets: {
     collections: CollectionsWidget;
@@ -135,7 +153,13 @@ export interface ShopItem {
          * Paperback, Ebook, Audio download…
          */
         label: string;
+        /**
+         * In naira, like 7500.
+         */
         priceNgn: number;
+        /**
+         * In dollars, like 14.99.
+         */
         priceUsd: number;
         /**
          * A short line under the price, like Ships in 3–5 days.
@@ -203,7 +227,13 @@ export interface ShopItem {
    */
   details?:
     | {
+        /**
+         * Like Pages.
+         */
         label: string;
+        /**
+         * Like 184.
+         */
         value: string;
         id?: string | null;
       }[]
@@ -772,6 +802,1018 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * The home page, section by section.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "home".
+ */
+export interface Home {
+  id: number;
+  /**
+   * The first screen.
+   */
+  hero: {
+    /**
+     * The small line above the name, like WELCOME TO THE MINISTRY OF.
+     */
+    label: string;
+    /**
+     * The line under the name.
+     */
+    tagline: string;
+    /**
+     * The cut-out photo beside the name: a PNG with a transparent background.
+     */
+    portrait: number | Image;
+  };
+  /**
+   * The introduction to Rev. Stella.
+   */
+  meet: {
+    /**
+     * The small label down the side, like OUR PASTOR.
+     */
+    sideLabel: string;
+    /**
+     * The small line above the heading.
+     */
+    label: string;
+    /**
+     * The section's heading. Put asterisks around the accent words, like A voice of *grace*.
+     */
+    heading: string;
+    /**
+     * The introduction. Leave a blank line between paragraphs.
+     */
+    paragraphs: string;
+    /**
+     * Exactly 4 numbers, like 30+ Years of ministry.
+     */
+    stats?:
+      | {
+          /**
+           * The number, like 30.
+           */
+          value: number;
+          /**
+           * Optional, like +.
+           */
+          suffix?: string | null;
+          /**
+           * Like Years of ministry.
+           */
+          label: string;
+          id?: string | null;
+        }[]
+      | null;
+    /**
+     * The photo beside the introduction.
+     */
+    portrait: number | Image;
+  };
+  /**
+   * The row of books and video series.
+   */
+  teachings: {
+    /**
+     * The small line above the heading, like DISCOVER.
+     */
+    label: string;
+    /**
+     * The section's heading. Put asterisks around the accent words, like A voice of *grace*.
+     */
+    heading: string;
+    /**
+     * The sentence beside the heading.
+     */
+    intro: string;
+    /**
+     * The cards, in order. A book card opens its shop page; a video series opens Media.
+     */
+    entries?:
+      | (
+          | {
+              /**
+               * Its title, blurb and mockup come from the shop.
+               */
+              item: number | ShopItem;
+              id?: string | null;
+              blockName?: string | null;
+              blockType: 'book';
+            }
+          | {
+              /**
+               * The series' name.
+               */
+              title: string;
+              /**
+               * One short line for the card.
+               */
+              blurb: string;
+              /**
+               * The photo on the card.
+               */
+              image: number | Image;
+              id?: string | null;
+              blockName?: string | null;
+              blockType: 'videoSeries';
+            }
+        )[]
+      | null;
+  };
+  /**
+   * The band of words and the quote.
+   */
+  mission: {
+    /**
+     * The large words, like Faith. One per line.
+     */
+    words?: string | null;
+    /**
+     * The line under the words. Put asterisks around the accent words, like A voice of *grace*.
+     */
+    quote: string;
+  };
+  /**
+   * The sign-up band.
+   */
+  newsletter: {
+    /**
+     * Like Stay connected.
+     */
+    heading: string;
+    /**
+     * The sentence under the heading.
+     */
+    text: string;
+  };
+  /**
+   * The social media section.
+   */
+  social: {
+    /**
+     * The small line above the heading.
+     */
+    label: string;
+    /**
+     * The section's heading. Put asterisks around the accent words, like A voice of *grace*.
+     */
+    heading: string;
+    /**
+     * The sentence under the heading.
+     */
+    text: string;
+    /**
+     * The photos around the section. Pick exactly 6, in the order they appear.
+     */
+    collage: (number | Image)[];
+  };
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * The About page. Its books come from the shop's books.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about".
+ */
+export interface About {
+  id: number;
+  /**
+   * The first screen.
+   */
+  hero: {
+    /**
+     * The large photo in the middle.
+     */
+    portrait: number | Image;
+    /**
+     * The photos around the portrait. Pick exactly 8, in the order they appear.
+     */
+    collage: (number | Image)[];
+    /**
+     * The line under the photos.
+     */
+    line: string;
+  };
+  /**
+   * Rev. Stella's story.
+   */
+  story: {
+    /**
+     * The small label down the side, like OUR PASTOR.
+     */
+    sideLabel: string;
+    /**
+     * The section's heading. Put asterisks around the accent words, like A voice of *grace*.
+     */
+    heading: string;
+    /**
+     * The story. Leave a blank line between paragraphs.
+     */
+    paragraphs: string;
+    /**
+     * The photo beside the story.
+     */
+    portrait: number | Image;
+  };
+  /**
+   * The large quote between the sections. Put asterisks around the accent words, like A voice of *grace*.
+   */
+  quote: string;
+  /**
+   * The timeline.
+   */
+  journey: {
+    /**
+     * The small line above the heading.
+     */
+    label: string;
+    /**
+     * The section's heading. Put asterisks around the accent words, like A voice of *grace*.
+     */
+    heading: string;
+    /**
+     * They are shown oldest first, whatever order you add them in.
+     */
+    milestones?:
+      | {
+          /**
+           * Like 1994.
+           */
+          year: number;
+          /**
+           * Like Ordained.
+           */
+          title: string;
+          /**
+           * One sentence.
+           */
+          description: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  /**
+   * The books row. The books are the shop's books, oldest first.
+   */
+  books: {
+    /**
+     * The small line above the heading.
+     */
+    label: string;
+    /**
+     * The section's heading. Put asterisks around the accent words, like A voice of *grace*.
+     */
+    heading: string;
+  };
+  /**
+   * The last section, which links to Events.
+   */
+  closing: {
+    /**
+     * The section's heading. Put asterisks around the accent words, like A voice of *grace*.
+     */
+    heading: string;
+  };
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * The Contact page. The email, phone and office come from Site settings.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contact".
+ */
+export interface Contact {
+  id: number;
+  /**
+   * The top of the page.
+   */
+  hero: {
+    /**
+     * The small line above the title.
+     */
+    label: string;
+    /**
+     * The page's title. Put asterisks around the accent words, like A voice of *grace*.
+     */
+    title: string;
+    /**
+     * The sentence under the title.
+     */
+    intro: string;
+  };
+  /**
+   * What the Email and WhatsApp cards fill in when someone uses them.
+   */
+  defaults: {
+    /**
+     * The email's subject.
+     */
+    emailSubject: string;
+    /**
+     * The message the WhatsApp chat starts with.
+     */
+    whatsappMessage: string;
+  };
+  /**
+   * The reasons to get in touch.
+   */
+  topics: {
+    /**
+     * The small line above the heading.
+     */
+    label: string;
+    /**
+     * The section's heading. Put asterisks around the accent words, like A voice of *grace*.
+     */
+    heading: string;
+    /**
+     * The sentence under the heading.
+     */
+    intro: string;
+    /**
+     * Each topic's Email and WhatsApp links start with its subject and message.
+     */
+    items?:
+      | {
+          /**
+           * Like Prayer requests.
+           */
+          title: string;
+          /**
+           * One or two sentences.
+           */
+          blurb: string;
+          /**
+           * The email's subject.
+           */
+          subject: string;
+          /**
+           * The message the email and WhatsApp chat start with.
+           */
+          message: string;
+          /**
+           * Optional, like Visit the shop.
+           */
+          linkLabel?: string | null;
+          /**
+           * Optional, like /shop.
+           */
+          linkHref?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  /**
+   * The office section. The address and map come from Site settings.
+   */
+  visit: {
+    /**
+     * The small line above the heading.
+     */
+    label: string;
+    /**
+     * The section's heading. Put asterisks around the accent words, like A voice of *grace*.
+     */
+    heading: string;
+    /**
+     * The sentence under the heading.
+     */
+    intro: string;
+  };
+  /**
+   * The social links section. The links come from Site settings.
+   */
+  follow: {
+    /**
+     * The small line above the heading.
+     */
+    label: string;
+    /**
+     * The section's heading. Put asterisks around the accent words, like A voice of *grace*.
+     */
+    heading: string;
+    /**
+     * The sentence under the heading.
+     */
+    intro: string;
+  };
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * The Events page, and the words on every programme's page.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "events-page".
+ */
+export interface EventsPage {
+  id: number;
+  /**
+   * The page's title. Put asterisks around the accent words, like A voice of *grace*.
+   */
+  title: string;
+  /**
+   * The sentence under the title.
+   */
+  intro: string;
+  /**
+   * At least one photo for the top of the page.
+   */
+  images: (number | Image)[];
+  /**
+   * Shown while the calendar is being prepared.
+   */
+  comingSoon: string;
+  /**
+   * Shown on each programme's page until its dates are set.
+   */
+  programmeComingSoon: string;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * The Shop page's words. The items themselves are Shop items.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "shop-page".
+ */
+export interface ShopPage {
+  id: number;
+  /**
+   * The page's title, read by screen readers and search engines.
+   */
+  title: string;
+  /**
+   * One or two sentences for search engines and link previews.
+   */
+  description: string;
+  /**
+   * The item at the top of the page.
+   */
+  featured: {
+    /**
+     * A published shop item.
+     */
+    item: number | ShopItem;
+    /**
+     * The tag on it, like New release.
+     */
+    label: string;
+  };
+  /**
+   * The books section.
+   */
+  books: {
+    /**
+     * The section's name in the jump links, like Books.
+     */
+    label: string;
+    /**
+     * The section's heading. Put asterisks around the accent words, like A voice of *grace*.
+     */
+    heading: string;
+  };
+  /**
+   * The courses and series section.
+   */
+  resources: {
+    /**
+     * The section's heading. Put asterisks around the accent words, like A voice of *grace*.
+     */
+    heading: string;
+    /**
+     * The courses group's name, like Courses.
+     */
+    courses: string;
+    /**
+     * The series group's name, like Teaching series.
+     */
+    series: string;
+  };
+  /**
+   * The bulk orders section at the bottom.
+   */
+  closing: {
+    /**
+     * The section's heading. Put asterisks around the accent words, like A voice of *grace*.
+     */
+    heading: string;
+    /**
+     * The sentence under the heading.
+     */
+    text: string;
+    /**
+     * The subject of the email its button starts.
+     */
+    subject: string;
+  };
+  /**
+   * A note in the Where to buy sheet. Leave empty to hide it.
+   */
+  notice?: string | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * The Media page's words. Videos come from YouTube by themselves.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media-page".
+ */
+export interface MediaPage {
+  id: number;
+  /**
+   * The page's title, read by screen readers and search engines.
+   */
+  title: string;
+  /**
+   * One or two sentences for search engines and link previews.
+   */
+  description: string;
+  /**
+   * Shown in place of the videos if YouTube is down. Put asterisks around the accent words, like A voice of *grace*.
+   */
+  fallbackHeading: string;
+  /**
+   * The subscribe band at the bottom.
+   */
+  subscribe: {
+    /**
+     * The band's heading. Put asterisks around the accent words, like A voice of *grace*.
+     */
+    heading: string;
+    /**
+     * The sentence under the heading.
+     */
+    text: string;
+  };
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Details used across the whole site.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-settings".
+ */
+export interface SiteSetting {
+  id: number;
+  /**
+   * Shown in full in the Home hero. The logo stays REV. Stella.
+   */
+  fullName: {
+    /**
+     * Like Rev.
+     */
+    title: string;
+    /**
+     * The first name.
+     */
+    first: string;
+    /**
+     * The surname.
+     */
+    last: string;
+  };
+  /**
+   * One or two sentences that search engines and link previews show.
+   */
+  description: string;
+  /**
+   * With the country code, like +234 701 325 7472. WhatsApp links use it too.
+   */
+  phone: string;
+  /**
+   * Where the site's email links go.
+   */
+  email: string;
+  /**
+   * The office shown on the Contact page.
+   */
+  office: {
+    /**
+     * Like Men of Issachar Vision HQ.
+     */
+    name: string;
+    /**
+     * The address lines. One per line.
+     */
+    address?: string | null;
+    /**
+     * What to search for on Google Maps to find the office.
+     */
+    mapQuery: string;
+    /**
+     * Google's ID for the place, so the map pin lands on the building.
+     */
+    placeId: string;
+  };
+  /**
+   * Where the Give button goes. Type # while it isn't ready.
+   */
+  giveHref: string;
+  /**
+   * The verse in the footer.
+   */
+  scripture: {
+    /**
+     * The verse.
+     */
+    text: string;
+    /**
+     * Like Isaiah 60:1.
+     */
+    reference: string;
+  };
+  /**
+   * The line at the top of the footer.
+   */
+  footerLine: string;
+  /**
+   * In the order they appear.
+   */
+  socials?:
+    | {
+        /**
+         * The site shows its name and icon.
+         */
+        platform: 'instagram' | 'youtube' | 'facebook' | 'x' | 'tiktok';
+        /**
+         * Like @stellaajetomobi.
+         */
+        handle: string;
+        /**
+         * The full link, starting with https://.
+         */
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * The short devotional shown on the Home page.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "word-for-today".
+ */
+export interface WordForToday {
+  id: number;
+  /**
+   * The word's title.
+   */
+  title: string;
+  /**
+   * The day it is for.
+   */
+  date: string;
+  /**
+   * The word itself, a few sentences.
+   */
+  excerpt: string;
+  /**
+   * The photo behind it.
+   */
+  image: number | Image;
+  /**
+   * Where Read more goes: a page on this site, like /media, or a full link.
+   */
+  href: string;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "home_select".
+ */
+export interface HomeSelect<T extends boolean = true> {
+  hero?:
+    | T
+    | {
+        label?: T;
+        tagline?: T;
+        portrait?: T;
+      };
+  meet?:
+    | T
+    | {
+        sideLabel?: T;
+        label?: T;
+        heading?: T;
+        paragraphs?: T;
+        stats?:
+          | T
+          | {
+              value?: T;
+              suffix?: T;
+              label?: T;
+              id?: T;
+            };
+        portrait?: T;
+      };
+  teachings?:
+    | T
+    | {
+        label?: T;
+        heading?: T;
+        intro?: T;
+        entries?:
+          | T
+          | {
+              book?:
+                | T
+                | {
+                    item?: T;
+                    id?: T;
+                    blockName?: T;
+                  };
+              videoSeries?:
+                | T
+                | {
+                    title?: T;
+                    blurb?: T;
+                    image?: T;
+                    id?: T;
+                    blockName?: T;
+                  };
+            };
+      };
+  mission?:
+    | T
+    | {
+        words?: T;
+        quote?: T;
+      };
+  newsletter?:
+    | T
+    | {
+        heading?: T;
+        text?: T;
+      };
+  social?:
+    | T
+    | {
+        label?: T;
+        heading?: T;
+        text?: T;
+        collage?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about_select".
+ */
+export interface AboutSelect<T extends boolean = true> {
+  hero?:
+    | T
+    | {
+        portrait?: T;
+        collage?: T;
+        line?: T;
+      };
+  story?:
+    | T
+    | {
+        sideLabel?: T;
+        heading?: T;
+        paragraphs?: T;
+        portrait?: T;
+      };
+  quote?: T;
+  journey?:
+    | T
+    | {
+        label?: T;
+        heading?: T;
+        milestones?:
+          | T
+          | {
+              year?: T;
+              title?: T;
+              description?: T;
+              id?: T;
+            };
+      };
+  books?:
+    | T
+    | {
+        label?: T;
+        heading?: T;
+      };
+  closing?:
+    | T
+    | {
+        heading?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contact_select".
+ */
+export interface ContactSelect<T extends boolean = true> {
+  hero?:
+    | T
+    | {
+        label?: T;
+        title?: T;
+        intro?: T;
+      };
+  defaults?:
+    | T
+    | {
+        emailSubject?: T;
+        whatsappMessage?: T;
+      };
+  topics?:
+    | T
+    | {
+        label?: T;
+        heading?: T;
+        intro?: T;
+        items?:
+          | T
+          | {
+              title?: T;
+              blurb?: T;
+              subject?: T;
+              message?: T;
+              linkLabel?: T;
+              linkHref?: T;
+              id?: T;
+            };
+      };
+  visit?:
+    | T
+    | {
+        label?: T;
+        heading?: T;
+        intro?: T;
+      };
+  follow?:
+    | T
+    | {
+        label?: T;
+        heading?: T;
+        intro?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "events-page_select".
+ */
+export interface EventsPageSelect<T extends boolean = true> {
+  title?: T;
+  intro?: T;
+  images?: T;
+  comingSoon?: T;
+  programmeComingSoon?: T;
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "shop-page_select".
+ */
+export interface ShopPageSelect<T extends boolean = true> {
+  title?: T;
+  description?: T;
+  featured?:
+    | T
+    | {
+        item?: T;
+        label?: T;
+      };
+  books?:
+    | T
+    | {
+        label?: T;
+        heading?: T;
+      };
+  resources?:
+    | T
+    | {
+        heading?: T;
+        courses?: T;
+        series?: T;
+      };
+  closing?:
+    | T
+    | {
+        heading?: T;
+        text?: T;
+        subject?: T;
+      };
+  notice?: T;
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media-page_select".
+ */
+export interface MediaPageSelect<T extends boolean = true> {
+  title?: T;
+  description?: T;
+  fallbackHeading?: T;
+  subscribe?:
+    | T
+    | {
+        heading?: T;
+        text?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-settings_select".
+ */
+export interface SiteSettingsSelect<T extends boolean = true> {
+  fullName?:
+    | T
+    | {
+        title?: T;
+        first?: T;
+        last?: T;
+      };
+  description?: T;
+  phone?: T;
+  email?: T;
+  office?:
+    | T
+    | {
+        name?: T;
+        address?: T;
+        mapQuery?: T;
+        placeId?: T;
+      };
+  giveHref?: T;
+  scripture?:
+    | T
+    | {
+        text?: T;
+        reference?: T;
+      };
+  footerLine?: T;
+  socials?:
+    | T
+    | {
+        platform?: T;
+        handle?: T;
+        url?: T;
+        id?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "word-for-today_select".
+ */
+export interface WordForTodaySelect<T extends boolean = true> {
+  title?: T;
+  date?: T;
+  excerpt?: T;
+  image?: T;
+  href?: T;
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
