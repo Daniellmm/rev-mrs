@@ -1,0 +1,25 @@
+# Dev database for the content dashboard (spec §8). Bound to localhost only.
+# A fixed project name keeps one database whatever folder (or worktree) runs it.
+name: revstella
+
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: revstella
+      POSTGRES_PASSWORD: revstella
+      POSTGRES_DB: revstella
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      # Postgres 18 keeps its data under /var/lib/postgresql/18/docker and refuses
+      # a volume at the old /var/lib/postgresql/data path.
+      - db-data:/var/lib/postgresql
+      - ./docker/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U revstella -d revstella"]
+      interval: 2s
+      retries: 30
+
+volumes:
+  db-data: {}
