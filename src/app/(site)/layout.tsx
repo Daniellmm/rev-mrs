@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { fontVariables } from "@/app/fonts";
+import { PreviewBanner } from "@/components/layout/PreviewBanner";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { getSiteSettings } from "@/lib/content";
 import "./globals.css";
@@ -18,6 +20,9 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={fontVariables}>
       <body className="min-h-svh">
         <SiteShell>{children}</SiteShell>
+        <Suspense fallback={null}>
+          <PreviewBanner />
+        </Suspense>
       </body>
     </html>
   );

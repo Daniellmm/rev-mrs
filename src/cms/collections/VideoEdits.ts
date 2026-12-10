@@ -3,12 +3,14 @@ import { accentHeadingField } from "@/cms/fields/accentHeading";
 import { imageField } from "@/cms/fields/image";
 import { revalidateCollection } from "@/cms/hooks/revalidate";
 import { youtubeId } from "@/cms/validation";
+import { adminPreview } from "@/lib/cms/preview";
 
 /** Optional changes to how one YouTube video appears on the Media page. */
 export const VideoEdits: CollectionConfig = {
   slug: "video-edits",
   labels: { singular: "Video edit", plural: "Video edits" },
   admin: {
+    preview: adminPreview("video-edits"),
     group: "Media",
     useAsTitle: "youtubeId",
     defaultColumns: ["youtubeId", "title", "hidden", "_status"],

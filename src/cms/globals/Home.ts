@@ -5,6 +5,7 @@ import { linesField, paragraphsField } from "@/cms/fields/paragraphs";
 import { textareaField, textField } from "@/cms/fields/text";
 import { revalidateGlobal } from "@/cms/hooks/revalidate";
 import { exactCount } from "@/cms/validation";
+import { adminPreview } from "@/lib/cms/preview";
 
 const book: Block = {
   slug: "book",
@@ -35,7 +36,7 @@ const videoSeries: Block = {
 export const Home: GlobalConfig = {
   slug: "home",
   label: "Home",
-  admin: { group: "Pages", description: "The home page, section by section." },
+  admin: { preview: adminPreview("home"), group: "Pages", description: "The home page, section by section." },
   versions: { drafts: true, max: 20 },
   fields: [
     {

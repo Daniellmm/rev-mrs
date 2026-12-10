@@ -89,4 +89,25 @@ describe("dashboard config", () => {
     }));
 
   it("every field has a hint", () => expect(fieldsWithoutDescription()).toEqual([]));
+
+  it("every content collection and global previews its own page; Images and Users have no Preview", () => {
+    const preview = (entity: CollectionConfig | GlobalConfig, doc: Record<string, unknown> = {}) =>
+      entity.admin?.preview?.(doc, {} as never) ?? null;
+    expect(Object.fromEntries([...contentCollections, ...globals].map((entity) => [entity.slug, preview(entity, { slug: "x" })]))).toEqual({
+      "shop-items": "/next/preview?path=%2Fshop%2Fx",
+      "event-programmes": "/next/preview?path=%2Fevents%2Fx",
+      "event-dates": "/next/preview?path=%2F",
+      "video-edits": "/next/preview?path=%2Fmedia",
+      "audio-messages": "/next/preview?path=%2Fmedia",
+      home: "/next/preview?path=%2F",
+      about: "/next/preview?path=%2Fabout",
+      contact: "/next/preview?path=%2Fcontact",
+      "events-page": "/next/preview?path=%2Fevents",
+      "shop-page": "/next/preview?path=%2Fshop",
+      "media-page": "/next/preview?path=%2Fmedia",
+      "site-settings": "/next/preview?path=%2F",
+      "word-for-today": "/next/preview?path=%2F",
+    });
+    expect([Images.admin?.preview, Users.admin?.preview]).toEqual([undefined, undefined]);
+  });
 });

@@ -3,6 +3,7 @@ import { imageField } from "@/cms/fields/image";
 import { textareaField, textField } from "@/cms/fields/text";
 import { revalidateGlobal } from "@/cms/hooks/revalidate";
 import { httpsUrl } from "@/cms/validation";
+import { adminPreview } from "@/lib/cms/preview";
 
 /** A link on this site (`/media`) or a full https link. */
 const siteOrWebLink = (value: string | null | undefined) =>
@@ -13,7 +14,7 @@ const siteOrWebLink = (value: string | null | undefined) =>
 export const WordForToday: GlobalConfig = {
   slug: "word-for-today",
   label: "Word for Today",
-  admin: { group: "Site", description: "The short devotional shown on the Home page." },
+  admin: { preview: adminPreview("word-for-today"), group: "Site", description: "The short devotional shown on the Home page." },
   versions: { drafts: true, max: 20 },
   fields: [
     textField("title", "The word's title."),

@@ -6,12 +6,13 @@ import { accentHeadingField } from "@/cms/fields/accentHeading";
 import { coverField } from "@/cms/fields/cover";
 import { setDurationFromFile } from "@/cms/hooks/audio-duration";
 import { revalidateCollection } from "@/cms/hooks/revalidate";
+import { adminPreview } from "@/lib/cms/preview";
 
 /** Audio teachings for the Media page's Listen row and the docked player. */
 export const AudioMessages: CollectionConfig = {
   slug: "audio-messages",
   labels: { singular: "Audio message", plural: "Audio messages" },
-  admin: { group: "Media", useAsTitle: "title", defaultColumns: ["title", "recordedAt", "duration", "_status"] },
+  admin: { preview: adminPreview("audio-messages"), group: "Media", useAsTitle: "title", defaultColumns: ["title", "recordedAt", "duration", "_status"] },
   // Visitors may fetch published messages (and their files) only: spec §3.6.
   access: { read: publishedOrLoggedIn, create: loggedIn, update: loggedIn, delete: loggedIn },
   versions: { drafts: true, maxPerDoc: 20 },

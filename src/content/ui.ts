@@ -19,6 +19,9 @@ export const siteUi: { wordmark: SiteSettings["wordmark"]; timeZone: string; nav
   giveLabel: "Give",
 };
 
+/** The banner an editor sees while previewing drafts (spec §3.4). */
+export const previewUi = { label: "Previewing drafts", exit: "Exit" };
+
 export const socialLabels: Record<SocialPlatform, string> = {
   instagram: "Instagram",
   youtube: "YouTube",

@@ -3,6 +3,7 @@ import { slugify } from "@/lib/cms/text";
 import { accentHeadingField } from "@/cms/fields/accentHeading";
 import { textareaField, textField } from "@/cms/fields/text";
 import { revalidateGlobal } from "@/cms/hooks/revalidate";
+import { adminPreview } from "@/lib/cms/preview";
 
 type Topic = { title?: string | null };
 
@@ -26,7 +27,7 @@ const topicLink = (value: string | null | undefined, { siblingData }: { siblingD
 export const Contact: GlobalConfig = {
   slug: "contact",
   label: "Contact",
-  admin: { group: "Pages", description: "The Contact page. The email, phone and office come from Site settings." },
+  admin: { preview: adminPreview("contact"), group: "Pages", description: "The Contact page. The email, phone and office come from Site settings." },
   versions: { drafts: true, max: 20 },
   fields: [
     {

@@ -4,11 +4,12 @@ import { imageField, imagesField } from "@/cms/fields/image";
 import { paragraphsField } from "@/cms/fields/paragraphs";
 import { textareaField, textField } from "@/cms/fields/text";
 import { revalidateGlobal } from "@/cms/hooks/revalidate";
+import { adminPreview } from "@/lib/cms/preview";
 
 export const About: GlobalConfig = {
   slug: "about",
   label: "About",
-  admin: { group: "Pages", description: "The About page. Its books come from the shop's books." },
+  admin: { preview: adminPreview("about"), group: "Pages", description: "The About page. Its books come from the shop's books." },
   versions: { drafts: true, max: 20 },
   fields: [
     {

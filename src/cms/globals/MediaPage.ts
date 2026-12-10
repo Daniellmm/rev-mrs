@@ -2,11 +2,12 @@ import type { GlobalConfig } from "payload";
 import { accentHeadingField } from "@/cms/fields/accentHeading";
 import { textareaField, textField } from "@/cms/fields/text";
 import { revalidateGlobal } from "@/cms/hooks/revalidate";
+import { adminPreview } from "@/lib/cms/preview";
 
 export const MediaPage: GlobalConfig = {
   slug: "media-page",
   label: "Media page",
-  admin: { group: "Pages", description: "The Media page's words. Videos come from YouTube by themselves." },
+  admin: { preview: adminPreview("media-page"), group: "Pages", description: "The Media page's words. Videos come from YouTube by themselves." },
   versions: { drafts: true, max: 20 },
   fields: [
     textField("title", "The page's title, read by screen readers and search engines."),

@@ -3,6 +3,7 @@ import { accentHeadingField } from "@/cms/fields/accentHeading";
 import { textareaField, textField } from "@/cms/fields/text";
 import { revalidateGlobal } from "@/cms/hooks/revalidate";
 import { featuredPublished } from "@/cms/validation";
+import { adminPreview } from "@/lib/cms/preview";
 
 /** The picked item's id, whether the value arrives as an id or as a loaded document. */
 const idOf = (value: unknown): number | string | undefined => {
@@ -21,7 +22,7 @@ const publishedItem: Validate = async (value, { req }) => {
 export const ShopPage: GlobalConfig = {
   slug: "shop-page",
   label: "Shop page",
-  admin: { group: "Pages", description: "The Shop page's words. The items themselves are Shop items." },
+  admin: { preview: adminPreview("shop-page"), group: "Pages", description: "The Shop page's words. The items themselves are Shop items." },
   versions: { drafts: true, max: 20 },
   fields: [
     textField("title", "The page's title, read by screen readers and search engines."),

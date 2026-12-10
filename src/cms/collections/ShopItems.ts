@@ -7,6 +7,7 @@ import { slugField } from "@/cms/fields/slug";
 import { fillTitleAndSlugHook } from "@/cms/hooks/fill-title-and-slug";
 import { revalidateCollection } from "@/cms/hooks/revalidate";
 import { formatsRule, metaForKind, storeHref } from "@/cms/validation";
+import { adminPreview } from "@/lib/cms/preview";
 
 const label = (description: string) => ({ name: "label", type: "text", required: true, admin: { description } }) as const;
 const detail = (description: string) => ({ name: "detail", type: "text", admin: { description } }) as const;
@@ -49,7 +50,7 @@ const email: Block = {
 export const ShopItems: CollectionConfig = {
   slug: "shop-items",
   labels: { singular: "Shop item", plural: "Shop items" },
-  admin: { group: "Shop", useAsTitle: "title", defaultColumns: ["title", "kind", "year", "_status"] },
+  admin: { preview: adminPreview("shop-items"), group: "Shop", useAsTitle: "title", defaultColumns: ["title", "kind", "year", "_status"] },
   versions: { drafts: true, maxPerDoc: 20 },
   fields: [
     {
