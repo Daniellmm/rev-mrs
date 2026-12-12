@@ -307,9 +307,11 @@ function toBuyOption(block: BuyBlock): BuyOption {
 }
 
 export function toShopItem(doc: P.ShopItem): ShopItem {
-  // The item page's buy panel needs a format; a published item always has one, so only an
-  // unfinished draft gets here without, and Draft Mode treats it like a missing image.
+  // The item page's buy panel needs a format and the drawn cover a style; a published item always
+  // has both, so only an unfinished draft gets here without, and Draft Mode treats it like a
+  // missing image: the lists leave it out and its own page says what to fill in.
   if (!doc.formats?.length) throw new Error(`Missing format at shop-items/${slugOf(doc)}.formats`);
+  if (!doc.cover) throw new Error(`Missing cover at shop-items/${slugOf(doc)}.cover`);
   const formats: ItemFormat[] = doc.formats.map((format) => ({
     id: slugify(format.label),
     label: format.label,

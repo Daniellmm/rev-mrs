@@ -204,6 +204,8 @@ describe("shop", () => {
   });
   it("refuses an item with no format, since its buy panel needs one", () =>
     expect(() => toShopItem(shopItem("bare", { formats: [] }))).toThrow("Missing format at shop-items/bare.formats"));
+  it("refuses an item with no cover style yet, since its drawn cover needs one", () =>
+    expect(() => toShopItem(shopItem("bare", { cover: null as never }))).toThrow("Missing cover at shop-items/bare.cover"));
   it("leaves out the optional parts an item doesn't have", () => {
     const item = toShopItem(shopItem("bare", { meta: "", image: null, contents: null, excerpt: "" }));
     for (const key of ["meta", "image", "contents", "excerpt"]) expect(item).not.toHaveProperty(key);
