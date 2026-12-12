@@ -2,13 +2,14 @@ import type { CollectionConfig } from "payload";
 import { imageField } from "@/cms/fields/image";
 import { revalidateCollection } from "@/cms/hooks/revalidate";
 import { adminPreview } from "@/lib/cms/preview";
+import { autosaveDrafts } from "@/cms/versions";
 
 /** Dated gatherings. The next one is shown in the Home hero and the Events menu. */
 export const EventDates: CollectionConfig = {
   slug: "event-dates",
   labels: { singular: "Event date", plural: "Event dates" },
   admin: { preview: adminPreview("event-dates"), group: "Events", useAsTitle: "title", defaultColumns: ["title", "startsAt", "location", "_status"] },
-  versions: { drafts: true, maxPerDoc: 20 },
+  versions: { drafts: autosaveDrafts, maxPerDoc: 20 },
   fields: [
     { name: "title", type: "text", required: true, admin: { description: "The name of the gathering." } },
     {

@@ -5,12 +5,13 @@ import { paragraphsField } from "@/cms/fields/paragraphs";
 import { textareaField, textField } from "@/cms/fields/text";
 import { revalidateGlobal } from "@/cms/hooks/revalidate";
 import { adminPreview } from "@/lib/cms/preview";
+import { autosaveDrafts } from "@/cms/versions";
 
 export const About: GlobalConfig = {
   slug: "about",
   label: "About",
   admin: { preview: adminPreview("about"), group: "Pages", description: "The About page. Its books come from the shop's books." },
-  versions: { drafts: true, max: 20 },
+  versions: { drafts: autosaveDrafts, max: 20 },
   fields: [
     {
       name: "hero",

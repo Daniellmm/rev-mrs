@@ -6,6 +6,7 @@ import { textareaField, textField } from "@/cms/fields/text";
 import { revalidateGlobal } from "@/cms/hooks/revalidate";
 import { exactCount } from "@/cms/validation";
 import { adminPreview } from "@/lib/cms/preview";
+import { autosaveDrafts } from "@/cms/versions";
 
 const book: Block = {
   slug: "book",
@@ -37,7 +38,7 @@ export const Home: GlobalConfig = {
   slug: "home",
   label: "Home",
   admin: { preview: adminPreview("home"), group: "Pages", description: "The home page, section by section." },
-  versions: { drafts: true, max: 20 },
+  versions: { drafts: autosaveDrafts, max: 20 },
   fields: [
     {
       name: "hero",

@@ -5,12 +5,13 @@ import { textareaField, textField } from "@/cms/fields/text";
 import { revalidateGlobal } from "@/cms/hooks/revalidate";
 import { httpsUrl, storeHref } from "@/cms/validation";
 import { adminPreview } from "@/lib/cms/preview";
+import { autosaveDrafts } from "@/cms/versions";
 
 export const SiteSettings: GlobalConfig = {
   slug: "site-settings",
   label: "Site settings",
   admin: { preview: adminPreview("site-settings"), group: "Site", description: "Details used across the whole site." },
-  versions: { drafts: true, max: 20 },
+  versions: { drafts: autosaveDrafts, max: 20 },
   fields: [
     {
       name: "fullName",

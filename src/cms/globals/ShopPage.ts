@@ -4,6 +4,7 @@ import { textareaField, textField } from "@/cms/fields/text";
 import { revalidateGlobal } from "@/cms/hooks/revalidate";
 import { featuredPublished } from "@/cms/validation";
 import { adminPreview } from "@/lib/cms/preview";
+import { autosaveDrafts } from "@/cms/versions";
 
 /** The picked item's id, whether the value arrives as an id or as a loaded document. */
 const idOf = (value: unknown): number | string | undefined => {
@@ -23,7 +24,7 @@ export const ShopPage: GlobalConfig = {
   slug: "shop-page",
   label: "Shop page",
   admin: { preview: adminPreview("shop-page"), group: "Pages", description: "The Shop page's words. The items themselves are Shop items." },
-  versions: { drafts: true, max: 20 },
+  versions: { drafts: autosaveDrafts, max: 20 },
   fields: [
     textField("title", "The page's title, read by screen readers and search engines."),
     textareaField("description", "One or two sentences for search engines and link previews."),

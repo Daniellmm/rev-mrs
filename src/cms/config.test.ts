@@ -48,9 +48,12 @@ describe("dashboard config", () => {
       ["about", "contact", "events-page", "home", "media-page", "shop-page", "site-settings", "word-for-today"].sort(),
     ));
 
-  it("every content collection and global keeps 20 drafted versions", () => {
-    for (const c of contentCollections) expect(c.versions, c.slug).toMatchObject({ drafts: true, maxPerDoc: 20 });
-    for (const g of globals) expect(g.versions, g.slug).toMatchObject({ drafts: true, max: 20 });
+  it("every content collection and global keeps 20 drafted versions, autosaving except audio", () => {
+    const autosave = { autosave: { interval: 800 } };
+    for (const c of contentCollections) {
+      expect(c.versions, c.slug).toMatchObject({ drafts: c.slug === "audio-messages" ? true : autosave, maxPerDoc: 20 });
+    }
+    for (const g of globals) expect(g.versions, g.slug).toMatchObject({ drafts: autosave, max: 20 });
   });
 
   it("every collection and global clears its own tag", async () => {

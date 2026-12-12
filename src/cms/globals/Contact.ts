@@ -4,6 +4,7 @@ import { accentHeadingField } from "@/cms/fields/accentHeading";
 import { textareaField, textField } from "@/cms/fields/text";
 import { revalidateGlobal } from "@/cms/hooks/revalidate";
 import { adminPreview } from "@/lib/cms/preview";
+import { autosaveDrafts } from "@/cms/versions";
 
 type Topic = { title?: string | null };
 
@@ -28,7 +29,7 @@ export const Contact: GlobalConfig = {
   slug: "contact",
   label: "Contact",
   admin: { preview: adminPreview("contact"), group: "Pages", description: "The Contact page. The email, phone and office come from Site settings." },
-  versions: { drafts: true, max: 20 },
+  versions: { drafts: autosaveDrafts, max: 20 },
   fields: [
     {
       name: "hero",

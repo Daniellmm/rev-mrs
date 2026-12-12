@@ -3,12 +3,13 @@ import { accentHeadingField } from "@/cms/fields/accentHeading";
 import { textareaField } from "@/cms/fields/text";
 import { revalidateGlobal } from "@/cms/hooks/revalidate";
 import { adminPreview } from "@/lib/cms/preview";
+import { autosaveDrafts } from "@/cms/versions";
 
 export const EventsPage: GlobalConfig = {
   slug: "events-page",
   label: "Events page",
   admin: { preview: adminPreview("events-page"), group: "Pages", description: "The Events page, and the words on every programme's page." },
-  versions: { drafts: true, max: 20 },
+  versions: { drafts: autosaveDrafts, max: 20 },
   fields: [
     accentHeadingField("title", { label: "Title", description: "The page's title." }),
     textareaField("intro", "The sentence under the title."),

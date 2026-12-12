@@ -4,6 +4,7 @@ import { imageField } from "@/cms/fields/image";
 import { revalidateCollection } from "@/cms/hooks/revalidate";
 import { youtubeId } from "@/cms/validation";
 import { adminPreview } from "@/lib/cms/preview";
+import { autosaveDrafts } from "@/cms/versions";
 
 /** Optional changes to how one YouTube video appears on the Media page. */
 export const VideoEdits: CollectionConfig = {
@@ -16,7 +17,7 @@ export const VideoEdits: CollectionConfig = {
     defaultColumns: ["youtubeId", "title", "hidden", "_status"],
     description: "Videos come from YouTube by themselves. Add an edit only to change how one of them appears.",
   },
-  versions: { drafts: true, maxPerDoc: 20 },
+  versions: { drafts: autosaveDrafts, maxPerDoc: 20 },
   fields: [
     {
       name: "youtubeId",
