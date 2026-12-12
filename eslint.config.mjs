@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Written by `payload migrate:create`; each new migration is generated, not hand-edited.
+    "src/migrations/**",
   ]),
 ]);
 
