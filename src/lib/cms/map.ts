@@ -307,7 +307,10 @@ function toBuyOption(block: BuyBlock): BuyOption {
 }
 
 export function toShopItem(doc: P.ShopItem): ShopItem {
-  const formats: ItemFormat[] = (doc.formats ?? []).map((format) => ({
+  // The item page's buy panel needs a format; a published item always has one, so only an
+  // unfinished draft gets here without, and Draft Mode treats it like a missing image.
+  if (!doc.formats?.length) throw new Error(`Missing format at shop-items/${slugOf(doc)}.formats`);
+  const formats: ItemFormat[] = doc.formats.map((format) => ({
     id: slugify(format.label),
     label: format.label,
     price: { ngn: format.priceNgn, usd: format.priceUsd },

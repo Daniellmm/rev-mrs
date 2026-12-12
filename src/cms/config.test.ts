@@ -162,3 +162,8 @@ describe("Live Preview", () => {
     ]);
   });
 });
+
+describe("shop items", () => {
+  it("marks formats required, so it shows a * like the other required fields", () =>
+    expect(ShopItems.fields.find((f) => "name" in f && f.name === "formats")).toMatchObject({ required: true }));
+});

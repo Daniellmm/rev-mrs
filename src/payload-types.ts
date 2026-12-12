@@ -147,77 +147,75 @@ export interface ShopItem {
   /**
    * Each way it is sold, like Paperback or Ebook, with its prices and where to buy it.
    */
-  formats?:
-    | {
-        /**
-         * Paperback, Ebook, Audio download…
-         */
-        label: string;
-        /**
-         * In naira, like 7500.
-         */
-        priceNgn: number;
-        /**
-         * In dollars, like 14.99.
-         */
-        priceUsd: number;
-        /**
-         * A short line under the price, like Ships in 3–5 days.
-         */
-        note?: string | null;
-        /**
-         * At least one: a store link, WhatsApp or email.
-         */
-        buy?:
-          | (
-              | {
-                  /**
-                   * The button's words, like Buy on Selar.
-                   */
-                  label: string;
-                  /**
-                   * An optional line under it, like Pay by card and download straight away.
-                   */
-                  detail?: string | null;
-                  /**
-                   * The full link, starting with https://. Type # while the store isn't ready.
-                   */
-                  href: string;
-                  id?: string | null;
-                  blockName?: string | null;
-                  blockType: 'store';
-                }
-              | {
-                  /**
-                   * The button's words, like Order on WhatsApp. The chat opens with the ministry's number.
-                   */
-                  label: string;
-                  /**
-                   * An optional line under it.
-                   */
-                  detail?: string | null;
-                  id?: string | null;
-                  blockName?: string | null;
-                  blockType: 'whatsapp';
-                }
-              | {
-                  /**
-                   * The button's words, like Order by email. The email goes to the ministry's address.
-                   */
-                  label: string;
-                  /**
-                   * An optional line under it.
-                   */
-                  detail?: string | null;
-                  id?: string | null;
-                  blockName?: string | null;
-                  blockType: 'email';
-                }
-            )[]
-          | null;
-        id?: string | null;
-      }[]
-    | null;
+  formats: {
+    /**
+     * Paperback, Ebook, Audio download…
+     */
+    label: string;
+    /**
+     * In naira, like 7500.
+     */
+    priceNgn: number;
+    /**
+     * In dollars, like 14.99.
+     */
+    priceUsd: number;
+    /**
+     * A short line under the price, like Ships in 3–5 days.
+     */
+    note?: string | null;
+    /**
+     * At least one: a store link, WhatsApp or email.
+     */
+    buy?:
+      | (
+          | {
+              /**
+               * The button's words, like Buy on Selar.
+               */
+              label: string;
+              /**
+               * An optional line under it, like Pay by card and download straight away.
+               */
+              detail?: string | null;
+              /**
+               * The full link, starting with https://. Type # while the store isn't ready.
+               */
+              href: string;
+              id?: string | null;
+              blockName?: string | null;
+              blockType: 'store';
+            }
+          | {
+              /**
+               * The button's words, like Order on WhatsApp. The chat opens with the ministry's number.
+               */
+              label: string;
+              /**
+               * An optional line under it.
+               */
+              detail?: string | null;
+              id?: string | null;
+              blockName?: string | null;
+              blockType: 'whatsapp';
+            }
+          | {
+              /**
+               * The button's words, like Order by email. The email goes to the ministry's address.
+               */
+              label: string;
+              /**
+               * An optional line under it.
+               */
+              detail?: string | null;
+              id?: string | null;
+              blockName?: string | null;
+              blockType: 'email';
+            }
+        )[]
+      | null;
+    id?: string | null;
+  }[];
   /**
    * The text on the item's page. Leave a blank line between paragraphs.
    */

@@ -202,6 +202,8 @@ describe("shop", () => {
     expect(item.formats[0].buy[1]).not.toHaveProperty("detail");
     expect(item.description).toEqual(["First paragraph.", "Second paragraph."]);
   });
+  it("refuses an item with no format, since its buy panel needs one", () =>
+    expect(() => toShopItem(shopItem("bare", { formats: [] }))).toThrow("Missing format at shop-items/bare.formats"));
   it("leaves out the optional parts an item doesn't have", () => {
     const item = toShopItem(shopItem("bare", { meta: "", image: null, contents: null, excerpt: "" }));
     for (const key of ["meta", "image", "contents", "excerpt"]) expect(item).not.toHaveProperty(key);

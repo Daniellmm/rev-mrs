@@ -109,6 +109,8 @@ export const ShopItems: CollectionConfig = {
       name: "formats",
       type: "array",
       labels: { singular: "Format", plural: "Formats" },
+      // Shows the * like other required fields; the rule below still gives the message.
+      required: true,
       validate: (value) => formatsRule(value as Parameters<typeof formatsRule>[0]),
       admin: { description: "Each way it is sold, like Paperback or Ebook, with its prices and where to buy it." },
       fields: [
