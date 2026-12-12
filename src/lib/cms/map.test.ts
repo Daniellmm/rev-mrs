@@ -23,6 +23,7 @@ import {
 } from "./__fixtures__/docs";
 import {
   isVisible,
+  mapShowable,
   toAbout,
   toAudioMessage,
   toContact,
@@ -99,7 +100,7 @@ describe("Home", () => {
 
 describe("About", () => {
   it("sorts About's books and milestones oldest first", () => {
-    const content = toAbout(about, [shopItem("later", { year: 2025 }), shopItem("earlier", { year: 2010 })]);
+    const content = toAbout(about, [shopItem("later", { year: 2025 }), shopItem("earlier", { year: 2010 })], false);
     expect(content.books.items.map((b) => b.year)).toEqual([2010, 2025]);
     expect(content.books.items[0]).toEqual({
       id: "earlier",
@@ -159,6 +160,17 @@ describe("events", () => {
   });
 });
 
+describe("unfinished drafts", () => {
+  // "Save draft" skips required fields, so a draft can be missing what the page needs.
+  const unfinished = { ...programme, id: 2, slug: "half-done", image: null } as never;
+  it("leaves out a document that can't be shown yet while previewing drafts", () => {
+    expect(mapShowable([programme, unfinished], toEventProgramme, true).map((p) => p.slug)).toEqual(["back-to-bethel-retreat"]);
+  });
+  it("still fails outside Draft Mode, where only published documents are read", () => {
+    expect(() => mapShowable([programme, unfinished], toEventProgramme, false)).toThrow("Missing image at event-programmes/half-done.image");
+  });
+});
+
 describe("shop", () => {
   it("falls back when the featured item is gone", () => expect(toShopContent(shopPageWith(null), false).featured.slug).toBe(""));
   it("falls back when the featured item isn't published, but previews it", () => {
@@ -204,7 +216,7 @@ describe("media", () => {
   it("maps the Media page's headings", () =>
     expect(toMediaPage(mediaPage).subscribe.heading).toEqual([{ text: "Never miss a " }, { text: "message", accent: true }]));
   it("maps video edits", () =>
-    expect(toVideoOverrides([edit({ youtubeId: "mKO4UDsEkzI", frame: "still-3", previewStart: 120 }), edit({ youtubeId: "vT_wwz7_2Tg" })])).toEqual({
+    expect(toVideoOverrides([edit({ youtubeId: "mKO4UDsEkzI", frame: "still-3", previewStart: 120 }), edit({ youtubeId: "vT_wwz7_2Tg" })], false)).toEqual({
       mKO4UDsEkzI: { frame: 3, previewStart: 120 },
       vT_wwz7_2Tg: {},
     }));
@@ -213,7 +225,7 @@ describe("media", () => {
       toVideoOverrides([
         edit({ youtubeId: "abcdefghijk", frame: "custom", customImage: img(1, "frame.jpg"), previewStart: 0, title: "Grace", heading: "*Grace*", summary: "A word.", hidden: true }),
         edit({ youtubeId: "bcdefghijkl", hidden: false }),
-      ]),
+      ], false),
     ).toEqual({
       abcdefghijk: { frame: toImage(img(1, "frame.jpg"), ""), previewStart: 0, title: "Grace", heading: [{ text: "Grace", accent: true }], summary: "A word.", hidden: true },
       bcdefghijkl: {},

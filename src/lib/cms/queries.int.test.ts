@@ -3,7 +3,7 @@ import type { Payload } from "payload";
 import { afterAll, beforeAll, expect, it } from "vitest";
 import { SEED_ASSETS_DIR, seed } from "@/cms/seed/seed";
 import { getTestPayload } from "@/test/payload";
-import { queryAudioMessages, queryEventDates, queryEventProgramme, queryShopItem, queryShopItems, queryTeachings, queryVideoOverrides } from "./queries";
+import { queryAudioMessages, queryEventDates, queryEventProgramme, queryEventProgrammes, queryShopItem, queryShopItems, queryTeachings, queryVideoOverrides } from "./queries";
 
 const context = { disableRevalidate: true };
 const admin = { email: "admin@example.com", password: "integration-test-password" };
@@ -58,6 +58,25 @@ it("Draft Mode shows them", async () => {
   expect(await queryShopItem(payload, true, "hidden-book")).toBeDefined();
   expect(await queryEventProgramme(payload, true, "hidden-programme")).toBeDefined();
   expect(await queryVideoOverrides(payload, true)).toHaveProperty("mKO4UDsEkzI", { hidden: true });
+});
+
+it("an unfinished draft leaves Draft Mode working, without it", async () => {
+  // "Save draft" skips required fields, so a half-filled new document is normal. The navbar reads
+  // programmes and event dates on every page, so one such draft must not break every preview.
+  const draft = { draft: true, context } as const;
+  await payload.create({ collection: "event-programmes", ...draft, data: { heading: "Half *done*" } as never });
+  await payload.create({ collection: "event-dates", ...draft, data: { title: "Half done" } as never });
+  await payload.create({ collection: "shop-items", ...draft, data: { kind: "course", heading: "Half *done*" } as never });
+
+  const programmes = await queryEventProgrammes(payload, true);
+  expect(programmes.map((p) => p.slug)).toContain("hidden-programme");
+  expect(programmes.map((p) => p.slug)).not.toContain("half-done");
+  const dates = await queryEventDates(payload, true);
+  expect(dates.map((e) => e.title)).toContain("Hidden date");
+  expect(dates.map((e) => e.title)).not.toContain("Half done");
+  const items = await queryShopItems(payload, true);
+  expect(items.map((i) => i.slug)).toContain("hidden-book");
+  expect(items.map((i) => i.slug)).not.toContain("half-done");
 });
 
 it("a published Home that points at a draft-only book leaves that card out", async () => {

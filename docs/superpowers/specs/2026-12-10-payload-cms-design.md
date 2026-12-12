@@ -122,7 +122,7 @@ Every collection and global clears a tag with its own slug when it is created, c
 | `getContactContent` | `contact` | `contact` |
 | `getEventsContent`, `getPageIntro("events")` | `events-page` | `events-page`, `images` |
 | `getEventProgrammes`, `getEventProgramme` | `event-programmes` | `event-programmes`, `images` |
-| `getNextEvent` (`src/lib/next-event.ts`) | `event-dates` | `event-dates`, `images`; keeps `cacheLife("hours")` because it depends on the clock |
+| `getNextEvent` (`src/lib/next-event.ts`) | `event-dates` | `event-dates`, `event-programmes`, `images`; keeps `cacheLife("hours")` because it depends on the clock |
 | `getShopContent` | `shop-page`, featured `shop-items` | `shop-page`, `shop-items` |
 | `getShopItems`, `getShopItem` | `shop-items` | `shop-items`, `images` |
 | `getMediaPageContent` (new) | `media-page` | `media-page` |

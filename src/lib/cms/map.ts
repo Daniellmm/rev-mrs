@@ -34,6 +34,22 @@ export function isVisible<T extends Status>(doc: T | number | string | null | un
   return typeof doc === "object" && doc !== null && (draft || doc._status === "published");
 }
 
+/**
+ * Maps a list of documents. "Save draft" skips required fields, so while previewing drafts a
+ * half-filled document is left out instead of breaking every page that lists it. Outside Draft
+ * Mode only published documents are read, and a failure there is a real fault, so it still throws.
+ */
+export function mapShowable<D, T>(docs: readonly D[], map: (doc: D) => T, draft: boolean): T[] {
+  if (!draft) return docs.map((doc) => map(doc));
+  return docs.flatMap((doc) => {
+    try {
+      return [map(doc)];
+    } catch {
+      return [];
+    }
+  });
+}
+
 export function toImage(doc: P.Image | number | null | undefined, where: string): ImageAsset {
   if (typeof doc !== "object" || doc === null || !doc.url) throw new Error(`Missing image at ${where}`);
   return {
@@ -145,8 +161,8 @@ export function toWordForToday(doc: P.WordForToday): WordForToday {
 
 const byYear = (a: { year: number }, b: { year: number }) => a.year - b.year;
 
-/** `books` are the published books in the shop. */
-export function toAbout(doc: P.About, books: P.ShopItem[]): AboutContent {
+/** `books` are the published books in the shop (or, in Draft Mode, all of them). */
+export function toAbout(doc: P.About, books: P.ShopItem[], draft: boolean): AboutContent {
   return {
     hero: {
       portrait: toImage(doc.hero.portrait, "about.hero.portrait"),
@@ -170,13 +186,17 @@ export function toAbout(doc: P.About, books: P.ShopItem[]): AboutContent {
     books: {
       label: doc.books.label,
       heading: parseAccentHeading(doc.books.heading),
-      items: [...books].sort(byYear).map((book) => ({
-        id: slugOf(book),
-        title: titleOf(book),
-        year: book.year,
-        blurb: book.blurb,
-        image: toImage(book.mockup, `shop-items/${slugOf(book)}.mockup`),
-      })),
+      items: mapShowable(
+        [...books].sort(byYear),
+        (book) => ({
+          id: slugOf(book),
+          title: titleOf(book),
+          year: book.year,
+          blurb: book.blurb,
+          image: toImage(book.mockup, `shop-items/${slugOf(book)}.mockup`),
+        }),
+        draft,
+      ),
     },
     closing: { heading: parseAccentHeading(doc.closing.heading), cta: aboutUi.closingCta },
   };
@@ -342,8 +362,8 @@ function toVideoOverride(doc: P.VideoEdit): VideoOverride {
 }
 
 /** Keyed by YouTube ID. Only what the editor set is included. */
-export function toVideoOverrides(docs: P.VideoEdit[]): Record<string, VideoOverride> {
-  return Object.fromEntries(docs.map((doc) => [doc.youtubeId, toVideoOverride(doc)]));
+export function toVideoOverrides(docs: P.VideoEdit[], draft: boolean): Record<string, VideoOverride> {
+  return Object.fromEntries(mapShowable(docs, (doc) => [doc.youtubeId, toVideoOverride(doc)] as const, draft));
 }
 
 export function toAudioMessage(doc: P.AudioMessage): AudioMessage {

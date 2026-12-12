@@ -23,6 +23,7 @@ import type {
   WordForToday,
 } from "@/content/types";
 import {
+  mapShowable,
   toAbout,
   toAudioMessage,
   toContact,
@@ -87,7 +88,7 @@ export async function queryAbout(payload: Payload, draft: boolean): Promise<Abou
       sort: "id",
     }),
   ]);
-  return toAbout(about, books.docs);
+  return toAbout(about, books.docs, draft);
 }
 
 export async function queryContact(payload: Payload, draft: boolean): Promise<ContactContent> {
@@ -107,7 +108,7 @@ export async function queryPageIntro(payload: Payload, draft: boolean, page: Pla
 /** In menu order: the order editors drag them into. */
 export async function queryEventProgrammes(payload: Payload, draft: boolean): Promise<EventProgramme[]> {
   const { docs } = await payload.find({ collection: "event-programmes", draft, depth: 2, pagination: false, where: visible(draft), sort: "_order" });
-  return docs.map(toEventProgramme);
+  return mapShowable(docs, toEventProgramme, draft);
 }
 
 /** `undefined` for an unknown slug. */
@@ -125,7 +126,7 @@ export async function queryEventProgramme(payload: Payload, draft: boolean, slug
 /** Soonest first. */
 export async function queryEventDates(payload: Payload, draft: boolean): Promise<EventItem[]> {
   const { docs } = await payload.find({ collection: "event-dates", draft, depth: 2, pagination: false, where: visible(draft), sort: "startsAt" });
-  return docs.map((doc) => toEventItem(doc, draft));
+  return mapShowable(docs, (doc) => toEventItem(doc, draft), draft);
 }
 
 export async function queryShopContent(payload: Payload, draft: boolean): Promise<ShopContent> {
@@ -135,7 +136,7 @@ export async function queryShopContent(payload: Payload, draft: boolean): Promis
 /** In the order they were created. */
 export async function queryShopItems(payload: Payload, draft: boolean): Promise<ShopItem[]> {
   const { docs } = await payload.find({ collection: "shop-items", draft, depth: 2, pagination: false, where: visible(draft), sort: "id" });
-  return docs.map(toShopItem);
+  return mapShowable(docs, toShopItem, draft);
 }
 
 /** `undefined` for an unknown slug. */
@@ -156,11 +157,11 @@ export async function queryMediaPage(payload: Payload, draft: boolean): Promise<
 
 export async function queryVideoOverrides(payload: Payload, draft: boolean): Promise<Record<string, VideoOverride>> {
   const { docs } = await payload.find({ collection: "video-edits", draft, depth: 2, pagination: false, where: visible(draft) });
-  return toVideoOverrides(docs);
+  return toVideoOverrides(docs, draft);
 }
 
 /** Newest first. */
 export async function queryAudioMessages(payload: Payload, draft: boolean): Promise<AudioMessage[]> {
   const { docs } = await payload.find({ collection: "audio-messages", draft, depth: 2, pagination: false, where: visible(draft), sort: "-recordedAt" });
-  return docs.map(toAudioMessage);
+  return mapShowable(docs, toAudioMessage, draft);
 }
