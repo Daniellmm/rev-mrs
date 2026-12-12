@@ -4,6 +4,12 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
+  // One copy of Payload on the server. Bundled, Payload is copied into both the route handlers
+  // and the dashboard's pages, and whichever copy starts first serves both. An error thrown by
+  // one copy then fails the other's `instanceof ValidationError`, and a rejected save reaches
+  // the editor without its field messages. Payload keeps these same packages external in
+  // development (withPayload), so production now runs as development does.
+  serverExternalPackages: ["payload", "@payloadcms/db-postgres", "@payloadcms/drizzle", "@payloadcms/graphql"],
   partialPrefetching: true,
   images: {
     // Thumbnails and video frames from Rev. Stella's YouTube channel.
