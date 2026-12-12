@@ -22,6 +22,14 @@ export const siteUi: { wordmark: SiteSettings["wordmark"]; timeZone: string; nav
 /** The banner an editor sees while previewing drafts (spec §3.4). */
 export const previewUi = { label: "Previewing drafts", exit: "Exit" };
 
+/** When a page can't be shown: in the dashboard's Live Preview, and for visitors (live preview spec §3.2). */
+export const pageErrorUi = {
+  dashboard: "This page will appear here once every field marked * is filled in.",
+  heading: "Something went wrong",
+  text: "This page didn't load. Please try again.",
+  retry: "Try again",
+};
+
 export const socialLabels: Record<SocialPlatform, string> = {
   instagram: "Instagram",
   youtube: "YouTube",
