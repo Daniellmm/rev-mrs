@@ -12,6 +12,7 @@ import { ShopItems } from "./collections/ShopItems";
 import { Users } from "./collections/Users";
 import { VideoEdits } from "./collections/VideoEdits";
 import { globals } from "./globals";
+import { livePreview } from "./live-preview";
 
 const contentCollections: CollectionConfig[] = [ShopItems, EventProgrammes, EventDates, VideoEdits, AudioMessages];
 const collections: CollectionConfig[] = [...contentCollections, Images, Users];
@@ -126,4 +127,38 @@ describe("the Images list", () => {
 
   it("calls the alt text a description, and clicking it opens the image", () =>
     expect(field("alt")).toMatchObject({ label: "Description", admin: { components: { Cell: "/cms/components/ImageDescriptionCell#ImageDescriptionCell" } } }));
+});
+
+describe("Live Preview", () => {
+  const url = (slug: string, data: Record<string, unknown>) => {
+    const entity = everything.find((e) => e.slug === slug)!;
+    const isGlobal = globals.includes(entity as GlobalConfig);
+    const build = livePreview.url as (args: Record<string, unknown>) => string;
+    return build({ data, req: {}, locale: {}, payload: {}, ...(isGlobal ? { globalConfig: entity } : { collectionConfig: entity }) });
+  };
+
+  it("is beside every form that has a Preview button, and only those", () => {
+    expect([...(livePreview.collections ?? [])].sort()).toEqual(contentCollections.map((c) => c.slug).sort());
+    expect([...(livePreview.globals ?? [])].sort()).toEqual(globals.map((g) => g.slug).sort());
+  });
+
+  it("shows the same page as the Preview button", () => {
+    for (const entity of [...contentCollections, ...globals]) {
+      for (const data of [{}, { slug: "x" }]) expect(url(entity.slug, data), entity.slug).toBe(entity.admin?.preview?.(data, {} as never));
+    }
+  });
+
+  it("previews a new item's list until it has a slug", () => {
+    expect(url("shop-items", {})).toBe("/next/preview?path=%2Fshop");
+    expect(url("shop-items", { slug: "solitude" })).toBe("/next/preview?path=%2Fshop%2Fsolitude");
+  });
+
+  it("opens by default, with phone, tablet and desktop sizes", () => {
+    expect(livePreview.openByDefault).toBe(true);
+    expect(livePreview.breakpoints?.map((b) => [b.label, b.width, b.height])).toEqual([
+      ["Phone", 375, 667],
+      ["Tablet", 768, 1024],
+      ["Desktop", 1440, 900],
+    ]);
+  });
 });

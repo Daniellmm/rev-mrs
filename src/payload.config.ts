@@ -12,6 +12,7 @@ import { Users } from "./cms/collections/Users";
 import { VideoEdits } from "./cms/collections/VideoEdits";
 import { requiredEnv } from "./cms/env";
 import { globals } from "./cms/globals";
+import { livePreview } from "./cms/live-preview";
 
 const srcDir = path.dirname(fileURLToPath(import.meta.url));
 
@@ -26,6 +27,7 @@ export default buildConfig({
     user: Users.slug,
     importMap: { baseDir: srcDir },
     meta: { titleSuffix: " · Rev. Stella" },
+    livePreview,
     components: {
       graphics: { Logo: "/cms/components/Logo#Logo", Icon: "/cms/components/Icon#Icon" },
     },
