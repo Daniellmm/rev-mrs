@@ -28,5 +28,10 @@ describe("the Images list's picture", () => {
 
   it("isn't a link in a column Payload doesn't link", () => expect(html(row, false)).not.toContain("href="));
 
+  it("draws nothing on the image's own page, where Payload also renders it, with no row", () =>
+    // Payload 3.95 renders a ui field's Cell in the edit form too (its key check reads the
+    // array's indices), without rowData.
+    expect(renderToStaticMarkup(createElement(ImageThumbCell, { collectionSlug: "images" } as never))).toBe(""));
+
   it("says so when the image has no file", () => expect(html({ id: 8, alt: "Lost", url: null, sizes: null })).toContain("No picture"));
 });
