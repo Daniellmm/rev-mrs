@@ -30,9 +30,13 @@ npm run dev            # http://localhost:3000, and the dashboard at http://loca
 - **Site** holds Site settings (name, contact details, social links, footer) and the Word for Today.
 - **Shop**, **Events** and **Media** hold the lists: shop items, event programmes and dates, images,
   audio messages and video edits. **Admin** holds the dashboard's users.
-- **Save draft**, then **Preview** to see the page with your drafts (a "Previewing drafts" banner shows,
-  with **Exit**), then **Publish**. Visitors only ever see published content. Each entry keeps its
-  last 20 versions, and any of them can be restored.
+- Pages and items show the real page beside the form (phone, tablet or desktop size) and save
+  themselves as you type. Those saves are drafts: visitors see nothing until **Publish changes**.
+  **Preview** opens the same drafts in a new tab, with a "Previewing drafts" banner and **Exit**;
+  on a phone or small tablet, where there is no room beside the form, that is the way to see them.
+  Audio messages keep **Save draft**, since the file comes first. A new item's address follows its
+  heading until it is first published. Each entry keeps its last 20 versions, and any of them can be
+  restored.
 - In headings, asterisks mark the words drawn in the accent style: `A voice of *mercy*`.
 - Menus, button words and screen-reader text are part of the design, not the content. They stay in
   `src/content/ui.ts`.
@@ -55,6 +59,8 @@ Photos can be up to 20 MB (JPEG, PNG, WebP or AVIF) and audio up to 200 MB (MP3,
 In development, Payload updates the database's tables automatically when the content model changes.
 Before a deploy, `npm run payload migrate:create <name>` writes a migration into `src/migrations/`, to be
 committed; the server runs `npx payload migrate` before `next start`. Don't mix the two on one database.
+Live Preview added `20261212_142748_live_preview_autosave`: run `npx payload migrate` on the VPS after
+pulling it.
 
 ### Tests
 

@@ -20,7 +20,17 @@ beforeAll(async () => {
   await payload.create({
     collection: "shop-items",
     ...draft,
-    data: { kind: "book", slug: "hidden-book", heading: "The *Hidden* Book", blurb: "Not yet.", year: 2030, cover: "paper", mockup: image, description: "Soon." },
+    data: {
+      kind: "book",
+      slug: "hidden-book",
+      heading: "The *Hidden* Book",
+      blurb: "Not yet.",
+      year: 2030,
+      cover: "paper",
+      mockup: image,
+      description: "Soon.",
+      formats: [{ label: "Paperback", priceNgn: 7500, priceUsd: 15 }],
+    },
   });
   await payload.create({
     collection: "event-programmes",

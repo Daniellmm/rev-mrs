@@ -1,5 +1,6 @@
-import type { Browser, Page } from "puppeteer";
+import type { Browser, Frame, Page } from "puppeteer";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { pageErrorUi } from "@/content/ui";
 import type * as P from "@/payload-types";
 import { apiLogin, baseUrl, browserLogin, openBrowser } from "./helpers";
 
@@ -32,6 +33,10 @@ async function api<T>(path: string, method = "GET", body?: unknown, as = token):
 
 const count = async (collection: string) =>
   (await api<{ totalDocs: number }>(`/api/${collection}?limit=1&depth=0&draft=true`)).totalDocs;
+
+/** Published documents only: with autosave, opening Create New already makes a draft. */
+const countPublished = async (collection: string) =>
+  (await api<{ totalDocs: number }>(`/api/${collection}?limit=1&depth=0&where[_status][equals]=published`)).totalDocs;
 
 /** The page's text, without the markup that splits accent words from the rest. */
 const textOf = (page: Page, selector: string) => page.$eval(selector, (el) => (el.textContent ?? "").replace(/\s+/g, " "));
@@ -75,6 +80,44 @@ async function submit(page: Page, button: string, apiPath: string): Promise<void
   expect(res.status(), `${button} → ${res.url()}`).toBeLessThan(300);
 }
 
+/**
+ * Resolves on the dashboard's next autosave to `apiPath`. Autosave waits for a pause in
+ * typing, so start waiting before the last keystroke settles.
+ */
+async function autosaved(page: Page, apiPath: string): Promise<void> {
+  const res = await page.waitForResponse(
+    (r) => r.url().includes(apiPath) && r.url().includes("autosave=true") && r.request().method() !== "GET",
+    { timeout: 30_000 },
+  );
+  expect(res.status(), `autosave → ${res.url()}`).toBeLessThan(300);
+}
+
+/** With autosave, Create New makes a draft and opens it: wait for its form, not the create page's. */
+async function openedShopDraft(page: Page): Promise<void> {
+  await page.waitForFunction(() => /\/admin\/collections\/shop-items\/\d+$/.test(location.pathname), { timeout: 30_000 });
+  await page.waitForSelector("#field-kind");
+}
+
+/** The Live Preview frame once it shows `pathname`. */
+async function previewFrame(page: Page, pathname: string): Promise<Frame> {
+  const deadline = Date.now() + 20_000;
+  while (Date.now() < deadline) {
+    const frame = page.frames().find((f) => f !== page.mainFrame() && URL.canParse(f.url()) && new URL(f.url()).pathname === pathname);
+    if (frame) return frame;
+    await new Promise((resolve) => setTimeout(resolve, 250));
+  }
+  throw new Error(`No preview frame at ${pathname}; frames: ${page.frames().map((f) => f.url()).join(", ")}`);
+}
+
+/** Waits for the frame's visible text to include `text`, in any case: headings are set in capitals. */
+async function frameShows(frame: Frame, text: string): Promise<void> {
+  await frame.waitForFunction(
+    (t) => document.body.innerText.replace(/\s+/g, " ").toLowerCase().includes(t.toLowerCase()),
+    { timeout: 10_000 },
+    text,
+  );
+}
+
 describe("dashboard flows", () => {
   beforeAll(async () => {
     token = await apiLogin();
@@ -86,8 +129,10 @@ describe("dashboard flows", () => {
     await browser?.close();
     if (!token) return;
     if (originalHome) {
-      await api("/api/globals/home", "POST", { meet: originalHome.meet, _status: "published" });
-      expect((await api<P.Home>("/api/globals/home?depth=0")).meet).toEqual(originalHome.meet);
+      await api("/api/globals/home", "POST", { meet: originalHome.meet, hero: originalHome.hero, _status: "published" });
+      const restored = await api<P.Home>("/api/globals/home?depth=0");
+      expect(restored.meet).toEqual(originalHome.meet);
+      expect(restored.hero).toEqual(originalHome.hero);
     }
     if (itemId) await api(`/api/shop-items/${itemId}`, "DELETE");
     if (editorId) await api(`/api/users/${editorId}`, "DELETE");
@@ -98,13 +143,13 @@ describe("dashboard flows", () => {
   });
 
   it(
-    "Save draft → Preview shows the draft; visitors see the published heading; Publish makes it live",
+    "Autosave → Preview shows the draft; visitors see the published heading; Publish makes it live",
     async () => {
       const heading = new RegExp(`mercy ${stamp}`, "i");
       const editor = await newPage(true);
       await editor.goto(`${baseUrl}/admin/globals/home`, { waitUntil: "load" });
       await typeInto(editor, "#field-meet__heading", `A voice of *mercy* ${stamp}`);
-      await submit(editor, "#action-save-draft", "/api/globals/home");
+      await autosaved(editor, "/api/globals/home");
 
       // Preview opens in a new tab; following its link in the editor's session is the same request.
       const preview = await editor.$eval("#preview-button", (a) => (a as HTMLAnchorElement).href);
@@ -147,10 +192,10 @@ describe("dashboard flows", () => {
   it(
     "blocks a shop item with no format",
     async () => {
-      const before = await count("shop-items");
+      const before = await countPublished("shop-items");
       const editor = await newPage(true);
       await editor.goto(`${baseUrl}/admin/collections/shop-items/create`, { waitUntil: "load" });
-      await editor.waitForSelector("#field-kind");
+      await openedShopDraft(editor);
       await choose(editor, "kind", "Course");
       await typeInto(editor, "#field-heading", "New *Thing*");
       await typeInto(editor, "#field-blurb", "A test that should not be saved.");
@@ -161,7 +206,65 @@ describe("dashboard flows", () => {
       await editor.click("#action-save");
 
       await editor.waitForFunction(() => document.body.innerText.includes("Add at least one format."), { timeout: 30_000 });
-      expect(await count("shop-items")).toBe(before);
+      expect(await countPublished("shop-items")).toBe(before);
+    },
+    UI_FLOW,
+  );
+
+  it(
+    "Live Preview: typing updates the page beside the form; visitors see it only after Publish",
+    async () => {
+      // The first flow publishes `stamp` in the Meet heading, so this one marks its own text.
+      const mark = `live-${stamp}`;
+      const editor = await newPage(true);
+      await editor.goto(`${baseUrl}/admin/globals/home`, { waitUntil: "load" });
+      const frame = await previewFrame(editor, "/");
+      await typeInto(editor, "#field-hero__tagline", `Raising a faithful generation ${mark}`);
+      await autosaved(editor, "/api/globals/home");
+      await frameShows(frame, mark);
+
+      const visitor = await newPage(false);
+      await visitor.goto(`${baseUrl}/`, { waitUntil: "load" });
+      expect(await textOf(visitor, "#main")).not.toContain(mark);
+
+      await submit(editor, "#action-save", "/api/globals/home");
+      await visitor.reload({ waitUntil: "load" });
+      expect(await textOf(visitor, "#main")).toContain(mark);
+    },
+    UI_FLOW,
+  );
+
+  it(
+    "Live Preview: a half-filled course shows what to fill in, then the page",
+    async () => {
+      const editor = await newPage(true);
+      await editor.goto(`${baseUrl}/admin/collections/shop-items/create`, { waitUntil: "load" });
+      await openedShopDraft(editor);
+      await choose(editor, "kind", "Course");
+      // A pause mid-heading autosaves the half-typed heading; the address still follows the whole one.
+      await typeInto(editor, "#field-heading", `Live *Preview* ${stamp}`);
+      await autosaved(editor, "/api/shop-items/");
+      await editor.focus("#field-heading");
+      await editor.keyboard.press("End");
+      await editor.keyboard.type(" course");
+      await autosaved(editor, "/api/shop-items/");
+
+      const frame = await previewFrame(editor, `/shop/live-preview-${stamp}-course`);
+      await frameShows(frame, pageErrorUi.dashboard);
+
+      await typeInto(editor, "#field-blurb", "A course filled in beside its preview.");
+      await typeInto(editor, "#field-year", "2026");
+      await typeInto(editor, "#field-meta", "4 weeks · Online");
+      await choose(editor, "cover", "Ember");
+      await typeInto(editor, "#field-description", "Written while the page beside it updates.");
+      const [addFormat] = await editor.$$("xpath/.//button[normalize-space()='Add Format']");
+      if (!addFormat) throw new Error("No Add Format button.");
+      await addFormat.click();
+      await typeInto(editor, "#field-formats__0__label", "Online");
+      await typeInto(editor, "#field-formats__0__priceNgn", "5000");
+      await typeInto(editor, "#field-formats__0__priceUsd", "5");
+      await autosaved(editor, "/api/shop-items/");
+      await frameShows(frame, `Live Preview ${stamp} course`);
     },
     UI_FLOW,
   );
