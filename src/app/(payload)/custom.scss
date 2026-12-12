@@ -8,3 +8,17 @@
 .collection-list--images td {
   vertical-align: middle;
 }
+
+// Payload's Live Preview sits beside the form, which needs a wide screen: at Payload's tablet
+// breakpoint and below it squeezes the form into a sliver. There the form keeps the whole width,
+// and Preview opens the page in a new tab.
+@media (max-width: 1024px) {
+  .live-preview-window,
+  .live-preview-toggler {
+    display: none;
+  }
+
+  .collection-edit__main--is-live-previewing {
+    width: 100%;
+  }
+}
