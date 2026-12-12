@@ -111,3 +111,16 @@ describe("dashboard config", () => {
     expect([Images.admin?.preview, Users.admin?.preview]).toEqual([undefined, undefined]);
   });
 });
+
+describe("the Images list", () => {
+  const field = (name: string) => Images.fields.find((f) => "name" in f && f.name === name);
+
+  it("shows a picture, its description and the date, not the file's address", () =>
+    expect(Images.admin?.defaultColumns).toEqual(["picture", "alt", "updatedAt"]));
+
+  it("draws the picture column with the thumbnail cell, storing nothing", () =>
+    expect(field("picture")).toMatchObject({ type: "ui", label: "Picture", admin: { components: { Cell: "/cms/components/ImageThumbCell#ImageThumbCell" } } }));
+
+  it("calls the alt text a description, and clicking it opens the image", () =>
+    expect(field("alt")).toMatchObject({ label: "Description", admin: { components: { Cell: "/cms/components/ImageDescriptionCell#ImageDescriptionCell" } } }));
+});

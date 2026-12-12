@@ -3,3 +3,8 @@
 .step-nav__home {
   width: auto;
 }
+
+// The Images list shows a picture in each row: centre the words beside it.
+.collection-list--images td {
+  vertical-align: middle;
+}

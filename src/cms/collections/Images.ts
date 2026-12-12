@@ -27,6 +27,8 @@ export const Images: CollectionConfig = {
   admin: {
     group: "Media",
     useAsTitle: "alt",
+    // The picture first, so an image is found by looking at it; no file addresses.
+    defaultColumns: ["picture", "alt", "updatedAt"],
     description: "Every photo on the site. Set the focus point so crops keep the important part in view.",
   },
   access: { read: anyone, create: loggedIn, update: loggedIn, delete: loggedIn },
@@ -39,12 +41,22 @@ export const Images: CollectionConfig = {
   },
   fields: [
     {
+      // Shown only as a list column; nothing is stored.
+      name: "picture",
+      type: "ui",
+      label: "Picture",
+      admin: { components: { Cell: "/cms/components/ImageThumbCell#ImageThumbCell" } },
+    },
+    {
       name: "alt",
       type: "text",
-      label: "Alt text",
+      label: "Description",
       required: true,
       validate: (value: string | null | undefined) => nonBlank(value),
-      admin: { description: "What the picture shows, for people who can't see it." },
+      admin: {
+        description: "What the picture shows, for people who can't see it.",
+        components: { Cell: "/cms/components/ImageDescriptionCell#ImageDescriptionCell" },
+      },
     },
   ],
   hooks: {
