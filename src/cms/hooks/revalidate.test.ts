@@ -5,8 +5,8 @@ vi.mock("next/cache", () => ({ revalidateTag: vi.fn() }));
 import { revalidateTag } from "next/cache";
 import { revalidateCollection, revalidateGlobal } from "./revalidate";
 
-const hookArgs = ({ context }: { context: Record<string, unknown> }) =>
-  ({ context, doc: { id: 1 }, previousDoc: { id: 1 }, req: {}, collection: {}, global: {}, operation: "update" }) as never;
+const hookArgs = ({ context, req = {} }: { context: Record<string, unknown>; req?: object }) =>
+  ({ context, doc: { id: 1 }, previousDoc: { id: 1 }, req, collection: {}, global: {}, operation: "update" }) as never;
 
 describe("cache clearing", () => {
   beforeEach(() => vi.mocked(revalidateTag).mockClear());
@@ -28,6 +28,19 @@ describe("cache clearing", () => {
     await revalidateCollection("images").afterChange[0](hookArgs({ context: { disableRevalidate: true } }));
     await revalidateGlobal("home")(hookArgs({ context: { disableRevalidate: true } }));
     expect(revalidateTag).not.toHaveBeenCalled();
+  });
+
+  it("leaves the cache alone for an autosave, which only changes a draft", async () => {
+    const req = { searchParams: new URLSearchParams("autosave=true&draft=true") };
+    await revalidateGlobal("home")(hookArgs({ context: {}, req }));
+    await revalidateCollection("shop-items").afterChange[0](hookArgs({ context: {}, req }));
+    expect(revalidateTag).not.toHaveBeenCalled();
+  });
+
+  it("still clears for Save draft, Publish and unpublish, which aren't autosaves", async () => {
+    const req = { searchParams: new URLSearchParams("draft=true") };
+    await revalidateCollection("audio-messages").afterChange[0](hookArgs({ context: {}, req }));
+    expect(revalidateTag).toHaveBeenCalledWith("audio-messages", { expire: 0 });
   });
 
   it("hands the document back unchanged", async () => {
