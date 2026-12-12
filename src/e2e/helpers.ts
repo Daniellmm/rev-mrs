@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import puppeteer, { type Browser } from "puppeteer";
+import puppeteer, { type Browser, type Page } from "puppeteer";
 import type * as P from "@/payload-types";
 
 /** The running site under test. */
@@ -47,4 +47,26 @@ export async function deleteAudio(token: string, id: number): Promise<void> {
 /** A headless browser for the admin and preview flows. */
 export function openBrowser(): Promise<Browser> {
   return puppeteer.launch();
+}
+
+/**
+ * Logs `page`'s browser context in as the seeded admin, so the dashboard and the preview
+ * route see its login cookie. The flows test editing, not the login form.
+ */
+export async function browserLogin(page: Page): Promise<void> {
+  await page.goto(`${baseUrl}/admin/login`, { waitUntil: "load" });
+  const status = await page.evaluate(
+    async (email, password) =>
+      (
+        await fetch("/api/users/login", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ email, password }),
+          credentials: "include",
+        })
+      ).status,
+    requiredEnv("ADMIN_EMAIL"),
+    requiredEnv("ADMIN_PASSWORD"),
+  );
+  if (status !== 200) throw new Error(`Admin login in the browser failed with ${status}.`);
 }
