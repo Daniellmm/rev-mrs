@@ -60,6 +60,8 @@ This change puts the real page beside the form and keeps it up to date as they t
   - `openByDefault: true`.
 - **Autosave:** `versions.drafts` becomes `{ autosave: { interval: 800 } }` on the 8 globals and on Shop items, Event programmes, Event dates and Video edits. `max` and `maxPerDoc` stay at 20.
 - **Audio messages** keep `drafts: true` with no autosave (§1).
+- **Database:** autosave adds an `autosave` column to each autosaving version table. Development and the test database get it automatically; production gets it from a new migration, `src/migrations/<timestamp>_live_preview_autosave`, applied with `payload migrate` (Stage 2 §9).
+- **Shop item formats** get `required: true`, so the field shows a * like the other required fields and the dashboard sentence in §2 is true for it too. Its own check still runs and still says "Add at least one format.".
 
 ### 3.2 On the site
 
@@ -78,6 +80,7 @@ This change puts the real page beside the form and keeps it up to date as they t
 
   - `global-error.tsx` replaces the root layout when it runs, so it renders its own `<html>` and `<body>` and loads the site's fonts and `globals.css` itself.
   - The `(payload)` dashboard also has a root layout, so its rare root-layout errors show the visitor message too.
+- **A shop item with no format can't be shown yet.** The item page's buy panel needs a format, so `toShopItem` in `src/lib/cms/map.ts` refuses an item with none ("Missing format at shop-items/<slug>.formats"), like a missing image. In Draft Mode the shop lists leave it out and its own page shows the dashboard sentence (fix e896c9b). A published item always has a format, so visitors are unaffected.
 - **Copy:** the new strings go in `src/content/ui.ts` as `pageErrorUi`, with the other interface words (Stage 2: interface text stays in code):
   - `dashboard`: "This page will appear here once every field marked * is filled in."
   - `heading`: "Something went wrong"
@@ -106,6 +109,8 @@ This change puts the real page beside the form and keeps it up to date as they t
 | `src/payload.config.ts` | Root `admin.livePreview` |
 | `src/cms/globals/*.ts` (8), `src/cms/collections/{ShopItems,EventProgrammes,EventDates,VideoEdits}.ts` | Autosave |
 | `src/cms/hooks/revalidate.ts` | Skip clearing on autosave |
+| `src/cms/collections/ShopItems.ts`, `src/lib/cms/map.ts`, `src/payload-types.ts` | Formats required; an item with no format can't be shown |
+| `src/migrations/*_live_preview_autosave.{ts,json}`, `src/migrations/index.ts` | New migration for the autosave columns |
 | `src/components/layout/LivePreviewRefresh.tsx` | New |
 | `src/components/layout/useFramed.ts` | New: inside the dashboard's frame or not |
 | `src/components/layout/PreviewBanner.tsx` | Renders `LivePreviewRefresh`; hides the pill when framed |
@@ -118,7 +123,7 @@ This change puts the real page beside the form and keeps it up to date as they t
 
 ## 5. Risks
 
-- **Autosave creates new items immediately.** Opening "Create New" and typing creates a draft. An abandoned one stays in the list marked Draft, and can be deleted there. Visitors never see it, and the lists skip unfinished drafts in Draft Mode (fix e896c9b).
+- **Autosave creates new items immediately.** In Payload 3.95, opening "Create New" on an autosaving collection creates an empty draft at once and opens it. An abandoned one stays in the list marked Draft, and can be deleted there. Visitors never see it, and the lists skip unfinished drafts in Draft Mode (fix e896c9b).
 - **Two people editing the same document.** Payload 3 locks a document while someone has it open, so autosave can't overwrite another person's work.
 - **Load.** Each autosave writes one version row and triggers one uncached render of one page for the person editing. That is small for one assistant on a VPS.
 - **Error-boundary recovery.** The design relies on Next 16.5's `retry()` re-rendering the page once the draft is complete. The end-to-end test in §6 proves it. If it doesn't, the fallback is `router.refresh()` followed by `reset()`.
