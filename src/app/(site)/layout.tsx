@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { fontVariables } from "@/app/fonts";
+import { markFramedScript } from "@/components/layout/framed-script";
 import { PreviewBanner } from "@/components/layout/PreviewBanner";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { getSiteSettings } from "@/lib/content";
@@ -17,7 +18,11 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function SiteLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={fontVariables}>
+    // The inline script may mark <html> as framed before React hydrates; the DOM keeps it.
+    <html lang="en" className={fontVariables} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: markFramedScript }} />
+      </head>
       <body className="min-h-svh">
         <SiteShell>{children}</SiteShell>
         <Suspense fallback={null}>

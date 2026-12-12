@@ -73,6 +73,11 @@ body {
   }
 }
 
+/* No curtain inside a frame, such as the dashboard's Live Preview (src/components/layout/framed-script.ts). */
+[data-framed] .curtain {
+  display: none;
+}
+
 /*
  * Navbar link hover (nav-styles.ts): red liquid rises into the pill with a moving wave on
  * its surface, and drains on leave. The link clips it (overflow: clip + rounded-full).

@@ -26,7 +26,7 @@ The editors are the ministry's non-technical staff. The site will run on a priva
 - **One app, not a separate admin app.** In one app, pages read the database directly through Payload's Local API, with no HTTP API in between. There is one thing to deploy, and preview is simpler.
 - **What is editable:** anything that *says something about the ministry* is editable: headings, section labels, intros, paragraphs, quotes, stats, images, and lists of items. Anything that *operates the interface* stays in code: buttons, link labels, player and carousel controls, error and empty states, screen-reader labels, the menu, and the logo.
 - **Audio messages are uploaded in the dashboard** and stored on the VPS. This settles the open item in §9 of the Media spec, unless the client decides otherwise (§13).
-- **Accent headings are typed as text with asterisks**, for example `A voice of *grace* for this generation`, and a live preview is shown under the field.
+- **Accent headings are typed as text with asterisks**, for example `A voice of *grace* for this generation`, and Live Preview shows them in the site's fonts beside the form.
 - **Paragraphs are plain text boxes**, where a blank line starts a new paragraph. There is no rich text editor, because the design has no bold text or links in body copy.
 - **Drafts, a Preview button and version history** are included. Payload's side-by-side live preview is not, because every page component would have to change to support it.
 - **A save clears the page's cache at once** with `revalidateTag(tag, { expire: 0 })`, so the editor's next refresh shows the change. The recommended `'max'` profile would serve one more stale page first.
@@ -78,7 +78,7 @@ src/
     collections/             Images, AudioMessages, ShopItems, EventProgrammes, EventDates, VideoEdits, Users
     globals/                 SiteSettings, Home, WordForToday, About, Contact, EventsPage, ShopPage, MediaPage
     fields/                  accentHeading, paragraphs, slug, image: shared field builders
-    components/              AccentHeadingPreview, admin Logo and Icon
+    components/              admin Logo and Icon, Images list cells
     hooks/revalidate.ts      clears cache tags on change
     access.ts                role rules
     validation.ts            pure validators (unit tested)
@@ -204,7 +204,7 @@ The site and the admin each need their own root layout, so there is no single la
   - Shop item headings need at least one accent, and programme headings exactly one.
 - **Parsing:** `map.ts` splits on `*`. Odd-numbered pieces are accent parts, and empty pieces are dropped. The result is the existing `RichHeading` type.
 - **Formatting:** `formatAccentHeading` is the reverse, used by the seed. A round-trip test checks that the two are exact opposites.
-- **Preview:** `AccentHeadingPreview` shows the heading under the field in Anton capitals with the accent in Instrument Serif italic, using the site's own font files.
+- **Preview:** Live Preview shows the heading on the real page. An `AccentHeadingPreview` under the field did this at first; it was removed because, under `cacheComponents`, a field component in the edit form can blank the whole dashboard while it loads (live preview spec §3.1).
 
 **Paragraphs:** a text area. On read, the text is split on one or more blank lines, each paragraph is trimmed, and empty ones are dropped. The seed joins paragraphs with one blank line.
 

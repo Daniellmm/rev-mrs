@@ -13,7 +13,8 @@ import { type AccentRule, accentHeading } from "@/cms/validation";
 
 /**
  * A heading typed as one line of text, with asterisks around the accent words (spec §4.4).
- * A live preview in the site's fonts shows under the field.
+ * Live Preview shows it in the site's fonts. It has no preview of its own under the field: a
+ * field component would ride on every form-state reply and can blank the whole dashboard.
  */
 export function accentHeadingField(
   name: string,
@@ -29,9 +30,6 @@ export function accentHeadingField(
     label,
     required: !optional,
     validate: (value) => accentHeading(value, { accents, optional }),
-    admin: {
-      description: `${description} ${how}`,
-      components: { afterInput: ["/cms/components/AccentHeadingPreview#AccentHeadingPreview"] },
-    },
+    admin: { description: `${description} ${how}` },
   };
 }

@@ -22,7 +22,7 @@ This change puts the real page beside the form and keeps it up to date as they t
 
 - **Payload's own Live Preview, refreshed after each save** ("server-side live preview"). The page beside the form is the real page, built by the same server code visitors get, reading the latest draft through Draft Mode. What the assistant sees is exactly what will go live.
   - **Rejected: instant, letter-by-letter preview** (Payload's `useLivePreview`). Every page section would have to become browser code that receives raw dashboard data, so the content logic in `src/lib/cms/map.ts` would exist twice, and visitors would download more JavaScript.
-- **Autosave** (the user chose it over keeping the "Save draft" button). Changes save as a draft about 0.8 s after the assistant pauses, and the preview refreshes after each one. "Save draft" disappears and "Publish changes" stays.
+- **Autosave** (the user chose it over keeping the "Save draft" button). Changes save as a draft 0.3 s after the assistant pauses, and the preview refreshes after each one. "Save draft" disappears and "Publish changes" stays.
 - **Audio messages keep the "Save draft" button and don't autosave.** An audio message is an upload: it can't be saved until its file is attached, so autosaving a new one would fail. Its Live Preview pane still shows the Media page and refreshes when they press Save draft or Publish.
 - **Live Preview opens by default** for everyone, the first time they open a document. The switch to hide it is remembered for each person.
 - **Same screens and addresses as the Preview button.** Live Preview uses `previewPathFor`, the same helper the Preview button uses, so the two can never show different pages.
@@ -42,7 +42,7 @@ This change puts the real page beside the form and keeps it up to date as they t
   - Items with their own page: shop items and event programmes.
   - Items that appear on a page: event dates on Home, and video edits and audio messages on Media.
 - **The layout:** the form on the left and the page on the right, opened automatically. Payload's toolbar above the page offers **Phone** (375×667), **Tablet** (768×1024) and **Desktop** (1440×900), plus Payload's own "responsive" option. It can also pop the page out into its own window.
-- **While typing:** about 0.8 s after they pause, the draft saves itself. The status line shows when it was last saved, and the page beside the form refreshes.
+- **While typing:** 0.3 s after they pause, the draft saves itself. The status line shows when it was last saved, and the page beside the form refreshes.
 - **Going live:** nothing changes on the public site until they press **Publish changes**. Payload keeps updating one autosave version until they publish, so the Versions list doesn't fill up.
 - **A half-filled draft:** if a field marked * is empty (for example a new book that has only a heading), the page area shows this text in the site's style: **"This page will appear here once every field marked * is filled in."** The page comes back by itself after the next autosave once the fields are filled.
 - **The "Previewing drafts / Exit" pill** doesn't appear inside the dashboard. Exit there would turn off Draft Mode for the whole browser. It still appears when the Preview button opens a full tab.
@@ -58,7 +58,8 @@ This change puts the real page beside the form and keeps it up to date as they t
   - `url`: `previewUrl(previewPathFor(slug, data))`, where `slug` is the collection's or global's slug from the callback's `collectionConfig` or `globalConfig`. This is the existing `/next/preview?path=…` route: it checks the login, turns on Draft Mode and redirects to the page.
   - `breakpoints`: the three in §2.
   - `openByDefault: true`.
-- **Autosave:** `versions.drafts` becomes `{ autosave: { interval: 800 } }` on the 8 globals and on Shop items, Event programmes, Event dates and Video edits. `max` and `maxPerDoc` stay at 20.
+- **Autosave:** `versions.drafts` becomes `{ autosave: { interval: 300 } }` on the 8 globals and on Shop items, Event programmes, Event dates and Video edits. `max` and `maxPerDoc` stay at 20. The wait is the first step of every preview update, so it is kept short (it was 800 at first).
+- **No field components in the edit forms.** With `cacheComponents`, Payload wraps the whole dashboard in `<Suspense fallback={null}>`. Each form-state reply carries the form's custom field components, and one that isn't ready the moment React draws hides the whole dashboard, Live Preview included, for up to a second. The accent heading preview under the field was removed for this reason, and a config test keeps every field free of form components (list columns are fine).
 - **Audio messages** keep `drafts: true` with no autosave (§1).
 - **Database:** autosave adds an `autosave` column to each autosaving version table. Development and the test database get it automatically; production gets it from a new migration, `src/migrations/<timestamp>_live_preview_autosave`, applied with `payload migrate` (Stage 2 §9).
 - **Shop item formats** get `required: true`, so the field shows a * like the other required fields and the dashboard sentence in §2 is true for it too. Its own check still runs and still says "Add at least one format.".
@@ -70,6 +71,7 @@ This change puts the real page beside the form and keeps it up to date as they t
   - `PreviewBanner` renders it. That component already renders only in Draft Mode, inside the layout's `<Suspense>`, so the layout doesn't change, visitors never load the refresher, and pages stay prerendered.
   - After every save, the dashboard posts a `payload-document-event` message to the page. The component refreshes, and the server re-renders the page from the latest draft. Draft Mode reads aren't cached (Stage 2 §3.4).
 - **Knowing whether the page is in the dashboard.** One small client hook, `useFramed()`, answers `true` (inside a frame: `window.self !== window.top`), `false`, or "not known yet". It is "not known yet" on the server and until the page's script runs, and anything that depends on it renders nothing until then. So neither the pill nor the dashboard sentence can flash in the wrong place.
+- **No curtain in the dashboard.** An inline script in the site layout's `<head>` (`markFramedScript`, `src/components/layout/framed-script.ts`) sets `data-framed` on `<html>` before the first paint when the page is framed, and CSS hides the page-transition curtain there. Otherwise it would cover the preview for a second each time it reloads.
 - **The pill: `PreviewBanner`.** It shows the pill only when `useFramed()` is `false`. The refresher renders either way, because the dashboard's frame is exactly where it is needed.
 - **Error pages.** Both are client components (Next requires it) and share one component, `PageError`, with two messages:
 

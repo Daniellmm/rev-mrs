@@ -109,6 +109,30 @@ async function previewFrame(page: Page, pathname: string): Promise<Frame> {
   throw new Error(`No preview frame at ${pathname}; frames: ${page.frames().map((f) => f.url()).join(", ")}`);
 }
 
+/**
+ * Starts counting the animation frames in which the whole dashboard is hidden. React hides a
+ * suspended tree by setting `display: none !important` on it; under cacheComponents Payload's
+ * root boundary takes the form and the Live Preview with it. Returns a reader for the count.
+ */
+async function countBlankDashboard(page: Page): Promise<() => Promise<number>> {
+  await page.evaluate(() => {
+    const w = window as unknown as { blankFrames: number };
+    w.blankFrames = 0;
+    const tick = () => {
+      const hidden = [...document.body.children].some(
+        (el) => (el as HTMLElement).style.getPropertyValue("display") === "none" && (el as HTMLElement).style.getPropertyPriority("display") === "important",
+      );
+      if (hidden) w.blankFrames++;
+      requestAnimationFrame(tick);
+    };
+    tick();
+  });
+  return () => page.evaluate(() => (window as unknown as { blankFrames: number }).blankFrames);
+}
+
+/** The page-transition curtain's `display` in a page or a frame. */
+const curtainDisplay = (target: Page | Frame) => target.$eval(".curtain", (el) => getComputedStyle(el).display);
+
 /** Waits for the frame's visible text to include `text`, in any case: headings are set in capitals. */
 async function frameShows(frame: Frame, text: string): Promise<void> {
   await frame.waitForFunction(
@@ -219,13 +243,18 @@ describe("dashboard flows", () => {
       const editor = await newPage(true);
       await editor.goto(`${baseUrl}/admin/globals/home`, { waitUntil: "load" });
       const frame = await previewFrame(editor, "/");
+      await frameShows(frame, "meet the pastor");
+      const blankFrames = await countBlankDashboard(editor);
       await typeInto(editor, "#field-hero__tagline", `Raising a faithful generation ${mark}`);
       await autosaved(editor, "/api/globals/home");
       await frameShows(frame, mark);
+      expect(await blankFrames(), "frames in which the dashboard and its preview went blank").toBe(0);
+      expect(await curtainDisplay(frame), "the page-transition curtain inside Live Preview").toBe("none");
 
       const visitor = await newPage(false);
       await visitor.goto(`${baseUrl}/`, { waitUntil: "load" });
       expect(await textOf(visitor, "#main")).not.toContain(mark);
+      expect(await curtainDisplay(visitor), "the curtain on a page opened on its own").toBe("block");
 
       await submit(editor, "#action-save", "/api/globals/home");
       await visitor.reload({ waitUntil: "load" });

@@ -41,6 +41,29 @@ function fieldsWithoutDescription(): string[] {
   return missing;
 }
 
+/**
+ * Fields that draw a component of their own in the edit form. Payload sends such components
+ * with every form-state reply; with cacheComponents, one that isn't ready in time blanks the
+ * whole dashboard and its Live Preview for up to a second. List columns (Cell) aren't in the form.
+ */
+function fieldsWithFormComponents(): string[] {
+  const found: string[] = [];
+  const walk = (fields: Field[], at: string) => {
+    for (const field of fields) {
+      const name = "name" in field && field.name ? field.name : undefined;
+      const where = name ? `${at}.${name}` : at;
+      const components = (field as { admin?: { components?: Record<string, unknown> } }).admin?.components ?? {};
+      const inForm = Object.keys(components).filter((key) => key !== "Cell");
+      if (inForm.length > 0) found.push(`${where} (${inForm.join(", ")})`);
+      if ("fields" in field) walk(field.fields, where);
+      if (field.type === "blocks") for (const block of field.blocks ?? []) walk(block.fields, `${where}.${block.slug}`);
+      if (field.type === "tabs") for (const tab of field.tabs) walk(tab.fields, "name" in tab && tab.name ? `${where}.${tab.name}` : where);
+    }
+  };
+  for (const entity of everything) walk(entity.fields, entity.slug);
+  return found;
+}
+
 describe("dashboard config", () => {
   beforeEach(() => vi.mocked(revalidateTag).mockClear());
 
@@ -50,7 +73,7 @@ describe("dashboard config", () => {
     ));
 
   it("every content collection and global keeps 20 drafted versions, autosaving except audio", () => {
-    const autosave = { autosave: { interval: 800 } };
+    const autosave = { autosave: { interval: 300 } };
     for (const c of contentCollections) {
       expect(c.versions, c.slug).toMatchObject({ drafts: c.slug === "audio-messages" ? true : autosave, maxPerDoc: 20 });
     }
@@ -93,6 +116,9 @@ describe("dashboard config", () => {
     }));
 
   it("every field has a hint", () => expect(fieldsWithoutDescription()).toEqual([]));
+
+  it("no field draws its own component in the edit form, so typing never blanks the dashboard", () =>
+    expect(fieldsWithFormComponents()).toEqual([]));
 
   it("every content collection and global previews its own page; Images and Users have no Preview", () => {
     const preview = (entity: CollectionConfig | GlobalConfig, doc: Record<string, unknown> = {}) =>
