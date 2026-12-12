@@ -5,8 +5,9 @@ vi.mock("next/cache", () => ({ revalidateTag: vi.fn() }));
 import { revalidateTag } from "next/cache";
 import { revalidateCollection, revalidateGlobal } from "./revalidate";
 
-const hookArgs = ({ context, req = {} }: { context: Record<string, unknown>; req?: object }) =>
-  ({ context, doc: { id: 1 }, previousDoc: { id: 1 }, req, collection: {}, global: {}, operation: "update" }) as never;
+type HookInput = { context: Record<string, unknown>; req?: object; operation?: "create" | "update"; doc?: object };
+const hookArgs = ({ context, req = {}, operation = "update", doc = { id: 1 } }: HookInput) =>
+  ({ context, doc, previousDoc: { id: 1 }, req, collection: {}, global: {}, operation }) as never;
 
 describe("cache clearing", () => {
   beforeEach(() => vi.mocked(revalidateTag).mockClear());
@@ -41,6 +42,22 @@ describe("cache clearing", () => {
     const req = { searchParams: new URLSearchParams("draft=true") };
     await revalidateCollection("audio-messages").afterChange[0](hookArgs({ context: {}, req }));
     expect(revalidateTag).toHaveBeenCalledWith("audio-messages", { expire: 0 });
+  });
+
+  it("leaves the cache alone for a new draft, which was never on the site", async () => {
+    // With autosave, opening Create New makes an empty draft while the dashboard page draws,
+    // and Next refuses revalidateTag during a render.
+    await revalidateCollection("shop-items").afterChange[0](
+      hookArgs({ context: {}, operation: "create", doc: { id: 2, _status: "draft" } }),
+    );
+    expect(revalidateTag).not.toHaveBeenCalled();
+  });
+
+  it("clears for a document created already published", async () => {
+    await revalidateCollection("shop-items").afterChange[0](
+      hookArgs({ context: {}, operation: "create", doc: { id: 2, _status: "published" } }),
+    );
+    expect(revalidateTag).toHaveBeenCalledWith("shop-items", { expire: 0 });
   });
 
   it("hands the document back unchanged", async () => {

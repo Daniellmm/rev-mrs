@@ -6,7 +6,9 @@ import type { CollectionAfterChangeHook, CollectionAfterDeleteHook, GlobalAfterC
  * (spec §3.3). `expire: 0` makes the editor's next refresh show the change at once.
  * The seed runs outside Next, so it turns this off with `context.disableRevalidate`.
  * An autosave (Payload sends `?autosave=true`) only changes a draft, which visitors never see,
- * so it leaves the cache alone; Publish clears it (live preview spec §3.3).
+ * so it leaves the cache alone; Publish clears it (live preview spec §3.3). So does a new
+ * draft: with autosave, opening Create New makes one while the dashboard page draws, and Next
+ * refuses revalidateTag during a render.
  */
 export function clearTag(tag: string, context: { disableRevalidate?: boolean }, req?: { searchParams?: URLSearchParams }): void {
   if (context?.disableRevalidate) return;
@@ -20,7 +22,8 @@ export function revalidateCollection(tag: string): {
 } {
   return {
     afterChange: [
-      ({ doc, context, req }) => {
+      ({ doc, context, req, operation }) => {
+        if (operation === "create" && doc?._status === "draft") return doc;
         clearTag(tag, context, req);
         return doc;
       },
