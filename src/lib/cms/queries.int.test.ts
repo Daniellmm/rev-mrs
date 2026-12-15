@@ -3,7 +3,7 @@ import type { Payload } from "payload";
 import { afterAll, beforeAll, expect, it } from "vitest";
 import { SEED_ASSETS_DIR, seed } from "@/cms/seed/seed";
 import { getTestPayload } from "@/test/payload";
-import { queryAudioMessages, queryEventDates, queryEventProgramme, queryEventProgrammes, queryShopItem, queryShopItems, queryTeachings, queryVideoOverrides } from "./queries";
+import { queryAbout, queryAboutBooks, queryAudioMessages, queryEventDates, queryEventProgramme, queryEventProgrammes, queryShopItem, queryShopItems, queryTeachings, queryVideoOverrides } from "./queries";
 
 const context = { disableRevalidate: true };
 const admin = { email: "admin@example.com", password: "integration-test-password" };
@@ -102,4 +102,11 @@ it("a published Home that points at a draft-only book leaves that card out", asy
 
   expect((await queryTeachings(payload, false)).map((t) => t.id)).not.toContain("hidden-book");
   expect((await queryTeachings(payload, true)).map((t) => t.id)).toContain("hidden-book");
+});
+
+it("the About page's raw books are the ones it draws", async () => {
+  const raw = await queryAboutBooks(payload, true);
+  const drawn = (await queryAbout(payload, true)).books.items.map((b) => b.id);
+  expect(raw.map((b) => b.slug).sort()).toEqual([...drawn].sort());
+  expect(raw.map((b) => b.slug)).toContain("hidden-book");
 });

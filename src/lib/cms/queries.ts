@@ -3,6 +3,7 @@
  * without it, only what has been published.
  */
 import type { Payload, Where } from "payload";
+import type * as P from "@/payload-types";
 import type {
   AboutContent,
   AudioMessage,
@@ -76,19 +77,22 @@ export async function queryWordForToday(payload: Payload, draft: boolean): Promi
   return toWordForToday(await global(payload, draft, "word-for-today"));
 }
 
+/** The books the About page lists, as Payload returns them. */
+export async function queryAboutBooks(payload: Payload, draft: boolean): Promise<P.ShopItem[]> {
+  const books = await payload.find({
+    collection: "shop-items",
+    draft,
+    depth: 2,
+    pagination: false,
+    where: visible(draft, { kind: { equals: "book" } }),
+    sort: "id",
+  });
+  return books.docs;
+}
+
 export async function queryAbout(payload: Payload, draft: boolean): Promise<AboutContent> {
-  const [about, books] = await Promise.all([
-    global(payload, draft, "about"),
-    payload.find({
-      collection: "shop-items",
-      draft,
-      depth: 2,
-      pagination: false,
-      where: visible(draft, { kind: { equals: "book" } }),
-      sort: "id",
-    }),
-  ]);
-  return toAbout(about, books.docs, draft);
+  const [about, books] = await Promise.all([global(payload, draft, "about"), queryAboutBooks(payload, draft)]);
+  return toAbout(about, books, draft);
 }
 
 export async function queryContact(payload: Payload, draft: boolean): Promise<ContactContent> {
