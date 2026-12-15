@@ -6,6 +6,8 @@ vi.mock("@/lib/content", () => ({
   getSiteSettings: async () => siteSettings,
   getSocialLinks: async () => socialLinks,
 }));
+// A visitor: no Draft Mode, so no live preview documents.
+vi.mock("@/lib/live-content", () => ({ getLiveGlobal: async () => null }));
 
 const { Footer } = await import("./Footer");
 const html = renderToStaticMarkup(await Footer());

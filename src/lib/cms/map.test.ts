@@ -278,4 +278,9 @@ describe("map functions with the dashboard's form data", () => {
   it("toWordForToday accepts the dashboard's form data", () => {
     expect(toWordForToday(live(wordForToday))).toEqual(toWordForToday(wordForToday));
   });
+
+  it("toSiteSettings and toSocialLinks accept the dashboard's form data", () => {
+    expect(toSiteSettings(live(siteSettings))).toEqual(toSiteSettings(siteSettings));
+    expect(toSocialLinks(live(siteSettings))).toEqual(toSocialLinks(siteSettings));
+  });
 });

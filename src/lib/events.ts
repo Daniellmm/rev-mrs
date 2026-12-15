@@ -1,4 +1,5 @@
-import type { EventItem } from "@/content/types";
+import type { EventsMenuData } from "@/components/layout/EventsMenu";
+import type { EventItem, EventProgramme, EventsContent, MainNavItem } from "@/content/types";
 
 /** The earliest event starting at or after `now`, or null. Events with invalid dates are skipped. */
 export function selectNextEvent(events: EventItem[], now: Date): EventItem | null {
@@ -40,4 +41,30 @@ export function programmeHref(slug: string): string {
 /** Where a card for this event goes: its programme's page, or the Events page. */
 export function eventHref(event: EventItem): string {
   return event.programme ? programmeHref(event.programme) : "/events";
+}
+
+/** What both the desktop mega menu and the mobile drawer show under Events. */
+export function eventsMenuData(
+  item: MainNavItem,
+  content: EventsContent,
+  programmes: EventProgramme[],
+  next: EventItem | null,
+  timeZone: string,
+): EventsMenuData {
+  return {
+    label: item.label,
+    href: item.href,
+    gatherings: content.menu.gatherings,
+    nextLabel: content.menu.next,
+    all: content.menu.all,
+    programmes: programmes.map(({ slug, title, short, blurb }) => ({ href: programmeHref(slug), title, short, blurb })),
+    next: next && {
+      href: eventHref(next),
+      title: next.title,
+      startsAt: next.startsAt,
+      date: formatEventDate(next.startsAt, timeZone),
+      location: next.location,
+      image: next.image,
+    },
+  };
 }
