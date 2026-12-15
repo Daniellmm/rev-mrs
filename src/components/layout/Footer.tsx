@@ -105,7 +105,16 @@ export async function Footer() {
               Get in touch
             </Link>
           </p>
-          <p>© 2026 Rev. Stella. All rights reserved.</p>
+          <p>
+            © 2026 Rev. Stella. All rights reserved.
+            {/* For the office staff, so kept quiet. No prefetch: visitors shouldn't download the dashboard. */}
+            <span aria-hidden="true" className="mx-2 text-paper/30">
+              ·
+            </span>
+            <Link href="/admin" prefetch={false} className="text-paper/40 transition-colors hover:text-paper/70">
+              Staff login
+            </Link>
+          </p>
         </div>
       </Container>
 
