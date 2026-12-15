@@ -91,6 +91,7 @@ export function createLiveStore(deps: LiveStoreDeps): LiveStore {
   return {
     register(slug, initialDoc) {
       const e = entry(slug);
+      if (e.initial === initialDoc) return;
       recordPopulated(initialDoc, e.populated);
       e.initial = initialDoc;
     },

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { about, img } from "./__fixtures__/docs";
-import { readLiveMessage, recordPopulated, resolveLive, type Populated } from "./live";
+import { toAbout } from "./map";
+import { mapOrKeep, readLiveMessage, recordPopulated, resolveLive, type Populated } from "./live";
 
 /** The page's document as the dashboard sends it: every populated object below the root becomes its id. */
 function formShaped(doc: unknown, root = true): unknown {
@@ -71,5 +72,22 @@ describe("resolveLive", () => {
     const form = formShaped(about) as typeof about;
     const { doc } = resolveLive(form, recorded(about), about);
     expect((doc as typeof about).journey.milestones?.[0].year).toBe(2016);
+  });
+});
+
+describe("mapOrKeep", () => {
+  const halfDone = { ...about, hero: { ...about.hero, portrait: null } } as unknown as typeof about;
+
+  it("returns the mapped value", () => {
+    expect(mapOrKeep(() => toAbout(about, [], true), undefined)).toEqual({ value: toAbout(about, [], true), failed: false });
+  });
+
+  it("keeps the previous value and reports the failure when mapping throws", () => {
+    const previous = toAbout(about, [], true);
+    expect(mapOrKeep(() => toAbout(halfDone, [], true), previous)).toEqual({ value: previous, failed: true });
+  });
+
+  it("rethrows when there is nothing to keep", () => {
+    expect(() => mapOrKeep(() => toAbout(halfDone, [], true), undefined)).toThrow();
   });
 });

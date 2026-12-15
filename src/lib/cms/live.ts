@@ -119,3 +119,16 @@ export function resolveLive(data: unknown, populated: Populated, previous: unkno
 
   return { doc: walk(data, [], ""), unknown };
 }
+
+/**
+ * Maps live data for the page, or keeps the last version that worked when a
+ * half-finished edit cannot be drawn. With nothing to keep, the error stands.
+ */
+export function mapOrKeep<T>(map: () => T, previous: T | undefined): { value: T; failed: boolean } {
+  try {
+    return { value: map(), failed: false };
+  } catch (error) {
+    if (previous === undefined) throw error;
+    return { value: previous, failed: true };
+  }
+}

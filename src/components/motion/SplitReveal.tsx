@@ -2,12 +2,14 @@
 
 import { useRef, type ReactNode } from "react";
 import { gsap, SplitText, useGSAP } from "@/lib/gsap";
+import { useFramed } from "@/components/layout/framed";
 import { MOTION_OK, REVEAL_START, splitAria, startsInView } from "@/lib/motion";
 
 /**
  * Splits text into masked lines (or characters) that rise into place.
  * Wrap a single heading element: the split (and its aria-label) is applied to
  * that element, so headings keep their role for screen readers.
+ * In the dashboard's Live Preview the text is left whole, so it can change as it is typed.
  */
 export function SplitReveal({
   children,
@@ -21,11 +23,12 @@ export function SplitReveal({
   className?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
+  const framed = useFramed();
 
   useGSAP(
     () => {
       const wrapper = ref.current;
-      if (!wrapper) return;
+      if (!wrapper || framed) return;
       const target = (wrapper.firstElementChild as HTMLElement | null) ?? wrapper;
       const mm = gsap.matchMedia();
 
@@ -56,7 +59,7 @@ export function SplitReveal({
 
       return () => mm.revert();
     },
-    { scope: ref },
+    { scope: ref, dependencies: [framed, by, trigger] },
   );
 
   return (
