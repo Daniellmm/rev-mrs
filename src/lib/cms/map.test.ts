@@ -242,10 +242,21 @@ describe("media", () => {
   it("keeps placeholder when ticked", () => expect(toAudioMessage(audio({ placeholder: true })).placeholder).toBe(true));
 });
 
+/** A fixture document as the live preview rebuilds it from the dashboard's form data. */
+const live = <T,>(doc: T): T => resolveLive(formShaped(doc), recorded(doc), doc).doc as T;
+
 describe("map functions with the dashboard's form data", () => {
   it("toAbout accepts the dashboard's form data", () => {
     const books = [shopItem("later", { year: 2025 })];
     const live = resolveLive(formShaped(about), recorded(about), about).doc as typeof about;
     expect(toAbout(live, books, true)).toEqual(toAbout(about, books, true));
+  });
+
+  it("toContact accepts the dashboard's form data", () => {
+    expect(toContact(live(contact))).toEqual(toContact(contact));
+  });
+
+  it("toPageIntro accepts the dashboard's form data", () => {
+    expect(toPageIntro(live(eventsPage))).toEqual(toPageIntro(eventsPage));
   });
 });

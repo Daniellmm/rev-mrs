@@ -1,20 +1,20 @@
 import type { Metadata } from "next";
-import { ContactFollow } from "@/components/sections/contact/ContactFollow";
-import { ContactHero } from "@/components/sections/contact/ContactHero";
-import { ContactTopics } from "@/components/sections/contact/ContactTopics";
-import { ContactVisit } from "@/components/sections/contact/ContactVisit";
+import { ContactLive } from "@/components/live/ContactLive";
+import { ContactView } from "@/components/views/ContactView";
 import { getContactContent, getSiteSettings, getSocialLinks } from "@/lib/content";
+import { getLiveGlobal } from "@/lib/live-content";
 
 export const metadata: Metadata = { title: "Contact" };
 
 export default async function ContactPage() {
-  const [content, site, socials] = await Promise.all([getContactContent(), getSiteSettings(), getSocialLinks()]);
-  return (
-    <>
-      <ContactHero content={content} contact={site.contact} />
-      <ContactTopics topics={content.topics} contact={site.contact} />
-      <ContactVisit visit={content.visit} office={site.contact.office} />
-      <ContactFollow follow={content.follow} links={socials} />
-    </>
-  );
+  const [content, site, socials, contactDoc, siteDoc] = await Promise.all([
+    getContactContent(),
+    getSiteSettings(),
+    getSocialLinks(),
+    getLiveGlobal("contact"),
+    getLiveGlobal("site-settings"),
+  ]);
+  // In Draft Mode the page follows the dashboard's form; visitors get the same view, drawn here.
+  if (contactDoc && siteDoc) return <ContactLive contactDoc={contactDoc} siteDoc={siteDoc} />;
+  return <ContactView content={content} contact={site.contact} socials={socials} />;
 }
