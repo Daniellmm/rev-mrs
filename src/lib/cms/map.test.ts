@@ -21,6 +21,8 @@ import {
   solitude,
   wordForToday,
 } from "./__fixtures__/docs";
+import { formShaped, recorded } from "./__fixtures__/form";
+import { resolveLive } from "./live";
 import {
   isVisible,
   mapShowable,
@@ -238,4 +240,12 @@ describe("media", () => {
     expect(toAudioMessage(audio({ id: 7, placeholder: false }))).toMatchObject({ id: "7", src: "/api/audio-messages/file/a.m4a" }));
   it("leaves out placeholder when unticked", () => expect(toAudioMessage(audio({ id: 7, placeholder: false }))).not.toHaveProperty("placeholder"));
   it("keeps placeholder when ticked", () => expect(toAudioMessage(audio({ placeholder: true })).placeholder).toBe(true));
+});
+
+describe("map functions with the dashboard's form data", () => {
+  it("toAbout accepts the dashboard's form data", () => {
+    const books = [shopItem("later", { year: 2025 })];
+    const live = resolveLive(formShaped(about), recorded(about), about).doc as typeof about;
+    expect(toAbout(live, books, true)).toEqual(toAbout(about, books, true));
+  });
 });

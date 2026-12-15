@@ -17,6 +17,7 @@ const UI_FLOW = 180_000;
 let token: string;
 let browser: Browser;
 let originalHome: P.Home;
+let originalAbout: P.About | undefined;
 let itemId: number | undefined;
 let editorId: number | undefined;
 
@@ -152,6 +153,10 @@ describe("dashboard flows", () => {
   afterAll(async () => {
     await browser?.close();
     if (!token) return;
+    if (originalAbout) {
+      await api("/api/globals/about", "POST", { hero: originalAbout.hero, _status: "published" });
+      expect((await api<P.About>("/api/globals/about?depth=0")).hero).toEqual(originalAbout.hero);
+    }
     if (originalHome) {
       await api("/api/globals/home", "POST", { meet: originalHome.meet, hero: originalHome.hero, _status: "published" });
       const restored = await api<P.Home>("/api/globals/home?depth=0");
@@ -294,6 +299,76 @@ describe("dashboard flows", () => {
       await typeInto(editor, "#field-formats__0__priceUsd", "5");
       await autosaved(editor, "/api/shop-items/");
       await frameShows(frame, `Live Preview ${stamp} course`);
+    },
+    UI_FLOW,
+  );
+
+  it(
+    "Live Preview shows About's hero line as it is typed",
+    async () => {
+      originalAbout = await api<P.About>("/api/globals/about?depth=0");
+      const mark = ` instant-${stamp}`;
+      const editor = await newPage(true);
+      const autosaves: number[] = [];
+      editor.on("response", (r) => {
+        if (r.url().includes("/api/globals/about") && r.url().includes("autosave=true")) autosaves.push(Date.now());
+      });
+      await editor.goto(`${baseUrl}/admin/globals/about`, { waitUntil: "load" });
+      const frame = await previewFrame(editor, "/about");
+      await frameShows(frame, originalAbout.hero.line);
+
+      // Typed at the end of the line, never over it: the field keeps its text.
+      await editor.waitForSelector("#field-hero__line");
+      await editor.$eval("#field-hero__line", (el) => {
+        const input = el as HTMLInputElement;
+        input.focus();
+        input.setSelectionRange(input.value.length, input.value.length);
+      });
+      // Both times are taken inside the browser, so the test's own round trips are not counted.
+      await frame.evaluate((t) => {
+        const w = window as unknown as { shownAt?: number };
+        new MutationObserver((_, observer) => {
+          if (!document.body.innerText.includes(t)) return;
+          w.shownAt = Date.now();
+          observer.disconnect();
+        }).observe(document.body, { subtree: true, childList: true, characterData: true });
+      }, mark.trim());
+      await editor.evaluate(() => {
+        document.addEventListener("keydown", () => ((window as unknown as { lastKey: number }).lastKey = Date.now()), true);
+      });
+      await editor.keyboard.type(mark, { delay: 100 }); // about as fast as a person types
+      await frame.waitForFunction(() => (window as unknown as { shownAt?: number }).shownAt, { timeout: 5_000 });
+      const shown = await frame.evaluate(() => (window as unknown as { shownAt: number }).shownAt);
+      const lastKey = await editor.evaluate(() => (window as unknown as { lastKey: number }).lastKey);
+      expect(shown - lastKey, "ms from the last key to the preview").toBeLessThan(500);
+      expect(autosaves.filter((t) => t > lastKey && t < shown), "autosaves finished between the last key and the preview").toEqual([]);
+
+      // A different picture for the portrait arrives in the preview without a save.
+      const srcs = () => frame.$$eval("img", (imgs) => imgs.map((i) => i.currentSrc || i.src).join(" "));
+      const before = await srcs();
+      const field = "#field-hero__portrait";
+      await editor.waitForSelector(field);
+      await editor.$eval(field, (el) => (el.querySelector(".upload-relationship-details__remove") as HTMLElement).click());
+      await editor.waitForFunction(
+        (sel) => [...document.querySelectorAll(`${sel} button`)].some((b) => /choose from existing/i.test(b.textContent ?? "")),
+        {},
+        field,
+      );
+      await editor.$eval(field, (el) =>
+        ([...el.querySelectorAll("button")].find((b) => /choose from existing/i.test(b.textContent ?? "")) as HTMLElement).click(),
+      );
+      await editor.waitForSelector("[class*=drawer] tr[data-id]");
+      const picked = await editor.$$eval(
+        "[class*=drawer] tr[data-id]",
+        (rows, id) => {
+          const row = rows.find((r) => r.getAttribute("data-id") !== String(id))!;
+          (row.querySelector("td a") as HTMLElement).click();
+          return row.getAttribute("data-id");
+        },
+        originalAbout.hero.portrait as number,
+      );
+      expect(picked).toBeTruthy();
+      await frame.waitForFunction((b) => [...document.images].map((i) => i.currentSrc || i.src).join(" ") !== b, { timeout: 5_000 }, before);
     },
     UI_FLOW,
   );

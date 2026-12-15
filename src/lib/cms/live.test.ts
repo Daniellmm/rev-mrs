@@ -1,24 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { about, img } from "./__fixtures__/docs";
 import { toAbout } from "./map";
-import { mapOrKeep, readLiveMessage, recordPopulated, resolveLive, type Populated } from "./live";
-
-/** The page's document as the dashboard sends it: every populated object below the root becomes its id. */
-function formShaped(doc: unknown, root = true): unknown {
-  if (Array.isArray(doc)) return doc.map((v) => formShaped(v, false));
-  if (doc && typeof doc === "object") {
-    const o = doc as Record<string, unknown>;
-    if (!root && "id" in o && (typeof o.id === "number" || typeof o.id === "string")) return o.id;
-    return Object.fromEntries(Object.entries(o).map(([k, v]) => [k, formShaped(v, false)]));
-  }
-  return doc;
-}
-
-function recorded(doc: unknown): Populated {
-  const p: Populated = new Map();
-  recordPopulated(doc, p);
-  return p;
-}
+import { formShaped, recorded } from "./__fixtures__/form";
+import { mapOrKeep, readLiveMessage, resolveLive } from "./live";
 
 const twoPictures = { ...about, hero: { ...about.hero, collage: [img(6, "c1.jpg"), img(7, "c2.jpg")] } };
 
