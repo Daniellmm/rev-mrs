@@ -22,6 +22,7 @@ This change puts the real page beside the form and keeps it up to date as they t
 
 - **Payload's own Live Preview, refreshed after each save** ("server-side live preview"). The page beside the form is the real page, built by the same server code visitors get, reading the latest draft through Draft Mode. What the assistant sees is exactly what will go live.
   - **Rejected: instant, letter-by-letter preview** (Payload's `useLivePreview`). Every page section would have to become browser code that receives raw dashboard data, so the content logic in `src/lib/cms/map.ts` would exist twice, and visitors would download more JavaScript.
+    *Replaced for the 8 pages by `2026-12-15-instant-live-preview-design.md`: a small listener of our own, sharing `map.ts`, sent only in Draft Mode.*
 - **Autosave** (the user chose it over keeping the "Save draft" button). Changes save as a draft 0.3 s after the assistant pauses, and the preview refreshes after each one. "Save draft" disappears and "Publish changes" stays.
 - **Audio messages keep the "Save draft" button and don't autosave.** An audio message is an upload: it can't be saved until its file is attached, so autosaving a new one would fail. Its Live Preview pane still shows the Media page and refreshes when they press Save draft or Publish.
 - **Live Preview opens by default** for everyone, the first time they open a document. The switch to hide it is remembered for each person.
@@ -30,7 +31,7 @@ This change puts the real page beside the form and keeps it up to date as they t
 
 ### Out of scope
 
-- Instant, letter-by-letter preview (rejected above).
+- Instant, letter-by-letter preview (rejected above; since added for the 8 pages by `2026-12-15-instant-live-preview-design.md`).
 - Live Preview for Images and Users. Neither is a page, and neither has a Preview button today.
 - Other dashboard wording or layout changes, such as the date format.
 - The red "Issues" badge from Next's development overlay on `/admin`. It is a development-only prerender notice and needs its own fix.
