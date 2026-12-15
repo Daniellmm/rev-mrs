@@ -1,33 +1,36 @@
 import type { Metadata } from "next";
-import { Hero } from "@/components/sections/home/Hero";
-import { MeetPastor } from "@/components/sections/home/MeetPastor";
-import { Mission } from "@/components/sections/home/Mission";
-import { Social } from "@/components/sections/home/Social";
-import { Teachings } from "@/components/sections/home/Teachings";
-import { WordForToday } from "@/components/sections/home/WordForToday";
+import { HomeLive } from "@/components/live/HomeLive";
+import { HomeView } from "@/components/views/HomeView";
 import { getHomeContent, getSiteSettings, getSocialLinks, getTeachings, getWordForToday } from "@/lib/content";
+import { getLiveGlobal } from "@/lib/live-content";
 import { getNextEvent } from "@/lib/next-event";
 
 export const metadata: Metadata = { title: "Home" };
 
 export default async function HomePage() {
-  const [site, home, teachings, nextEvent, word, socialLinks] = await Promise.all([
+  const [site, home, teachings, nextEvent, word, socialLinks, homeDoc, wordDoc, siteDoc] = await Promise.all([
     getSiteSettings(),
     getHomeContent(),
     getTeachings(),
     getNextEvent(),
     getWordForToday(),
     getSocialLinks(),
+    getLiveGlobal("home"),
+    getLiveGlobal("word-for-today"),
+    getLiveGlobal("site-settings"),
   ]);
 
+  // In Draft Mode the page follows the dashboard's form; visitors get the same view, drawn here.
+  if (homeDoc && wordDoc && siteDoc) return <HomeLive homeDoc={homeDoc} wordDoc={wordDoc} siteDoc={siteDoc} nextEvent={nextEvent} />;
   return (
-    <>
-      <Hero hero={home.hero} fullName={site.fullName} nextEvent={nextEvent} timeZone={site.timeZone} />
-      <MeetPastor meet={home.meet} />
-      <Teachings teachings={home.teachings} items={teachings} />
-      <WordForToday word={word} />
-      <Mission mission={home.mission} newsletter={home.newsletter} />
-      <Social social={home.social} links={socialLinks} />
-    </>
+    <HomeView
+      home={home}
+      teachings={teachings}
+      word={word}
+      socialLinks={socialLinks}
+      fullName={site.fullName}
+      timeZone={site.timeZone}
+      nextEvent={nextEvent}
+    />
   );
 }

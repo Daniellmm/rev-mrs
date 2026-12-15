@@ -268,4 +268,14 @@ describe("map functions with the dashboard's form data", () => {
   it("toMediaPage accepts the dashboard's form data", () => {
     expect(toMediaPage(live(mediaPage))).toEqual(toMediaPage(mediaPage));
   });
+
+  it("toHome and toTeachings accept the dashboard's form data", () => {
+    const page = homeWith([book(solitude), series("Grace")]);
+    expect(toHome(live(page))).toEqual(toHome(page));
+    expect(toTeachings(live(page), true)).toEqual(toTeachings(page, true));
+  });
+
+  it("toWordForToday accepts the dashboard's form data", () => {
+    expect(toWordForToday(live(wordForToday))).toEqual(toWordForToday(wordForToday));
+  });
 });
