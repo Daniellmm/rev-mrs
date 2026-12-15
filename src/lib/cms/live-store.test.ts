@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { about, img } from "./__fixtures__/docs";
-import { createLiveStore } from "./live-store";
+import { createLiveStore, fetchFilledFromPayload } from "./live-store";
 
 const origin = "http://localhost:3000";
 type Event = { origin: string; data: unknown };
@@ -13,8 +13,8 @@ function setup(fetchFilled = vi.fn(async (): Promise<unknown> => ({}))) {
     return stop;
   });
   const store = createLiveStore({ origin, listen, fetchFilled, delayMs: 150 });
-  const post = (data: Record<string, unknown>) =>
-    send?.({ origin, data: { type: "payload-live-preview", globalSlug: "about", data } });
+  const post = (data: Record<string, unknown>, extra: Record<string, unknown> = {}) =>
+    send?.({ origin, data: { type: "payload-live-preview", globalSlug: "about", data, ...extra } });
   return { store, listen, stop, fetchFilled, post };
 }
 
@@ -102,4 +102,57 @@ describe("createLiveStore", () => {
     b();
     expect(stop).toHaveBeenCalledTimes(1);
   });
+
+  it("redraws with pictures from a newer initial doc", async () => {
+    const picked = img(42, "new.jpg");
+    const { store, post } = setup(vi.fn(async () => Promise.reject(new Error("offline"))));
+    store.register("about", about);
+    const cb = vi.fn();
+    store.subscribe(cb);
+    post(form({ hero: { ...about.hero, portrait: 42, collage: [6] }, quote: "Typed" }));
+    store.register("about", { ...about, hero: { ...about.hero, portrait: picked } });
+    await Promise.resolve();
+    expect((store.get("about") as typeof about).hero.portrait).toEqual(picked);
+    expect((store.get("about") as typeof about).quote).toBe("Typed");
+    expect(cb).toHaveBeenCalledTimes(2);
+  });
+
+  it("does not redraw again when wrappers register their own copies in turn", async () => {
+    const { store, post } = setup();
+    const copyA = { ...about };
+    const copyB = { ...about };
+    store.register("about", copyA);
+    store.register("about", copyB);
+    const cb = vi.fn();
+    store.subscribe(cb);
+    post(form());
+    store.register("about", copyA);
+    store.register("about", copyB);
+    await Promise.resolve();
+    expect(cb).toHaveBeenCalledTimes(1);
+  });
+
+  it("asks for a fill-in when a picture was changed in its drawer", async () => {
+    const { store, post, fetchFilled } = setup();
+    store.register("about", about);
+    store.subscribe(() => {});
+    post(form(), { externallyUpdatedRelationship: { id: 8 } });
+    await vi.advanceTimersByTimeAsync(150);
+    expect(fetchFilled).toHaveBeenCalledTimes(1);
+  });
 });
+
+describe("fetchFilledFromPayload", () => {
+  it("asks for the drafts of what it fills in", async () => {
+    const fetch = vi.fn(async () => new Response("{}"));
+    vi.stubGlobal("fetch", fetch);
+    await fetchFilledFromPayload("about", { quote: "x" });
+    vi.unstubAllGlobals();
+    expect(JSON.parse((fetch.mock.calls[0] as unknown as [string, RequestInit])[1].body as string)).toEqual({
+      data: { quote: "x" },
+      depth: 2,
+      draft: true,
+    });
+  });
+});
+

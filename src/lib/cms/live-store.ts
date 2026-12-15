@@ -22,6 +22,8 @@ export interface LiveStore {
 
 type Entry = {
   populated: Populated;
+  /** Every initial doc registered so far: each wrapper on the page holds its own copy. */
+  seen: WeakSet<object>;
   initial?: unknown;
   live?: unknown;
   data?: Record<string, unknown>;
@@ -34,7 +36,7 @@ export async function fetchFilledFromPayload(slug: LiveSlug, data: Record<string
     method: "POST",
     credentials: "include",
     headers: { "Content-Type": "application/json", "X-Payload-HTTP-Method-Override": "GET" },
-    body: JSON.stringify({ data, depth: 2 }),
+    body: JSON.stringify({ data, depth: 2, draft: true }),
   });
   if (!res.ok) throw new Error(`Fill-in for ${slug} failed: ${res.status}`);
   return res.json();
@@ -48,7 +50,7 @@ export function createLiveStore(deps: LiveStoreDeps): LiveStore {
 
   const entry = (slug: LiveSlug) => {
     let e = entries.get(slug);
-    if (!e) entries.set(slug, (e = { populated: new Map() }));
+    if (!e) entries.set(slug, (e = { populated: new Map(), seen: new WeakSet() }));
     return e;
   };
   const notify = () => subscribers.forEach((cb) => cb());
@@ -84,16 +86,23 @@ export function createLiveStore(deps: LiveStoreDeps): LiveStore {
     const msg = readLiveMessage(event, deps.origin);
     if (!msg) return;
     entry(msg.slug).data = msg.data;
-    if (resolve(msg.slug).length > 0) requestFill(msg.slug);
+    if (resolve(msg.slug).length > 0 || msg.externallyUpdated) requestFill(msg.slug);
     notify();
   };
 
   return {
     register(slug, initialDoc) {
       const e = entry(slug);
-      if (e.initial === initialDoc) return;
+      if (e.initial === initialDoc || (typeof initialDoc === "object" && initialDoc !== null && e.seen.has(initialDoc))) return;
+      if (typeof initialDoc === "object" && initialDoc !== null) e.seen.add(initialDoc);
       recordPopulated(initialDoc, e.populated);
       e.initial = initialDoc;
+      // A newer server copy (the autosave refresh) may hold pictures the form's ids were waiting for.
+      // Registering happens while React renders, so subscribers hear of it just after.
+      if (e.data) {
+        resolve(slug);
+        queueMicrotask(notify);
+      }
     },
     get: (slug) => entries.get(slug)?.live,
     subscribe(cb) {

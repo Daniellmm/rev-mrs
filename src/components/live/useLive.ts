@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { mapOrKeep, type LiveSlug } from "@/lib/cms/live";
+import { remap, type LiveSlug } from "@/lib/cms/live";
 import { createLiveStore, fetchFilledFromPayload, type LiveStore } from "@/lib/cms/live-store";
 
 let store: LiveStore | null = null;
@@ -44,18 +44,16 @@ export function useLiveGlobal<T>(slug: LiveSlug, initial: T): T {
  * the pages' pictures, in case a new one is what was missing.
  */
 export function useLiveContent<T>(slugs: LiveSlug[], inputs: unknown[], map: () => T): T {
-  const [state, setState] = useState(() => ({ inputs, ...mapOrKeep(map, undefined) }));
-  let { value, failed } = state;
-  if (inputs.length !== state.inputs.length || inputs.some((v, i) => v !== state.inputs[i])) {
-    // New documents: map them now, keeping the last good content if they cannot be drawn.
-    ({ value, failed } = mapOrKeep(map, state.value));
-    setState({ inputs, value, failed });
-  }
+  const [state, setState] = useState(() => remap(undefined, inputs, map));
+  const next = remap(state, inputs, map);
+  if (next !== state) setState(next);
   const key = slugs.join(",");
 
+  // Once per failed mapping: `failures` counts them.
+  const { failed, failures } = next;
   useEffect(() => {
     if (failed) for (const slug of key.split(",")) liveStore().requestFill(slug as LiveSlug);
-  }, [failed, key]);
+  }, [failed, failures, key]);
 
-  return value;
+  return next.value;
 }

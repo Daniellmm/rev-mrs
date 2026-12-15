@@ -16,7 +16,8 @@ export const LIVE_SLUGS = [
 ] as const;
 
 export type LiveSlug = (typeof LIVE_SLUGS)[number];
-export type LiveMessage = { slug: LiveSlug; data: Record<string, unknown> };
+/** `externallyUpdated`: a picture or item was changed in its own drawer, so its known copy is stale. */
+export type LiveMessage = { slug: LiveSlug; data: Record<string, unknown>; externallyUpdated?: true };
 
 /** Populated objects seen so far, keyed by `"<path without indexes>|<id>"` (or `|<relationTo>:<id>`). */
 export type Populated = Map<string, Record<string, unknown>>;
@@ -36,7 +37,9 @@ export function readLiveMessage(event: { origin: string; data: unknown }, origin
   if (d.collectionSlug) return null;
   if (typeof d.globalSlug !== "string" || !(LIVE_SLUGS as readonly string[]).includes(d.globalSlug)) return null;
   if (!isObj(d.data)) return null;
-  return { slug: d.globalSlug as LiveSlug, data: d.data };
+  const msg: LiveMessage = { slug: d.globalSlug as LiveSlug, data: d.data };
+  if (d.externallyUpdatedRelationship) msg.externallyUpdated = true;
+  return msg;
 }
 
 /** Remembers every populated object in `doc` (below the root) under its path and id. */
@@ -131,4 +134,17 @@ export function mapOrKeep<T>(map: () => T, previous: T | undefined): { value: T;
     if (previous === undefined) throw error;
     return { value: previous, failed: true };
   }
+}
+
+export type Remapped<T> = { inputs: unknown[]; value: T; failed: boolean; failures: number };
+
+/**
+ * Maps new documents (`inputs`, compared by identity) with `mapOrKeep`. Every
+ * failed mapping adds to `failures`, so each one can ask for a fill-in.
+ * The same documents give back the same state.
+ */
+export function remap<T>(state: Remapped<T> | undefined, inputs: unknown[], map: () => T): Remapped<T> {
+  if (state && inputs.length === state.inputs.length && inputs.every((v, i) => v === state.inputs[i])) return state;
+  const { value, failed } = mapOrKeep(map, state?.value);
+  return { inputs, value, failed, failures: (state?.failures ?? 0) + (failed ? 1 : 0) };
 }

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { about, img } from "./__fixtures__/docs";
 import { toAbout } from "./map";
 import { formShaped, recorded } from "./__fixtures__/form";
-import { mapOrKeep, readLiveMessage, resolveLive } from "./live";
+import { mapOrKeep, readLiveMessage, remap, resolveLive } from "./live";
 
 const twoPictures = { ...about, hero: { ...about.hero, collage: [img(6, "c1.jpg"), img(7, "c2.jpg")] } };
 
@@ -75,3 +75,24 @@ describe("mapOrKeep", () => {
     expect(() => mapOrKeep(() => toAbout(halfDone, [], true), undefined)).toThrow();
   });
 });
+
+describe("remap", () => {
+  const boom = (): number => {
+    throw new Error("cannot draw");
+  };
+
+  it("counts every failed mapping of new documents, so each one can ask for a fill-in", () => {
+    let state = remap(undefined, [1], () => 10);
+    expect(state).toMatchObject({ value: 10, failures: 0 });
+    state = remap(state, [2], boom);
+    expect(state).toMatchObject({ value: 10, failed: true, failures: 1 });
+    state = remap(state, [3], boom);
+    expect(state).toMatchObject({ value: 10, failed: true, failures: 2 });
+  });
+
+  it("keeps the same state for the same documents", () => {
+    const state = remap(undefined, [1], () => 10);
+    expect(remap(state, [1], boom)).toBe(state);
+  });
+});
+
