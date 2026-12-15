@@ -73,3 +73,8 @@ export function buyLink(
       return { href: emailHref(contact.email, order.subject, order.message), newTab: false, placeholder: false };
   }
 }
+
+/** The item the Shop page features: the one chosen in the dashboard, else the newest book. */
+export function pickFeatured(items: ShopItem[], slug: string): ShopItem | undefined {
+  return items.find((i) => i.slug === slug) ?? booksNewestFirst(items)[0];
+}

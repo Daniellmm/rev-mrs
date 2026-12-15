@@ -8,6 +8,7 @@ import {
   itemLabel,
   itemsOfKind,
   orderMessage,
+  pickFeatured,
   relatedItems,
   sectionOrder,
   titleCount,
@@ -79,6 +80,9 @@ describe("titleCount", () => {
 });
 
 describe("ordering", () => {
+  it("features the chosen item", () => expect(pickFeatured(items, "c2")?.slug).toBe("c2"));
+  it("features the newest book when the chosen item is missing", () =>
+    expect(pickFeatured(items, "")?.year).toBe(2024));
   it("sorts books newest first", () => expect(booksNewestFirst(items).map((i) => i.year)).toEqual([2024, 2018, 2010]));
   it("keeps content order within a kind", () =>
     expect(itemsOfKind(items, "course").map((i) => i.slug)).toEqual(["c1", "c2"]));

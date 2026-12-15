@@ -259,4 +259,13 @@ describe("map functions with the dashboard's form data", () => {
   it("toPageIntro accepts the dashboard's form data", () => {
     expect(toPageIntro(live(eventsPage))).toEqual(toPageIntro(eventsPage));
   });
+
+  it("toShopContent accepts the dashboard's form data", () => {
+    const page = shopPageWith(solitude);
+    expect(toShopContent(live(page), true)).toEqual(toShopContent(page, true));
+  });
+
+  it("toMediaPage accepts the dashboard's form data", () => {
+    expect(toMediaPage(live(mediaPage))).toEqual(toMediaPage(mediaPage));
+  });
 });
