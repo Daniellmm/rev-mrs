@@ -1,3 +1,73 @@
+// The site's look (src/app/(site)/globals.css): ink and paper, Inter for text, Anton for titles,
+// and the navbar's red (--color-accent, #e41620) as the highlight in place of Payload's blue.
+// Payload reads its highlight from the "success" scale; 500 is the site red, lighter above it,
+// darker below. Unlayered, so these beat Payload's own (layered) values in both themes.
+:root {
+  --site-ink: #0a0a0a;
+  --site-paper: #fafafa;
+  --site-accent: #e41620;
+
+  --color-base-0: var(--site-paper);
+  --color-base-900: var(--site-ink);
+
+  --color-success-50: rgb(254, 242, 242);
+  --color-success-100: rgb(253, 228, 229);
+  --color-success-150: rgb(252, 206, 208);
+  --color-success-200: rgb(250, 180, 183);
+  --color-success-250: rgb(247, 152, 156);
+  --color-success-300: rgb(244, 122, 127);
+  --color-success-350: rgb(240, 92, 98);
+  --color-success-400: rgb(236, 64, 71);
+  --color-success-450: rgb(232, 42, 50);
+  --color-success-500: rgb(228, 22, 32);
+  --color-success-550: rgb(207, 19, 28);
+  --color-success-600: rgb(186, 17, 25);
+  --color-success-650: rgb(165, 15, 22);
+  --color-success-700: rgb(145, 14, 20);
+  --color-success-750: rgb(124, 13, 18);
+  --color-success-800: rgb(104, 13, 17);
+  --color-success-850: rgb(84, 12, 15);
+  --color-success-900: rgb(64, 11, 13);
+  --color-success-950: rgb(42, 10, 11);
+
+  --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+}
+
+// Page titles in the site's display face.
+h1 {
+  font-family: var(--font-anton), "Impact", sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+// The main action (Publish, Save, Create) is red, like the navbar's current page.
+.btn--style-primary:not(.btn--disabled) {
+  --color: var(--site-paper);
+  --bg-color: var(--site-accent);
+  --hover-bg: var(--color-success-600);
+}
+
+// Sidebar: the current section is a red pill, as on the site's navbar. Every link gets the
+// pill's padding (pulled back by the margin) so the words stay lined up.
+.nav__link {
+  margin-inline-start: -12px;
+  padding-inline: 12px;
+  border-radius: 999px;
+}
+
+.nav__link.active,
+.nav__link:has(.nav__link-indicator) {
+  padding-inline-start: 12px;
+  background: var(--site-accent);
+  color: var(--site-paper);
+  text-decoration: none;
+}
+
+.nav__link-indicator {
+  display: none;
+}
+
 // The corner logo is the REV. Stella wordmark (spec §5), wider than Payload's 18px
 // icon slot: let the slot take the wordmark's width.
 .step-nav__home {
