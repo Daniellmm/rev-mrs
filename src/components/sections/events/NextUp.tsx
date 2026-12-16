@@ -1,4 +1,4 @@
-import { EventLink, EventTitle } from "@/components/events/EventLink";
+import { EventLink } from "@/components/events/EventLink";
 import { EventMeta } from "@/components/events/EventMeta";
 import { Reveal } from "@/components/motion/Reveal";
 import { SplitReveal } from "@/components/motion/SplitReveal";
@@ -19,7 +19,7 @@ export function NextUp({ event, labels, timeZone }: { event: EventItem; labels: 
           <SectionLabel>{labels.nextUp}</SectionLabel>
           <SplitReveal by="lines" trigger="scroll" className="mt-5">
             <h2 className="font-display text-display-md uppercase text-balance break-words">
-              <EventTitle event={event} />
+              {event.title}
             </h2>
           </SplitReveal>
           <Reveal delay={0.2}>
