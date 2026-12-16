@@ -6,7 +6,7 @@ vi.mock("./cms/client", () => ({ getCms: async () => ({}) }));
 vi.mock("./cms/queries", () => ({ queryEventDates: async () => [] }));
 
 import { cacheTag } from "next/cache";
-import { getNextEvent } from "./next-event";
+import { getNextEvent } from "./upcoming-events";
 
 describe("getNextEvent", () => {
   it("refreshes when a programme changes, since the card links to the programme's page", async () => {

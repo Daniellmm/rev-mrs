@@ -3,7 +3,7 @@ import { HomeLive } from "@/components/live/HomeLive";
 import { HomeView } from "@/components/views/HomeView";
 import { getHomeContent, getSiteSettings, getSocialLinks, getTeachings, getWordForToday } from "@/lib/content";
 import { getLiveGlobal } from "@/lib/live-content";
-import { getNextEvent } from "@/lib/next-event";
+import { getNextEvent } from "@/lib/upcoming-events";
 
 export const metadata: Metadata = { title: "Home" };
 

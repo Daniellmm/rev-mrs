@@ -3,7 +3,7 @@ import { NavbarView } from "@/components/views/NavbarView";
 import { getEventProgrammes, getEventsContent, getSiteSettings } from "@/lib/content";
 import { eventsMenuData } from "@/lib/events";
 import { getLiveGlobal } from "@/lib/live-content";
-import { getNextEvent } from "@/lib/next-event";
+import { getNextEvent } from "@/lib/upcoming-events";
 
 /** Fetches what the navbar shows; in Draft Mode it follows Site settings in the dashboard as they are typed. */
 export async function Navbar() {

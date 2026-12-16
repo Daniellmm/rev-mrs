@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest";
 import type { EventItem } from "@/content/types";
-import { eventHref, formatEventDate, programmeHref, selectNextEvent } from "./events";
+import { eventHref, formatEventDate, formatEventRange, groupByMonth, programmeEvents, programmeHref, selectNextEvent, upcomingEvents } from "./events";
 
-const ev = (id: string, startsAt: string): EventItem => ({
+const ev = (id: string, startsAt: string, endsAt?: string): EventItem => ({
   id,
+  ...(endsAt ? { endsAt } : {}),
   title: `Event ${id}`,
   startsAt,
   location: "Lagos",
@@ -65,5 +66,61 @@ describe("event links", () => {
 
   it("an event without a programme links to the Events page", () => {
     expect(eventHref(ev("a", "2027-03-13T10:00:00Z"))).toBe("/events");
+  });
+});
+
+describe("upcomingEvents", () => {
+  const now = new Date("2027-01-01T00:00:00Z");
+  const ids = (events: EventItem[]) => events.map((e) => e.id);
+
+  it("sorts by start", () =>
+    expect(ids(upcomingEvents([ev("b", "2027-05-01T10:00:00Z"), ev("a", "2027-03-13T10:00:00Z")], now))).toEqual(["a", "b"]));
+  it("drops an event that has started and has no end", () =>
+    expect(ids(upcomingEvents([ev("past", "2026-12-31T08:00:00Z"), ev("next", "2027-03-13T10:00:00Z")], now))).toEqual(["next"]));
+  it("keeps a gathering over several days until it ends", () =>
+    expect(ids(upcomingEvents([ev("retreat", "2026-12-31T08:00:00Z", "2027-01-02T16:00:00Z")], now))).toEqual(["retreat"]));
+  it("drops a gathering that has ended", () =>
+    expect(upcomingEvents([ev("over", "2026-12-28T08:00:00Z", "2026-12-30T16:00:00Z")], now)).toEqual([]));
+  it("skips an invalid start", () =>
+    expect(ids(upcomingEvents([ev("bad", "not-a-date"), ev("good", "2027-02-01T10:00:00Z")], now))).toEqual(["good"]));
+  it("makes a gathering under way the next event", () =>
+    expect(selectNextEvent([ev("later", "2027-03-13T10:00:00Z"), ev("retreat", "2026-12-31T08:00:00Z", "2027-01-02T16:00:00Z")], now)?.id).toBe(
+      "retreat",
+    ));
+});
+
+describe("groupByMonth", () => {
+  const tz = "Africa/Lagos";
+  it("groups events by month, in order", () => {
+    const groups = groupByMonth([ev("a", "2027-03-13T09:00:00Z"), ev("b", "2027-03-27T09:00:00Z"), ev("c", "2027-06-19T08:00:00Z")], tz);
+    expect(groups.map((g) => g.key)).toEqual(["2027-03", "2027-06"]);
+    expect(groups.map((g) => g.label)).toEqual(["March 2027", "June 2027"]);
+    expect(groups.map((g) => g.events.map((e) => e.id))).toEqual([["a", "b"], ["c"]]);
+  });
+  it("takes the month in the site's time zone", () => expect(groupByMonth([ev("late", "2027-05-31T23:30:00Z")], tz)[0].key).toBe("2027-06"));
+});
+
+describe("formatEventRange", () => {
+  const tz = "Africa/Lagos";
+  it("gives the start time for an event with no end", () => expect(formatEventRange("2027-03-13T09:00:00Z", undefined, tz)).toBe("Sat 13 Mar 2027 · 10:00"));
+  it("gives the start time for an event ending the same day", () =>
+    expect(formatEventRange("2027-03-13T09:00:00Z", "2027-03-13T15:00:00Z", tz)).toBe("Sat 13 Mar 2027 · 10:00"));
+  it("shares the month and year within one month", () =>
+    expect(formatEventRange("2027-06-19T08:00:00Z", "2027-06-21T15:00:00Z", tz)).toBe("Sat 19 – Mon 21 Jun 2027"));
+  it("names both months across a month", () =>
+    expect(formatEventRange("2027-06-30T08:00:00Z", "2027-07-02T15:00:00Z", tz)).toBe("Wed 30 Jun – Fri 2 Jul 2027"));
+  it("gives both dates in full across a year", () =>
+    expect(formatEventRange("2027-12-31T08:00:00Z", "2028-01-02T15:00:00Z", tz)).toBe("Fri 31 Dec 2027 – Sun 2 Jan 2028"));
+});
+
+describe("programmeEvents", () => {
+  it("keeps only the programme's dates, in order", () => {
+    const events = [
+      { ...ev("a", "2027-03-13T09:00:00Z"), programme: "bbr" },
+      ev("b", "2027-04-13T09:00:00Z"),
+      { ...ev("c", "2027-05-13T09:00:00Z"), programme: "bbr" },
+      { ...ev("d", "2027-06-13T09:00:00Z"), programme: "other" },
+    ];
+    expect(programmeEvents(events, "bbr").map((e) => e.id)).toEqual(["a", "c"]);
   });
 });
