@@ -66,9 +66,17 @@ it("reads back exactly what was seeded", async () => {
 
 it("keeps event times and audio details", async () => {
   const dates = await queryEventDates(payload, false);
-  expect(dates.map((d) => [d.title, Date.parse(d.startsAt), d.location, d.programme])).toEqual(
-    events.map((e) => [e.title, Date.parse(e.startsAt), e.location, e.programme]),
-  );
+  const row = (e: (typeof events)[number]) => [
+    e.title,
+    Date.parse(e.startsAt),
+    e.endsAt && Date.parse(e.endsAt),
+    e.location,
+    e.venue,
+    e.description,
+    e.registration,
+    e.programme,
+  ];
+  expect(dates.map(row)).toEqual(events.map(row));
   // The id is the database's, and the file is served from a new URL under its own name.
   const comparable = ({ recordedAt, src, ...rest }: AudioMessage) => ({ ...rest, id: undefined, at: Date.parse(recordedAt), file: basename(src) });
   expect((await queryAudioMessages(payload, false)).map(comparable)).toEqual(audioMessages.map(comparable));

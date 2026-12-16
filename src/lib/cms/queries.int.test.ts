@@ -3,7 +3,7 @@ import type { Payload } from "payload";
 import { afterAll, beforeAll, expect, it } from "vitest";
 import { SEED_ASSETS_DIR, seed } from "@/cms/seed/seed";
 import { getTestPayload } from "@/test/payload";
-import { queryAbout, queryAboutBooks, queryAudioMessages, queryEventDates, queryEventProgramme, queryEventProgrammes, queryShopItem, queryShopItems, queryTeachings, queryVideoOverrides } from "./queries";
+import { queryAbout, queryAboutBooks, queryAudioMessages, queryEventDates, queryEventProgramme, queryEventProgrammes, queryEventsContent, queryShopItem, queryShopItems, queryTeachings, queryVideoOverrides } from "./queries";
 
 const context = { disableRevalidate: true };
 const admin = { email: "admin@example.com", password: "integration-test-password" };
@@ -109,4 +109,17 @@ it("the About page's raw books are the ones it draws", async () => {
   const drawn = (await queryAbout(payload, true)).books.items.map((b) => b.id);
   expect(raw.map((b) => b.slug).sort()).toEqual([...drawn].sort());
   expect(raw.map((b) => b.slug)).toContain("hidden-book");
+});
+
+it("the Events page's words and a programme's questions come back", async () => {
+  expect((await queryEventsContent(payload, false)).labels.nextUp).toBe("Next up");
+  const [first] = await queryEventProgrammes(payload, false);
+  expect(first.faqs.length).toBeGreaterThan(0);
+});
+
+it("a programme and a date saved without the new details still map, with nothing extra", async () => {
+  expect(await queryEventProgramme(payload, true, "hidden-programme")).toMatchObject({ about: [], faqs: [], gallery: [] });
+  const hidden = (await queryEventDates(payload, true)).find((e) => e.title === "Hidden date");
+  expect(hidden?.registration).toBe("none");
+  expect(hidden).not.toHaveProperty("venue");
 });
