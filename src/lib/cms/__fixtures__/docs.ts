@@ -161,49 +161,27 @@ export const eventsPage: P.EventsPage = {
   intro: "Conferences and retreats.",
   images: [img(10, "events-hero.jpg")],
   comingSoon: "The calendar is coming soon.",
-  programmeComingSoon: "Dates are coming soon.",
   labels: {
     nextUp: "Next up",
     upcoming: "Upcoming",
-    gatherings: "Our gatherings",
-    about: "About",
-    programmeDates: "Dates",
-    faqs: "Good to know",
-    gallery: "Gallery",
     register: "Register",
     visitWebsite: "Visit website",
-    registrationSoon: "Registration opens soon",
-    viewProgramme: "About this gathering",
   },
   _status: "published",
 };
 
-export const programme: P.EventProgramme = {
-  id: 1,
-  slug: "back-to-bethel-retreat",
-  heading: "Back to *Bethel* Retreat",
-  title: "Back to Bethel Retreat",
-  short: "BBR",
-  blurb: "A retreat.",
-  image: img(10, "events-hero.jpg"),
+export const eventDoc: P.EventDate = {
+  id: 12,
+  title: "Arise & Shine Conference",
+  startsAt: "2027-03-13T09:00:00.000Z",
+  startsAt_tz: "Africa/Lagos",
+  location: "Lagos, Nigeria",
+  description: "A day of teaching.",
+  image: img(11, "event-01.jpg"),
+  linkKind: "register",
   _status: "published",
   ...stamp,
 };
-
-export function eventWith(linked: P.EventProgramme | null): P.EventDate {
-  return {
-    id: 12,
-    title: "Back to Bethel Retreat",
-    startsAt: "2027-03-13T09:00:00.000Z",
-    startsAt_tz: "Africa/Lagos",
-    location: "Lagos, Nigeria",
-    image: img(11, "event-01.jpg"),
-    programme: linked,
-    registration: "none",
-    _status: "published",
-    ...stamp,
-  };
-}
 
 export const shopPage: P.ShopPage = {
   id: 1,

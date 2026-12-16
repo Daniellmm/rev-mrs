@@ -5,14 +5,14 @@ import { endsAfterStart, optionalHttpsUrl } from "@/cms/validation";
 import { adminPreview } from "@/lib/cms/preview";
 import { autosaveDrafts } from "@/cms/versions";
 
-/** Dated gatherings. The next one is shown in the Home hero and the Events menu. */
+/** The events on the Events page, each linking to its own site. The next one is shown in the Home hero and the Events menu. */
 export const EventDates: CollectionConfig = {
   slug: "event-dates",
   labels: { singular: "Event", plural: "Events" },
-  admin: { preview: adminPreview("event-dates"), group: "Events", useAsTitle: "title", defaultColumns: ["title", "startsAt", "location", "registration", "_status"] },
+  admin: { preview: adminPreview("event-dates"), group: "Events", useAsTitle: "title", defaultColumns: ["title", "startsAt", "location", "_status"] },
   versions: { drafts: autosaveDrafts, maxPerDoc: 20 },
   fields: [
-    { name: "title", type: "text", required: true, admin: { description: "The name of the gathering." } },
+    { name: "title", type: "text", required: true, admin: { description: "The name of the event." } },
     {
       name: "startsAt",
       type: "date",
@@ -32,7 +32,12 @@ export const EventDates: CollectionConfig = {
     },
     { name: "location", type: "text", required: true, admin: { description: "The city and country, like Lagos, Nigeria." } },
     { name: "venue", type: "text", admin: { description: "Optional. The place, like Bethel Hall, 12 Allen Avenue, Ikeja." } },
-    { name: "description", type: "textarea", admin: { description: "Optional. One or two sentences about this date.", rows: 3 } },
+    {
+      name: "description",
+      type: "textarea",
+      required: true,
+      admin: { description: "One or two sentences about the event, shown in the list.", rows: 3 },
+    },
     {
       name: "link",
       type: "text",
@@ -51,25 +56,7 @@ export const EventDates: CollectionConfig = {
       ],
       admin: { description: "What the button says.", condition: (_, siblingData) => Boolean(siblingData?.link) },
     },
-    {
-      name: "registration",
-      type: "select",
-      required: true,
-      defaultValue: "none",
-      options: [
-        { label: "No registration", value: "none" },
-        { label: "Registration opens soon", value: "soon" },
-        { label: "Registration open", value: "open" },
-      ],
-      admin: { description: "Whether people can register for this date." },
-    },
     imageField("image", { label: "Image", description: "The photo on its card." }),
-    {
-      name: "programme",
-      type: "relationship",
-      relationTo: "event-programmes",
-      admin: { description: "Optional. If this is a date of a programme, its card links to that programme's page." },
-    },
   ],
   hooks: {
     ...revalidateCollection("event-dates"),

@@ -7,7 +7,6 @@ import {
   queryAudioMessages,
   queryContact,
   queryEventDates,
-  queryEventProgrammes,
   queryEventsContent,
   queryHome,
   queryMediaPage,
@@ -24,7 +23,7 @@ import { normalize } from "@/test/normalize";
 import { getTestPayload } from "@/test/payload";
 import { aboutContent } from "./data/about";
 import { contactContent } from "./data/contact";
-import { eventProgrammes, events, eventsContent, wordForToday } from "./data/events";
+import { events, eventsContent, wordForToday } from "./data/events";
 import { homeContent } from "./data/home";
 import { audioMessages, mediaPage, videoOverrides } from "./data/media";
 import { pageIntros } from "./data/pages";
@@ -57,7 +56,6 @@ it("reads back exactly what was seeded", async () => {
   expect(await queryContact(payload, false)).toEqual(contactContent);
   expect(await queryEventsContent(payload, false)).toEqual(eventsContent);
   expect(normalize(await queryPageIntro(payload, false, "events"))).toEqual(normalize(pageIntros.events));
-  expect(normalize(await queryEventProgrammes(payload, false))).toEqual(normalize(eventProgrammes));
   expect(normalize(await queryShopContent(payload, false))).toEqual(normalize(shopContent));
   expect(normalize(await queryShopItems(payload, false))).toEqual(normalize(shopItems));
   expect(await queryMediaPage(payload, false)).toEqual(mediaPage);
@@ -73,8 +71,7 @@ it("keeps event times and audio details", async () => {
     e.location,
     e.venue,
     e.description,
-    e.registration,
-    e.programme,
+    e.link,
   ];
   expect(dates.map(row)).toEqual(events.map(row));
   // The id is the database's, and the file is served from a new URL under its own name.

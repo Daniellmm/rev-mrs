@@ -3,7 +3,7 @@ import type { Payload } from "payload";
 import { afterAll, beforeAll, expect, it } from "vitest";
 import { SEED_ASSETS_DIR, seed } from "@/cms/seed/seed";
 import { getTestPayload } from "@/test/payload";
-import { queryAbout, queryAboutBooks, queryAudioMessages, queryEventDates, queryEventProgramme, queryEventProgrammes, queryEventsContent, queryShopItem, queryShopItems, queryTeachings, queryVideoOverrides } from "./queries";
+import { queryAbout, queryAboutBooks, queryAudioMessages, queryEventDates, queryEventsContent, queryShopItem, queryShopItems, queryTeachings, queryVideoOverrides } from "./queries";
 
 const context = { disableRevalidate: true };
 const admin = { email: "admin@example.com", password: "integration-test-password" };
@@ -33,11 +33,6 @@ beforeAll(async () => {
     },
   });
   await payload.create({
-    collection: "event-programmes",
-    ...draft,
-    data: { slug: "hidden-programme", heading: "Hidden *Programme*", blurb: "Not yet.", image },
-  });
-  await payload.create({
     collection: "event-dates",
     ...draft,
     data: { title: "Hidden date", startsAt: "2027-01-01T10:00:00.000Z", startsAt_tz: "Africa/Lagos", location: "Lagos, Nigeria", image },
@@ -58,7 +53,6 @@ afterAll(async () => {
 it("never-published documents stay hidden from visitors", async () => {
   expect((await queryShopItems(payload, false)).map((i) => i.slug)).not.toContain("hidden-book");
   expect(await queryShopItem(payload, false, "hidden-book")).toBeUndefined();
-  expect(await queryEventProgramme(payload, false, "hidden-programme")).toBeUndefined();
   expect((await queryEventDates(payload, false)).map((e) => e.title)).not.toContain("Hidden date");
   expect((await queryAudioMessages(payload, false)).map((a) => a.title)).not.toContain("Hidden message");
   expect(await queryVideoOverrides(payload, false)).not.toHaveProperty("mKO4UDsEkzI");
@@ -66,21 +60,17 @@ it("never-published documents stay hidden from visitors", async () => {
 
 it("Draft Mode shows them", async () => {
   expect(await queryShopItem(payload, true, "hidden-book")).toBeDefined();
-  expect(await queryEventProgramme(payload, true, "hidden-programme")).toBeDefined();
+  expect((await queryEventDates(payload, true)).map((e) => e.title)).toContain("Hidden date");
   expect(await queryVideoOverrides(payload, true)).toHaveProperty("mKO4UDsEkzI", { hidden: true });
 });
 
 it("an unfinished draft leaves Draft Mode working, without it", async () => {
   // "Save draft" skips required fields, so a half-filled new document is normal. The navbar reads
-  // programmes and event dates on every page, so one such draft must not break every preview.
+  // events on every page, so one such draft must not break every preview.
   const draft = { draft: true, context } as const;
-  await payload.create({ collection: "event-programmes", ...draft, data: { heading: "Half *done*" } as never });
   await payload.create({ collection: "event-dates", ...draft, data: { title: "Half done" } as never });
   await payload.create({ collection: "shop-items", ...draft, data: { kind: "course", heading: "Half *done*" } as never });
 
-  const programmes = await queryEventProgrammes(payload, true);
-  expect(programmes.map((p) => p.slug)).toContain("hidden-programme");
-  expect(programmes.map((p) => p.slug)).not.toContain("half-done");
   const dates = await queryEventDates(payload, true);
   expect(dates.map((e) => e.title)).toContain("Hidden date");
   expect(dates.map((e) => e.title)).not.toContain("Half done");
@@ -111,15 +101,18 @@ it("the About page's raw books are the ones it draws", async () => {
   expect(raw.map((b) => b.slug)).toContain("hidden-book");
 });
 
-it("the Events page's words and a programme's questions come back", async () => {
-  expect((await queryEventsContent(payload, false)).labels.nextUp).toBe("Next up");
-  const [first] = await queryEventProgrammes(payload, false);
-  expect(first.faqs.length).toBeGreaterThan(0);
+it("the Events page's words come back", async () => {
+  expect((await queryEventsContent(payload, false)).labels).toEqual({
+    nextUp: "Next up",
+    upcoming: "Upcoming",
+    register: "Register",
+    visitWebsite: "Visit website",
+  });
 });
 
-it("a programme and a date saved without the new details still map, with nothing extra", async () => {
-  expect(await queryEventProgramme(payload, true, "hidden-programme")).toMatchObject({ about: [], faqs: [], gallery: [] });
+it("an event saved without a link or a description still maps, with nothing extra", async () => {
   const hidden = (await queryEventDates(payload, true)).find((e) => e.title === "Hidden date");
-  expect(hidden?.registration).toBe("none");
+  expect(hidden?.description).toBe("");
+  expect(hidden).not.toHaveProperty("link");
   expect(hidden).not.toHaveProperty("venue");
 });

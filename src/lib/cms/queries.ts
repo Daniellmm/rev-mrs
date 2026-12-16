@@ -9,7 +9,6 @@ import type {
   AudioMessage,
   ContactContent,
   EventItem,
-  EventProgramme,
   EventsContent,
   HomeContent,
   MediaPageContent,
@@ -29,7 +28,6 @@ import {
   toAudioMessage,
   toContact,
   toEventItem,
-  toEventProgramme,
   toEventsContent,
   toHome,
   toMediaPage,
@@ -109,28 +107,10 @@ export async function queryPageIntro(payload: Payload, draft: boolean, page: Pla
   return toPageIntro(await global(payload, draft, PAGE_GLOBALS[page]));
 }
 
-/** In menu order: the order editors drag them into. */
-export async function queryEventProgrammes(payload: Payload, draft: boolean): Promise<EventProgramme[]> {
-  const { docs } = await payload.find({ collection: "event-programmes", draft, depth: 2, pagination: false, where: visible(draft), sort: "_order" });
-  return mapShowable(docs, toEventProgramme, draft);
-}
-
-/** `undefined` for an unknown slug. */
-export async function queryEventProgramme(payload: Payload, draft: boolean, slug: string): Promise<EventProgramme | undefined> {
-  const { docs } = await payload.find({
-    collection: "event-programmes",
-    draft,
-    depth: 2,
-    pagination: false,
-    where: visible(draft, { slug: { equals: slug } }),
-  });
-  return docs[0] && toEventProgramme(docs[0]);
-}
-
 /** Soonest first. */
 export async function queryEventDates(payload: Payload, draft: boolean): Promise<EventItem[]> {
   const { docs } = await payload.find({ collection: "event-dates", draft, depth: 2, pagination: false, where: visible(draft), sort: "startsAt" });
-  return mapShowable(docs, (doc) => toEventItem(doc, draft), draft);
+  return mapShowable(docs, toEventItem, draft);
 }
 
 export async function queryShopContent(payload: Payload, draft: boolean): Promise<ShopContent> {

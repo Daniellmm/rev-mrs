@@ -11,7 +11,7 @@ import { formatAccentHeading, joinLines, joinParagraphs } from "@/lib/cms/text";
 import type { SupportedTimezones, User } from "@/payload-types";
 import { aboutContent } from "./data/about";
 import { contactContent } from "./data/contact";
-import { eventProgrammes, events, eventsContent, wordForToday } from "./data/events";
+import { events, eventsContent, wordForToday } from "./data/events";
 import { homeContent } from "./data/home";
 import { audioMessages, mediaPage, videoOverrides } from "./data/media";
 import { pageIntros } from "./data/pages";
@@ -58,7 +58,7 @@ export function seedImages(): ImageAsset[] {
       } else Object.values(record).forEach(visit);
     }
   };
-  visit([shopItems, aboutContent, homeContent, teachings, eventProgrammes, events, wordForToday, pageIntros, videoOverrides]);
+  visit([shopItems, aboutContent, homeContent, teachings, events, wordForToday, pageIntros, videoOverrides]);
   return [...found.values()];
 }
 
@@ -71,8 +71,7 @@ export async function seed(payload: Payload, { reset, assetsDir, admin }: SeedOp
   const user = await payload.create({ collection: "users", data: { name: "Admin", role: "admin", ...admin }, context });
   const imageId = await uploadImages(payload, assetsDir);
   const itemId = await createShopItems(payload, imageId);
-  const programmeId = await createProgrammes(payload, imageId);
-  await createEventDates(payload, imageId, programmeId);
+  await createEventDates(payload, imageId);
   await createVideoEdits(payload, imageId);
   await createAudioMessages(payload, assetsDir);
   await writeGlobals(payload, user, imageId, itemId);
@@ -174,31 +173,7 @@ async function createShopItems(payload: Payload, imageId: Lookup<ImageAsset>): P
   return lookup(ids, (slug) => slug, "shop item");
 }
 
-/** In menu order, which becomes their drag order. */
-async function createProgrammes(payload: Payload, imageId: Lookup<ImageAsset>): Promise<Lookup<string>> {
-  const ids = new Map<string, number>();
-  for (const programme of eventProgrammes) {
-    const doc = await payload.create({
-      collection: "event-programmes",
-      data: {
-        slug: programme.slug,
-        heading: heading(programme.heading),
-        short: programme.short ?? null,
-        blurb: programme.blurb,
-        image: imageId(programme.image),
-        about: joinParagraphs(programme.about),
-        faqs: programme.faqs.map(({ question, answer }) => ({ question, answer })),
-        gallery: programme.gallery.map(imageId),
-        _status: published,
-      },
-      context,
-    });
-    ids.set(programme.slug, doc.id);
-  }
-  return lookup(ids, (slug) => slug, "programme");
-}
-
-async function createEventDates(payload: Payload, imageId: Lookup<ImageAsset>, programmeId: Lookup<string>): Promise<void> {
+async function createEventDates(payload: Payload, imageId: Lookup<ImageAsset>): Promise<void> {
   for (const event of events) {
     await payload.create({
       collection: "event-dates",
@@ -208,11 +183,11 @@ async function createEventDates(payload: Payload, imageId: Lookup<ImageAsset>, p
         startsAt_tz: timeZone,
         location: event.location,
         image: imageId(event.image),
-        programme: event.programme ? programmeId(event.programme) : null,
         ...(event.endsAt ? { endsAt: event.endsAt, endsAt_tz: timeZone } : {}),
         venue: event.venue ?? null,
-        description: event.description ?? null,
-        registration: event.registration,
+        description: event.description,
+        link: event.link?.href ?? null,
+        linkKind: event.link?.kind ?? "register",
         _status: published,
       },
       context,
@@ -404,7 +379,6 @@ async function writeGlobals(payload: Payload, user: User, imageId: Lookup<ImageA
       intro: intro.intro,
       images: images(intro.images),
       comingSoon: intro.comingSoon,
-      programmeComingSoon: eventsContent.programmePage.comingSoon,
       labels: eventsContent.labels,
       _status: published,
     },

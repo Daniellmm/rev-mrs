@@ -7,14 +7,13 @@ import { upcomingEvents } from "./events";
 
 /**
  * Every event date still to come, soonest first. Unlike the getters in content.ts it depends on
- * the clock, so it refreshes hourly as well as when an event date, its programme or an image
- * changes (cards link to a programme's page only while it is published). Reading the clock inside
- * "use cache" is what Cache Components require.
+ * the clock, so it refreshes hourly as well as when an event or an image changes. Reading the
+ * clock inside "use cache" is what Cache Components require.
  */
 export async function getUpcomingEvents(): Promise<EventItem[]> {
   "use cache";
   cacheLife("hours");
-  cacheTag("event-dates", "event-programmes", "images");
+  cacheTag("event-dates", "images");
   const dates = await queryEventDates(await getCms(), (await draftMode()).isEnabled);
   return upcomingEvents(dates, new Date());
 }

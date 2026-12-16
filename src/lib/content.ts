@@ -8,7 +8,6 @@ import type {
   AboutContent,
   AudioMessage,
   ContactContent,
-  EventProgramme,
   EventsContent,
   HomeContent,
   MediaPageContent,
@@ -27,8 +26,6 @@ import {
   queryAbout,
   queryAudioMessages,
   queryContact,
-  queryEventProgramme,
-  queryEventProgrammes,
   queryEventsContent,
   queryHome,
   queryMediaPage,
@@ -102,22 +99,6 @@ export async function getEventsContent(): Promise<EventsContent> {
   cacheLife("max");
   cacheTag("events-page", "images");
   return queryEventsContent(await getCms(), await isDraft());
-}
-
-/** In menu order. */
-export async function getEventProgrammes(): Promise<EventProgramme[]> {
-  "use cache";
-  cacheLife("max");
-  cacheTag("event-programmes", "images");
-  return queryEventProgrammes(await getCms(), await isDraft());
-}
-
-/** `undefined` for an unknown slug. */
-export async function getEventProgramme(slug: string): Promise<EventProgramme | undefined> {
-  "use cache";
-  cacheLife("max");
-  cacheTag("event-programmes", "images");
-  return queryEventProgramme(await getCms(), await isDraft(), slug);
 }
 
 export async function getMediaPageContent(): Promise<MediaPageContent> {

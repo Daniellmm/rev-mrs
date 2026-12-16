@@ -6,7 +6,6 @@ vi.mock("next/cache", () => ({ revalidateTag: vi.fn() }));
 import { revalidateTag } from "next/cache";
 import { AudioMessages } from "./collections/AudioMessages";
 import { EventDates } from "./collections/EventDates";
-import { EventProgrammes } from "./collections/EventProgrammes";
 import { Images } from "./collections/Images";
 import { ShopItems } from "./collections/ShopItems";
 import { Users } from "./collections/Users";
@@ -14,7 +13,7 @@ import { VideoEdits } from "./collections/VideoEdits";
 import { globals } from "./globals";
 import { livePreview } from "./live-preview";
 
-const contentCollections: CollectionConfig[] = [ShopItems, EventProgrammes, EventDates, VideoEdits, AudioMessages];
+const contentCollections: CollectionConfig[] = [ShopItems, EventDates, VideoEdits, AudioMessages];
 const collections: CollectionConfig[] = [...contentCollections, Images, Users];
 const everything: Array<CollectionConfig | GlobalConfig> = [...collections, ...globals];
 
@@ -107,7 +106,6 @@ describe("dashboard config", () => {
       "site-settings": "Site",
       "word-for-today": "Site",
       "shop-items": "Shop",
-      "event-programmes": "Events",
       "event-dates": "Events",
       images: "Media",
       "video-edits": "Media",
@@ -125,8 +123,7 @@ describe("dashboard config", () => {
       entity.admin?.preview?.(doc, {} as never) ?? null;
     expect(Object.fromEntries([...contentCollections, ...globals].map((entity) => [entity.slug, preview(entity, { slug: "x" })]))).toEqual({
       "shop-items": "/next/preview?path=%2Fshop%2Fx",
-      "event-programmes": "/next/preview?path=%2Fevents%2Fx",
-      "event-dates": "/next/preview?path=%2F",
+      "event-dates": "/next/preview?path=%2Fevents",
       "video-edits": "/next/preview?path=%2Fmedia",
       "audio-messages": "/next/preview?path=%2Fmedia",
       home: "/next/preview?path=%2F",

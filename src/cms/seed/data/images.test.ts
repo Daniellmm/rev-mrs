@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { aboutContent } from "./about";
-import { eventProgrammes, events, wordForToday } from "./events";
+import { events, wordForToday } from "./events";
 import { homeContent } from "./home";
 import { pageIntros } from "./pages";
 import { shopItems } from "./shop";
@@ -28,7 +28,6 @@ const images = collectImages([
   aboutContent,
   teachings,
   events,
-  eventProgrammes,
   wordForToday,
   pageIntros,
   shopItems,

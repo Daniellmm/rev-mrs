@@ -7,7 +7,7 @@ import { type PreviewSlug, previewPathFor, previewUrl } from "@/lib/cms/preview"
  * After each save the dashboard tells the page, which refreshes (`LivePreviewRefresh`).
  */
 export const livePreview: RootLivePreviewConfig = {
-  collections: ["shop-items", "event-programmes", "event-dates", "video-edits", "audio-messages"],
+  collections: ["shop-items", "event-dates", "video-edits", "audio-messages"],
   globals: ["home", "about", "contact", "events-page", "shop-page", "media-page", "site-settings", "word-for-today"],
   url: ({ data, collectionConfig, globalConfig }) => {
     const slug = (collectionConfig ?? globalConfig)?.slug as PreviewSlug;

@@ -5,7 +5,7 @@ import { formatAccentHeading, joinParagraphs, parseAccentHeading, slugify, split
 import { aboutContent } from "./about";
 import { collage } from "./collage";
 import { contactContent } from "./contact";
-import { eventProgrammes, events, eventsContent, wordForToday } from "./events";
+import { events, eventsContent, wordForToday } from "./events";
 import { homeContent } from "./home";
 import { audioMessages, mediaPage } from "./media";
 import { pageIntros } from "./pages";
@@ -21,7 +21,6 @@ const seedData = {
   aboutContent,
   collage,
   contactContent,
-  eventProgrammes,
   eventsContent,
   events,
   wordForToday,

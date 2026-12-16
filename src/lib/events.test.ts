@@ -8,8 +8,8 @@ const ev = (id: string, startsAt: string, endsAt?: string): EventItem => ({
   title: `Event ${id}`,
   startsAt,
   location: "Lagos",
+  description: "An event.",
   image: { src: "/images/placeholders/event-01.jpg", alt: "Event" },
-  registration: "none",
 });
 
 describe("selectNextEvent", () => {

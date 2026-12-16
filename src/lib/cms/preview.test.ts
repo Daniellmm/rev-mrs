@@ -17,14 +17,12 @@ describe("safeRedirectPath", () => {
 });
 
 describe("previewPathFor", () => {
-  it("opens an item or programme at its own page", () => {
+  it("opens a shop item at its own page", () => {
     expect(previewPathFor("shop-items", { slug: "solitude" })).toBe("/shop/solitude");
-    expect(previewPathFor("event-programmes", { slug: "a-night-of-worship" })).toBe("/events/a-night-of-worship");
   });
 
   it("opens an item without a slug yet at its list", () => {
     expect(previewPathFor("shop-items", { slug: null })).toBe("/shop");
-    expect(previewPathFor("event-programmes")).toBe("/events");
   });
 
   it("opens each page, and the page that shows each kind of document", () => {
@@ -32,7 +30,7 @@ describe("previewPathFor", () => {
     expect(previewPathFor("home")).toBe("/");
     expect(previewPathFor("site-settings")).toBe("/");
     expect(previewPathFor("word-for-today")).toBe("/");
-    expect(previewPathFor("event-dates")).toBe("/");
+    expect(previewPathFor("event-dates")).toBe("/events");
     expect(previewPathFor("about")).toBe("/about");
     expect(previewPathFor("contact")).toBe("/contact");
     expect(previewPathFor("shop-page")).toBe("/shop");

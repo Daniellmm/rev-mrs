@@ -5,7 +5,6 @@ import { buildConfig } from "payload";
 import sharp from "sharp";
 import { AudioMessages } from "./cms/collections/AudioMessages";
 import { EventDates } from "./cms/collections/EventDates";
-import { EventProgrammes } from "./cms/collections/EventProgrammes";
 import { Images } from "./cms/collections/Images";
 import { ShopItems } from "./cms/collections/ShopItems";
 import { Users } from "./cms/collections/Users";
@@ -38,6 +37,6 @@ export default buildConfig({
   },
   typescript: { outputFile: path.resolve(srcDir, "payload-types.ts") },
   // In sidebar order: Shop, Events, Media, Admin (spec §5).
-  collections: [ShopItems, EventProgrammes, EventDates, Images, VideoEdits, AudioMessages, Users],
+  collections: [ShopItems, EventDates, Images, VideoEdits, AudioMessages, Users],
   globals,
 });

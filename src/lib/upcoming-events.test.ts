@@ -9,9 +9,9 @@ import { cacheTag } from "next/cache";
 import { getNextEvent } from "./upcoming-events";
 
 describe("getNextEvent", () => {
-  it("refreshes when a programme changes, since the card links to the programme's page", async () => {
+  it("refreshes when an event or an image changes, and nothing else", async () => {
     await getNextEvent();
     const tags = vi.mocked(cacheTag).mock.calls.flat();
-    expect(tags).toEqual(expect.arrayContaining(["event-dates", "event-programmes", "images"]));
+    expect(tags).toEqual(["event-dates", "images"]);
   });
 });

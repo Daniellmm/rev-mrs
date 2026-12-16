@@ -21,7 +21,6 @@ export interface Config {
   blocks: {};
   collections: {
     'shop-items': ShopItem;
-    'event-programmes': EventProgramme;
     'event-dates': EventDate;
     images: Image;
     'video-edits': VideoEdit;
@@ -35,7 +34,6 @@ export interface Config {
   collectionsJoins: {};
   collectionsSelect: {
     'shop-items': ShopItemsSelect<false> | ShopItemsSelect<true>;
-    'event-programmes': EventProgrammesSelect<false> | EventProgrammesSelect<true>;
     'event-dates': EventDatesSelect<false> | EventDatesSelect<true>;
     images: ImagesSelect<false> | ImagesSelect<true>;
     'video-edits': VideoEditsSelect<false> | VideoEditsSelect<true>;
@@ -284,71 +282,12 @@ export interface Image {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "event-programmes".
- */
-export interface EventProgramme {
-  id: number;
-  _order?: string | null;
-  /**
-   * Part of the page's address. Changing it changes the address.
-   */
-  slug?: string | null;
-  /**
-   * The name as shown on its page. Put asterisks around the one accent word, like Back to *Bethel* Retreat.
-   */
-  heading: string;
-  /**
-   * Filled in from the heading when you save.
-   */
-  title?: string | null;
-  /**
-   * What people call it for short, like BBR. Optional.
-   */
-  short?: string | null;
-  /**
-   * One or two sentences for the menu and its page.
-   */
-  blurb: string;
-  /**
-   * The photo for the menu and the top of its page.
-   */
-  image: number | Image;
-  /**
-   * What it is, who it's for and what to expect. Leave a blank line between paragraphs.
-   */
-  about?: string | null;
-  /**
-   * Questions people ask, like Who should attend?, What should I bring? or Does it cost anything?
-   */
-  faqs?:
-    | {
-        /**
-         * Like Who should attend?
-         */
-        question: string;
-        /**
-         * A short, friendly answer.
-         */
-        answer: string;
-        id?: string | null;
-      }[]
-    | null;
-  /**
-   * Photos from past editions.
-   */
-  gallery?: (number | Image)[] | null;
-  updatedAt: string;
-  createdAt: string;
-  _status?: ('draft' | 'published') | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "event-dates".
  */
 export interface EventDate {
   id: number;
   /**
-   * The name of the gathering.
+   * The name of the event.
    */
   title: string;
   /**
@@ -370,9 +309,9 @@ export interface EventDate {
    */
   venue?: string | null;
   /**
-   * Optional. One or two sentences about this date.
+   * One or two sentences about the event, shown in the list.
    */
-  description?: string | null;
+  description: string;
   /**
    * Optional. The event's own website or registration page, starting with https://.
    */
@@ -382,17 +321,9 @@ export interface EventDate {
    */
   linkKind?: ('register' | 'website') | null;
   /**
-   * Whether people can register for this date.
-   */
-  registration: 'none' | 'soon' | 'open';
-  /**
    * The photo on its card.
    */
   image: number | Image;
-  /**
-   * Optional. If this is a date of a programme, its card links to that programme's page.
-   */
-  programme?: (number | null) | EventProgramme;
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -548,10 +479,6 @@ export interface PayloadLockedDocument {
         value: number | ShopItem;
       } | null)
     | ({
-        relationTo: 'event-programmes';
-        value: number | EventProgramme;
-      } | null)
-    | ({
         relationTo: 'event-dates';
         value: number | EventDate;
       } | null)
@@ -682,31 +609,6 @@ export interface ShopItemsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "event-programmes_select".
- */
-export interface EventProgrammesSelect<T extends boolean = true> {
-  _order?: T;
-  slug?: T;
-  heading?: T;
-  title?: T;
-  short?: T;
-  blurb?: T;
-  image?: T;
-  about?: T;
-  faqs?:
-    | T
-    | {
-        question?: T;
-        answer?: T;
-        id?: T;
-      };
-  gallery?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  _status?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "event-dates_select".
  */
 export interface EventDatesSelect<T extends boolean = true> {
@@ -720,9 +622,7 @@ export interface EventDatesSelect<T extends boolean = true> {
   description?: T;
   link?: T;
   linkKind?: T;
-  registration?: T;
   image?: T;
-  programme?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
@@ -1272,7 +1172,7 @@ export interface Contact {
   createdAt?: string | null;
 }
 /**
- * The Events page, and the words on every programme's page.
+ * The Events page. The events themselves are in Events.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "events-page".
@@ -1292,15 +1192,11 @@ export interface EventsPage {
    */
   images: (number | Image)[];
   /**
-   * Shown on the Events page when there are no upcoming dates.
+   * Shown on the Events page when there are no upcoming events.
    */
   comingSoon: string;
   /**
-   * Shown on a programme's page when it has no upcoming dates.
-   */
-  programmeComingSoon: string;
-  /**
-   * Headings and button words on the Events page and every programme's page.
+   * Headings and button words on the Events page.
    */
   labels: {
     /**
@@ -1312,26 +1208,6 @@ export interface EventsPage {
      */
     upcoming: string;
     /**
-     * Over the programme cards.
-     */
-    gatherings: string;
-    /**
-     * Over a programme's About text.
-     */
-    about: string;
-    /**
-     * Over a programme's dates.
-     */
-    programmeDates: string;
-    /**
-     * Over a programme's questions.
-     */
-    faqs: string;
-    /**
-     * Over a programme's photos.
-     */
-    gallery: string;
-    /**
      * On the button of an event whose link is for registering.
      */
     register: string;
@@ -1339,14 +1215,6 @@ export interface EventsPage {
      * On the button of an event whose link is its website.
      */
     visitWebsite: string;
-    /**
-     * Shown on a date whose registration isn't open yet.
-     */
-    registrationSoon: string;
-    /**
-     * The link from a date to its programme's page.
-     */
-    viewProgramme: string;
   };
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
@@ -1804,21 +1672,13 @@ export interface EventsPageSelect<T extends boolean = true> {
   intro?: T;
   images?: T;
   comingSoon?: T;
-  programmeComingSoon?: T;
   labels?:
     | T
     | {
         nextUp?: T;
         upcoming?: T;
-        gatherings?: T;
-        about?: T;
-        programmeDates?: T;
-        faqs?: T;
-        gallery?: T;
         register?: T;
         visitWebsite?: T;
-        registrationSoon?: T;
-        viewProgramme?: T;
       };
   _status?: T;
   updatedAt?: T;

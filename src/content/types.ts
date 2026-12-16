@@ -38,20 +38,17 @@ export type Stat = { value: number; suffix: string; label: string };
 export type TeachingKind = "video-series" | "book";
 export type Teaching = { id: string; kind: TeachingKind; title: string; blurb: string; image: ImageAsset };
 
-/** `startsAt` is an ISO 8601 date-time with an explicit offset. */
+/** `startsAt` (and `endsAt`) are ISO 8601 date-times with an explicit offset. */
 export type EventItem = {
   id: string;
   title: string;
   startsAt: string;
-  location: string;
-  image: ImageAsset;
-  /** The slug of the programme this is a date of; its cards then link to that programme's page. */
-  programme?: string;
-  /** For gatherings over several days: when it ends, ISO 8601 with an offset. */
+  /** For events over several days: when it ends. */
   endsAt?: string;
+  location: string;
   venue?: string;
-  description?: string;
-  registration: Registration;
+  description: string;
+  image: ImageAsset;
   /** The event's own website or registration page. */
   link?: { href: string; kind: EventLinkKind };
 };
@@ -59,47 +56,12 @@ export type EventItem = {
 /** What an event's button says: Register, or Visit website. */
 export type EventLinkKind = "register" | "website";
 
-/** Whether people can register for an event date. Registration itself comes from the church's events API. */
-export type Registration = "none" | "soon" | "open";
+/** Headings and button words on the Events page, edited in the dashboard. */
+export type EventsLabels = { nextUp: string; upcoming: string; register: string; visitWebsite: string };
 
-export type Faq = { question: string; answer: string };
-
-/** A gathering that comes round again, such as Back to Bethel Retreat. Its page is /events/[slug]. */
-export type EventProgramme = {
-  /** URL segment. */
-  slug: string;
-  title: string;
-  /** The title split into parts, with one accent part. */
-  heading: RichHeading;
-  /** What people call it for short: "BBR". */
-  short?: string;
-  blurb: string;
-  image: ImageAsset;
-  /** Paragraphs; empty when not filled in, and the section is then hidden. */
-  about: string[];
-  faqs: Faq[];
-  gallery: ImageAsset[];
-};
-
-/** Headings and button words on the Events page and the programme pages, edited in the dashboard. */
-export type EventsLabels = {
-  nextUp: string;
-  upcoming: string;
-  gatherings: string;
-  about: string;
-  programmeDates: string;
-  faqs: string;
-  gallery: string;
-  register: string;
-  visitWebsite: string;
-  registrationSoon: string;
-  viewProgramme: string;
-};
-
-/** The words around the programmes: the Events mega menu and each programme's page. */
+/** The words around the events: the Events menu and the Events page. */
 export type EventsContent = {
   menu: { upcoming: string; next: string; all: NavItem };
-  programmePage: { comingSoon: string; cta: NavItem };
   labels: EventsLabels;
 };
 

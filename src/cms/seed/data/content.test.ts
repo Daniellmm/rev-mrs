@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { aboutContent } from "./about";
 import { contactContent } from "./contact";
-import { eventProgrammes, events, eventsContent } from "./events";
+import { events, eventsContent } from "./events";
 import { homeContent } from "./home";
 import { siteSettings, socialLinks } from "./site";
 import { teachings } from "./teachings";
@@ -52,29 +52,15 @@ describe("seed data", () => {
     ]);
   });
 
-  it("event programmes start with Back to Bethel Retreat and have unique, URL-safe slugs", () => {
-    expect(eventProgrammes[0]).toMatchObject({ slug: "back-to-bethel-retreat", title: "Back to Bethel Retreat", short: "BBR" });
-    const slugs = eventProgrammes.map((p) => p.slug);
-    expect(new Set(slugs).size).toBe(slugs.length);
-    for (const slug of slugs) expect(slug).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
-  });
-
-  it("each programme's heading spells its title, with one accent part", () => {
-    for (const programme of eventProgrammes) {
-      expect(programme.heading.map((part) => part.text).join("")).toBe(programme.title);
-      expect(programme.heading.filter((part) => part.accent)).toHaveLength(1);
-      expect(programme.blurb.trim()).not.toBe("");
+  it("every event has a description, and any link is a full https address", () => {
+    for (const event of events) {
+      expect(event.description.trim()).not.toBe("");
+      if (event.link) expect(event.link.href).toMatch(/^https:\/\/\S+$/);
     }
   });
 
-  it("every event's programme is a known programme", () => {
-    const slugs = eventProgrammes.map((p) => p.slug);
-    for (const event of events) if (event.programme) expect(slugs).toContain(event.programme);
-  });
-
-  it("the events menu and programme pages link back to the Events page", () => {
+  it("the events menu links to the Events page", () => {
     expect(eventsContent.menu.all.href).toBe("/events");
-    expect(eventsContent.programmePage.cta.href).toBe("/events");
   });
 
   it("contact topics have unique ids and a subject and message for the links they prefill", () => {

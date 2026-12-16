@@ -7,13 +7,12 @@ import {
   contact,
   draftOnly,
   edit,
-  eventWith,
+  eventDoc,
   eventsPage,
   home,
   homeWith,
   img,
   mediaPage,
-  programme,
   series,
   shopItem,
   shopPageWith,
@@ -30,7 +29,6 @@ import {
   toAudioMessage,
   toContact,
   toEventItem,
-  toEventProgramme,
   toEventsContent,
   toHome,
   toImage,
@@ -147,82 +145,46 @@ describe("site settings", () => {
 });
 
 describe("events", () => {
-  it("links an event to /events when its programme is gone", () => expect(toEventItem(eventWith(null), false).programme).toBeUndefined());
-  it("links an event to its programme, but not to an unpublished one", () => {
-    expect(toEventItem(eventWith(programme), false)).toMatchObject({ id: "12", programme: "back-to-bethel-retreat", startsAt: "2027-03-13T09:00:00.000Z" });
-    expect(toEventItem(eventWith(draftOnly(programme)), false).programme).toBeUndefined();
+  it("maps an event", () =>
+    expect(toEventItem(eventDoc)).toMatchObject({ id: "12", title: "Arise & Shine Conference", startsAt: "2027-03-13T09:00:00.000Z", description: "A day of teaching." }));
+  it("maps an event's end and venue", () =>
+    expect(toEventItem({ ...eventDoc, endsAt: "2027-03-15T15:00:00.000Z", venue: "Bethel Hall" })).toMatchObject({
+      endsAt: "2027-03-15T15:00:00.000Z",
+      venue: "Bethel Hall",
+    }));
+  it("maps an event saved before the change, with no link and no description", () => {
+    const event = toEventItem({ ...eventDoc, description: null as never, venue: "", endsAt: null });
+    expect(event.description).toBe("");
+    for (const key of ["link", "venue", "endsAt"]) expect(event).not.toHaveProperty(key);
   });
-  it("maps a programme and leaves out an empty short name", () => {
-    expect(toEventProgramme(programme)).toMatchObject({ slug: "back-to-bethel-retreat", short: "BBR", heading: [{ text: "Back to " }, { text: "Bethel", accent: true }, { text: " Retreat" }] });
-    expect(toEventProgramme({ ...programme, short: null })).not.toHaveProperty("short");
-  });
-  it("splits the Events page into its menu words and its intro", () => {
+  it("splits the Events page into its menu words, its labels and its intro", () => {
     expect(toEventsContent(eventsPage)).toEqual({
       menu: eventsUi.menu,
-      programmePage: { comingSoon: "Dates are coming soon.", cta: eventsUi.programmeCta },
-      labels: eventsPage.labels,
+      labels: { nextUp: "Next up", upcoming: "Upcoming", register: "Register", visitWebsite: "Visit website" },
     });
     expect(toPageIntro(eventsPage)).toMatchObject({ title: [{ text: "Upcoming " }, { text: "gatherings", accent: true }], comingSoon: "The calendar is coming soon." });
   });
 });
 
-describe("event details", () => {
-  it("gives an event saved before the details no registration and no extras", () => {
-    const event = toEventItem(eventWith(programme), false);
-    expect(event.registration).toBe("none");
-    for (const key of ["endsAt", "venue", "description"]) expect(event).not.toHaveProperty(key);
-  });
-  it("maps an event's end, venue, description and registration", () =>
-    expect(
-      toEventItem({ ...eventWith(null), endsAt: "2027-03-15T15:00:00.000Z", venue: "Bethel Hall", description: "Three days.", registration: "open" }, false),
-    ).toMatchObject({ endsAt: "2027-03-15T15:00:00.000Z", venue: "Bethel Hall", description: "Three days.", registration: "open" }));
-  it("leaves out empty details and treats a missing registration as none", () => {
-    const event = toEventItem({ ...eventWith(null), venue: "", description: "", registration: null as never }, false);
-    expect(event).not.toHaveProperty("venue");
-    expect(event).not.toHaveProperty("description");
-    expect(event.registration).toBe("none");
-  });
-  it("gives a programme saved before the new sections empty ones", () =>
-    expect(toEventProgramme({ ...programme, about: null, faqs: null, gallery: null })).toMatchObject({ about: [], faqs: [], gallery: [] }));
-  it("maps a programme's About, questions and gallery", () => {
-    const mapped = toEventProgramme({
-      ...programme,
-      about: "One.\n\n  Two.  ",
-      faqs: [{ id: "a", question: "Q?", answer: "A." }],
-      gallery: [img(20, "g1.jpg")],
-    });
-    expect(mapped.about).toEqual(["One.", "Two."]);
-    expect(mapped.faqs).toEqual([{ question: "Q?", answer: "A." }]);
-    expect(mapped.gallery).toHaveLength(1);
-    expect(mapped.gallery[0].src).toBe("/api/images/file/g1.jpg");
-  });
-  it("names a gallery image that can't be shown", () =>
-    expect(() => toEventProgramme({ ...programme, gallery: [7] })).toThrow("Missing image at event-programmes/back-to-bethel-retreat.gallery[0]"));
-});
-
 describe("event links", () => {
   it("maps a link and what its button says", () =>
-    expect(toEventItem({ ...eventWith(null), link: "https://example.org/r", linkKind: "website" }, false).link).toEqual({
-      href: "https://example.org/r",
-      kind: "website",
-    }));
+    expect(toEventItem({ ...eventDoc, link: "https://example.org/r", linkKind: "website" }).link).toEqual({ href: "https://example.org/r", kind: "website" }));
   it("says Register when no button text was chosen", () =>
-    expect(toEventItem({ ...eventWith(null), link: "https://example.org/r", linkKind: null }, false).link?.kind).toBe("register"));
+    expect(toEventItem({ ...eventDoc, link: "https://example.org/r", linkKind: null }).link?.kind).toBe("register"));
   it("leaves out an empty link", () => {
-    expect(toEventItem({ ...eventWith(null), link: "" }, false)).not.toHaveProperty("link");
-    expect(toEventItem({ ...eventWith(null), link: null }, false)).not.toHaveProperty("link");
+    expect(toEventItem({ ...eventDoc, link: "" })).not.toHaveProperty("link");
+    expect(toEventItem({ ...eventDoc, link: null })).not.toHaveProperty("link");
   });
-  it("maps the Visit website button's words", () => expect(toEventsContent(eventsPage).labels.visitWebsite).toBe("Visit website"));
 });
 
 describe("unfinished drafts", () => {
-  // "Save draft" skips required fields, so a draft can be missing what the page needs.
-  const unfinished = { ...programme, id: 2, slug: "half-done", image: null } as never;
+  // Autosaved drafts skip required fields, so a draft can be missing what the page needs.
+  const unfinished = { ...eventDoc, id: 13, image: null } as never;
   it("leaves out a document that can't be shown yet while previewing drafts", () => {
-    expect(mapShowable([programme, unfinished], toEventProgramme, true).map((p) => p.slug)).toEqual(["back-to-bethel-retreat"]);
+    expect(mapShowable([eventDoc, unfinished], toEventItem, true).map((e) => e.id)).toEqual(["12"]);
   });
   it("still fails outside Draft Mode, where only published documents are read", () => {
-    expect(() => mapShowable([programme, unfinished], toEventProgramme, false)).toThrow("Missing image at event-programmes/half-done.image");
+    expect(() => mapShowable([eventDoc, unfinished], toEventItem, false)).toThrow("Missing image at event-dates/13.image");
   });
 });
 

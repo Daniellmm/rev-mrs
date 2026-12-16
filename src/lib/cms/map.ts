@@ -9,7 +9,6 @@ import type {
   BuyOption,
   ContactContent,
   EventItem,
-  EventProgramme,
   EventsContent,
   HomeContent,
   ImageAsset,
@@ -241,20 +240,7 @@ export function toEventsContent(doc: P.EventsPage): EventsContent {
   const { labels } = doc;
   return {
     menu: eventsUi.menu,
-    programmePage: { comingSoon: doc.programmeComingSoon, cta: eventsUi.programmeCta },
-    labels: {
-      nextUp: labels.nextUp,
-      upcoming: labels.upcoming,
-      gatherings: labels.gatherings,
-      about: labels.about,
-      programmeDates: labels.programmeDates,
-      faqs: labels.faqs,
-      gallery: labels.gallery,
-      register: labels.register,
-      visitWebsite: labels.visitWebsite,
-      registrationSoon: labels.registrationSoon,
-      viewProgramme: labels.viewProgramme,
-    },
+    labels: { nextUp: labels.nextUp, upcoming: labels.upcoming, register: labels.register, visitWebsite: labels.visitWebsite },
   };
 }
 
@@ -267,34 +253,16 @@ export function toPageIntro(doc: P.EventsPage): PageIntro {
   };
 }
 
-export function toEventProgramme(doc: P.EventProgramme): EventProgramme {
-  return {
-    slug: slugOf(doc),
-    title: titleOf(doc),
-    heading: parseAccentHeading(doc.heading),
-    ...(doc.short ? { short: doc.short } : {}),
-    blurb: doc.blurb,
-    image: toImage(doc.image, `event-programmes/${slugOf(doc)}.image`),
-    about: splitParagraphs(doc.about ?? ""),
-    faqs: (doc.faqs ?? []).map(({ question, answer }) => ({ question, answer })),
-    gallery: toImages(doc.gallery, `event-programmes/${slugOf(doc)}.gallery`),
-  };
-}
-
-/** An event links to its programme only while that programme is visible; otherwise to /events. */
-export function toEventItem(doc: P.EventDate, draft: boolean): EventItem {
-  const programme = doc.programme;
+export function toEventItem(doc: P.EventDate): EventItem {
   return {
     id: String(doc.id),
     title: doc.title,
     startsAt: doc.startsAt,
-    location: doc.location,
-    image: toImage(doc.image, `event-dates/${doc.id}.image`),
-    ...(isVisible(programme, draft) ? { programme: slugOf(programme) } : {}),
     ...(doc.endsAt ? { endsAt: doc.endsAt } : {}),
+    location: doc.location,
     ...(doc.venue ? { venue: doc.venue } : {}),
-    ...(doc.description ? { description: doc.description } : {}),
-    registration: doc.registration ?? "none",
+    description: doc.description ?? "",
+    image: toImage(doc.image, `event-dates/${doc.id}.image`),
     ...(doc.link ? { link: { href: doc.link, kind: doc.linkKind ?? "register" } } : {}),
   };
 }

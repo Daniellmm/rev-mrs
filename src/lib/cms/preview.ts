@@ -26,22 +26,21 @@ const PAGE_PATHS = {
   home: "/",
   "site-settings": "/",
   "word-for-today": "/",
-  "event-dates": "/",
   about: "/about",
   contact: "/contact",
   "events-page": "/events",
+  "event-dates": "/events",
   "shop-page": "/shop",
   "media-page": "/media",
   "video-edits": "/media",
   "audio-messages": "/media",
 } as const;
 
-export type PreviewSlug = keyof typeof PAGE_PATHS | "shop-items" | "event-programmes";
+export type PreviewSlug = keyof typeof PAGE_PATHS | "shop-items";
 
-/** Items and programmes open at their own page, or at their list until they have a slug. */
+/** Shop items open at their own page, or at their list until they have a slug. */
 export function previewPathFor(slug: PreviewSlug, doc?: { slug?: string | null }): string {
   if (slug === "shop-items") return doc?.slug ? `/shop/${doc.slug}` : "/shop";
-  if (slug === "event-programmes") return doc?.slug ? `/events/${doc.slug}` : "/events";
   return PAGE_PATHS[slug];
 }
 
