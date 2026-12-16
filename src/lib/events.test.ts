@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import type { EventItem } from "@/content/types";
-import { eventHref, formatEventDate, formatEventRange, groupByMonth, programmeEvents, programmeHref, selectNextEvent, upcomingEvents } from "./events";
+import type { EventItem, EventsContent } from "@/content/types";
+import { eventsMenuData, formatEventDate, formatEventRange, groupByMonth, selectNextEvent, upcomingEvents } from "./events";
 
 const ev = (id: string, startsAt: string, endsAt?: string): EventItem => ({
   id,
@@ -53,22 +53,6 @@ describe("formatEventDate", () => {
   });
 });
 
-describe("event links", () => {
-  it("a programme's page lives under /events", () => {
-    expect(programmeHref("back-to-bethel-retreat")).toBe("/events/back-to-bethel-retreat");
-  });
-
-  it("an event links to its programme's page", () => {
-    expect(eventHref({ ...ev("a", "2027-03-13T10:00:00Z"), programme: "a-night-of-worship" })).toBe(
-      "/events/a-night-of-worship",
-    );
-  });
-
-  it("an event without a programme links to the Events page", () => {
-    expect(eventHref(ev("a", "2027-03-13T10:00:00Z"))).toBe("/events");
-  });
-});
-
 describe("upcomingEvents", () => {
   const now = new Date("2027-01-01T00:00:00Z");
   const ids = (events: EventItem[]) => events.map((e) => e.id);
@@ -113,14 +97,30 @@ describe("formatEventRange", () => {
     expect(formatEventRange("2027-12-31T08:00:00Z", "2028-01-02T15:00:00Z", tz)).toBe("Fri 31 Dec 2027 – Sun 2 Jan 2028"));
 });
 
-describe("programmeEvents", () => {
-  it("keeps only the programme's dates, in order", () => {
-    const events = [
-      { ...ev("a", "2027-03-13T09:00:00Z"), programme: "bbr" },
-      ev("b", "2027-04-13T09:00:00Z"),
-      { ...ev("c", "2027-05-13T09:00:00Z"), programme: "bbr" },
-      { ...ev("d", "2027-06-13T09:00:00Z"), programme: "other" },
-    ];
-    expect(programmeEvents(events, "bbr").map((e) => e.id)).toEqual(["a", "c"]);
+describe("eventsMenuData", () => {
+  const tz = "Africa/Lagos";
+  const item = { label: "Events", href: "/events" };
+  const content = {
+    menu: { upcoming: "Coming up", next: "Next up", all: { label: "See all events", href: "/events" } },
+  } as EventsContent;
+  const five = ["a", "b", "c", "d", "e"].map((id, i) => ev(id, `2027-0${i + 1}-10T09:00:00Z`));
+
+  it("shows the next event, then up to three after it", () => {
+    const menu = eventsMenuData(item, content, five, tz);
+    expect(menu.next?.title).toBe("Event a");
+    expect(menu.next?.href).toBe("/events");
+    expect(menu.upcoming.map((e) => e.title)).toEqual(["Event b", "Event c", "Event d"]);
+    expect(menu.upcoming[0].date).toBe(formatEventDate(five[1].startsAt, tz));
+    expect(menu.upcomingLabel).toBe("Coming up");
+  });
+  it("lists nothing after a single event", () => {
+    const menu = eventsMenuData(item, content, five.slice(0, 1), tz);
+    expect(menu.next).not.toBeNull();
+    expect(menu.upcoming).toEqual([]);
+  });
+  it("has no next event when nothing is coming", () => {
+    const menu = eventsMenuData(item, content, [], tz);
+    expect(menu.next).toBeNull();
+    expect(menu.upcoming).toEqual([]);
   });
 });

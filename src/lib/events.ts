@@ -1,5 +1,5 @@
 import type { EventsMenuData } from "@/components/layout/EventsMenu";
-import type { EventItem, EventProgramme, EventsContent, MainNavItem } from "@/content/types";
+import type { EventItem, EventsContent, MainNavItem } from "@/content/types";
 
 /**
  * Events still to come at `now`, soonest first. A gathering over several days stays listed until
@@ -73,10 +73,6 @@ export function formatEventRange(startsAt: string, endsAt: string | undefined, t
   return `${start.weekday} ${start.day} – ${full(end)}`;
 }
 
-/** The dates of one programme, in the order given. */
-export function programmeEvents(events: EventItem[], slug: string): EventItem[] {
-  return events.filter((event) => event.programme === slug);
-}
 
 /** "Sat 13 Mar 2027", in the given IANA time zone. */
 export function formatEventDate(iso: string, timeZone: string): string {
@@ -92,38 +88,25 @@ export function formatEventDate(iso: string, timeZone: string): string {
   return `${get("weekday")} ${get("day")} ${get("month")} ${get("year")}`;
 }
 
-/** The page of the programme with this slug. */
-export function programmeHref(slug: string): string {
-  return `/events/${slug}`;
-}
-
-/** Where a card for this event goes: its programme's page, or the Events page. */
-export function eventHref(event: EventItem): string {
-  return event.programme ? programmeHref(event.programme) : "/events";
-}
-
-/** What both the desktop mega menu and the mobile drawer show under Events. */
-export function eventsMenuData(
-  item: MainNavItem,
-  content: EventsContent,
-  programmes: EventProgramme[],
-  next: EventItem | null,
-  timeZone: string,
-): EventsMenuData {
+/** What both the desktop mega menu and the mobile drawer show under Events: the next event, then up to three after it. */
+export function eventsMenuData(item: MainNavItem, content: EventsContent, upcoming: EventItem[], timeZone: string): EventsMenuData {
+  const [next, ...later] = upcoming;
   return {
     label: item.label,
     href: item.href,
-    gatherings: content.menu.gatherings,
+    upcomingLabel: content.menu.upcoming,
     nextLabel: content.menu.next,
     all: content.menu.all,
-    programmes: programmes.map(({ slug, title, short, blurb }) => ({ href: programmeHref(slug), title, short, blurb })),
-    next: next && {
-      href: eventHref(next),
-      title: next.title,
-      startsAt: next.startsAt,
-      date: formatEventDate(next.startsAt, timeZone),
-      location: next.location,
-      image: next.image,
-    },
+    upcoming: later.slice(0, 3).map((event) => ({ title: event.title, startsAt: event.startsAt, date: formatEventDate(event.startsAt, timeZone) })),
+    next: next
+      ? {
+          href: "/events",
+          title: next.title,
+          startsAt: next.startsAt,
+          date: formatEventDate(next.startsAt, timeZone),
+          location: next.location,
+          image: next.image,
+        }
+      : null,
   };
 }

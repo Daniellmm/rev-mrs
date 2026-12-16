@@ -54,7 +54,7 @@ export const aboutUi: { closingCta: NavItem } = {
 
 export const eventsUi: { menu: EventsContent["menu"]; programmeCta: NavItem; registerNote: string; registerClose: string } = {
   menu: {
-    gatherings: "Our gatherings",
+    upcoming: "Coming up",
     next: "Next up",
     all: { label: "See all events", href: "/events" },
   },

@@ -92,7 +92,7 @@ export type EventsLabels = {
 
 /** The words around the programmes: the Events mega menu and each programme's page. */
 export type EventsContent = {
-  menu: { gatherings: string; next: string; all: NavItem };
+  menu: { upcoming: string; next: string; all: NavItem };
   programmePage: { comingSoon: string; cta: NavItem };
   labels: EventsLabels;
 };

@@ -18,7 +18,8 @@ import { SectionLabel } from "@/components/ui/SectionLabel";
 import { NavActiveMarker } from "./NavActiveMarker";
 import { NAV_LIQUID, NAV_PILL } from "./nav-styles";
 
-export type EventsMenuProgramme = { href: string; title: string; short?: string; blurb: string };
+/** An event in the menu's "Coming up" list. */
+export type EventsMenuUpcoming = { title: string; startsAt: string; date: string };
 
 export type EventsMenuNext = {
   href: string;
@@ -35,10 +36,10 @@ export type EventsMenuNext = {
 export type EventsMenuData = {
   label: string;
   href: string;
-  gatherings: string;
+  upcomingLabel: string;
   nextLabel: string;
   all: NavItem;
-  programmes: EventsMenuProgramme[];
+  upcoming: EventsMenuUpcoming[];
   next: EventsMenuNext | null;
 };
 
@@ -76,7 +77,7 @@ function Arrow({ className = "" }: { className?: string }) {
 
 /**
  * The desktop Events entry: a disclosure button that opens a mega menu below the bar, listing the
- * programmes on the left and the next dated event on the right.
+ * the events coming up on the left and the next event on the right.
  *
  * A mouse opens it by hovering (and a click then keeps it open); a click, tap or Enter opens it
  * anywhere. Esc, a press outside, focus moving out, or following one of its links closes it.
@@ -192,33 +193,30 @@ export function EventsMenu({ menu }: { menu: EventsMenuData }) {
           }`}
         >
           <div className="flex flex-col">
-            <SectionLabel>{menu.gatherings}</SectionLabel>
-            <ul className="mb-5 mt-4 grid grid-cols-2 gap-2">
-              {menu.programmes.map((programme) => (
-                <li key={programme.href}>
-                  <Link
-                    href={programme.href}
-                    className="group/row relative isolate flex h-full flex-col overflow-clip rounded-2xl border border-paper/10 p-4 transition-colors duration-300 hover:border-transparent focus-visible:border-transparent"
-                  >
-                    <span aria-hidden="true" className={NAV_LIQUID} />
-                    <span className="flex items-start justify-between gap-3">
-                      <span className="font-display text-xl uppercase leading-tight text-balance">
-                        {programme.title}
-                        {programme.short && (
-                          <span className="ml-2 inline-block translate-y-[-0.2em] rounded-full border border-paper/40 px-2 py-0.5 align-middle font-sans text-[0.6rem] font-semibold tracking-[0.2em]">
-                            {programme.short}
+            {menu.upcoming.length > 0 && (
+              <>
+                <SectionLabel>{menu.upcomingLabel}</SectionLabel>
+                <ul className="mb-5 mt-4 grid gap-2">
+                  {menu.upcoming.map((event) => (
+                    <li key={`${event.startsAt}-${event.title}`}>
+                      <Link
+                        href={menu.href}
+                        className="group/row relative isolate flex items-center justify-between gap-4 overflow-clip rounded-2xl border border-paper/10 p-4 transition-colors duration-300 hover:border-transparent focus-visible:border-transparent"
+                      >
+                        <span aria-hidden="true" className={NAV_LIQUID} />
+                        <span className="min-w-0">
+                          <span className="block font-display text-xl uppercase leading-tight text-balance">{event.title}</span>
+                          <span className="mt-1 block font-sans text-sm text-paper/65 transition-colors duration-300 group-hover/row:text-paper group-focus-visible/row:text-paper">
+                            <time dateTime={event.startsAt}>{event.date}</time>
                           </span>
-                        )}
-                      </span>
-                      <Arrow className="mt-1 text-paper/50 transition-[translate,color] duration-300 group-hover/row:translate-x-1 group-hover/row:text-paper group-focus-visible/row:text-paper" />
-                    </span>
-                    <span className="mt-2 font-sans text-sm leading-snug text-paper/65 transition-colors duration-300 group-hover/row:text-paper group-focus-visible/row:text-paper">
-                      {programme.blurb}
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+                        </span>
+                        <Arrow className="text-paper/50 transition-[translate,color] duration-300 group-hover/row:translate-x-1 group-hover/row:text-paper group-focus-visible/row:text-paper" />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
             <Link
               href={menu.all.href}
               className="group/all mt-auto inline-flex items-center gap-2 self-start rounded-full font-sans text-sm font-semibold text-paper/85 transition-colors hover:text-paper"

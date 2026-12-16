@@ -20,7 +20,7 @@ function focusables(panel: HTMLElement): HTMLElement[] {
 }
 
 /**
- * Events in the drawer: a button that opens the programmes and "All events" below it, instead of
+ * Events in the drawer: a button that opens the events coming up and "All events" below it, instead of
  * going straight to /events. The list grows open (instantly under reduced motion) and is inert
  * while closed, so Tab skips it.
  */
@@ -55,19 +55,17 @@ function EventsGroup({ events, onNavigate }: { events: EventsMenuData; onNavigat
       >
         <div className="min-h-0 overflow-hidden">
           <ul className="space-y-1 pl-4 pt-1">
-            {events.programmes.map((programme) => (
-              <li key={programme.href}>
+            {[...(events.next ? [{ title: events.next.title, startsAt: events.next.startsAt, date: events.next.date }] : []), ...events.upcoming].map((event) => (
+              <li key={`${event.startsAt}-${event.title}`}>
                 <Link
-                  href={programme.href}
+                  href={events.href}
                   onClick={onNavigate}
-                  className="flex items-baseline gap-2 rounded-full px-4 py-2 font-sans text-base text-paper/70 transition-colors hover:text-paper focus-visible:text-paper"
+                  className="flex flex-col rounded-2xl px-4 py-2 font-sans text-base text-paper/70 transition-colors hover:text-paper focus-visible:text-paper"
                 >
-                  {programme.title}
-                  {programme.short && (
-                    <span className="rounded-full border border-paper/30 px-1.5 text-[0.6rem] font-semibold tracking-[0.2em]">
-                      {programme.short}
-                    </span>
-                  )}
+                  {event.title}
+                  <time dateTime={event.startsAt} className="text-sm text-paper/50">
+                    {event.date}
+                  </time>
                 </Link>
               </li>
             ))}

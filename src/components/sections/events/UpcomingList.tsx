@@ -1,11 +1,10 @@
-import Link from "next/link";
 import { EventMeta } from "@/components/events/EventMeta";
 import { RegisterButton } from "@/components/events/RegisterButton";
 import { Reveal } from "@/components/motion/Reveal";
 import { SplitReveal } from "@/components/motion/SplitReveal";
 import { Container } from "@/components/ui/Container";
 import type { EventItem, EventsLabels } from "@/content/types";
-import { groupByMonth, programmeHref } from "@/lib/events";
+import { groupByMonth } from "@/lib/events";
 
 /** The later dates, a month at a time. Nothing is drawn when there are none. */
 export function UpcomingList({ events, labels, timeZone }: { events: EventItem[]; labels: EventsLabels; timeZone: string }) {
@@ -26,13 +25,7 @@ export function UpcomingList({ events, labels, timeZone }: { events: EventItem[]
                     <div className="min-w-0">
                       <EventMeta event={event} timeZone={timeZone} className="text-ink/65" />
                       <p className="mt-2 font-display text-2xl uppercase leading-tight text-balance break-words md:text-3xl">
-                        {event.programme ? (
-                          <Link href={programmeHref(event.programme)} className="transition-opacity hover:opacity-70">
-                            {event.title}
-                          </Link>
-                        ) : (
-                          event.title
-                        )}
+                        {event.title}
                       </p>
                       {event.description && <p className="mt-2 max-w-2xl font-sans text-base text-ink/70">{event.description}</p>}
                     </div>

@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { RegisterButton } from "@/components/events/RegisterButton";
 import { EventMeta } from "@/components/events/EventMeta";
 import { Reveal } from "@/components/motion/Reveal";
@@ -7,7 +6,6 @@ import { Container } from "@/components/ui/Container";
 import { Photo } from "@/components/ui/Photo";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import type { EventItem, EventsLabels } from "@/content/types";
-import { programmeHref } from "@/lib/events";
 
 /** The soonest gathering, large: photo beside its title, when and where, and how to register. */
 export function NextUp({ event, labels, timeZone }: { event: EventItem; labels: EventsLabels; timeZone: string }) {
@@ -27,14 +25,6 @@ export function NextUp({ event, labels, timeZone }: { event: EventItem; labels: 
             {event.description && <p className="mt-5 max-w-md font-sans text-lg text-paper/75">{event.description}</p>}
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
               <RegisterButton registration={event.registration} labels={labels} eventTitle={event.title} tone="light" />
-              {event.programme && (
-                <Link
-                  href={programmeHref(event.programme)}
-                  className="font-sans text-sm font-semibold underline decoration-paper/40 underline-offset-4 transition-colors hover:decoration-paper"
-                >
-                  {labels.viewProgramme}
-                </Link>
-              )}
             </div>
           </Reveal>
         </div>
