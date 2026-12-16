@@ -20,6 +20,7 @@ let originalHome: P.Home;
 let originalAbout: P.About | undefined;
 let itemId: number | undefined;
 let editorId: number | undefined;
+let bethel: Pick<P.EventProgramme, "id" | "about"> | undefined;
 
 async function api<T>(path: string, method = "GET", body?: unknown, as = token): Promise<T> {
   const res = await fetch(baseUrl + path, {
@@ -163,6 +164,10 @@ describe("dashboard flows", () => {
       expect(restored.meet).toEqual(originalHome.meet);
       expect(restored.hero).toEqual(originalHome.hero);
     }
+    if (bethel) {
+      await api(`/api/event-programmes/${bethel.id}`, "PATCH", { about: bethel.about, _status: "published" });
+      expect((await api<P.EventProgramme>(`/api/event-programmes/${bethel.id}?depth=0`)).about).toEqual(bethel.about);
+    }
     if (itemId) await api(`/api/shop-items/${itemId}`, "DELETE");
     if (editorId) await api(`/api/users/${editorId}`, "DELETE");
     // Anything a flow created by mistake, such as an image that should have been blocked.
@@ -197,6 +202,45 @@ describe("dashboard flows", () => {
 
       await visitor.reload({ waitUntil: "load" });
       expect(await textOf(visitor, "#main")).toMatch(heading);
+    },
+    UI_FLOW,
+  );
+
+  it(
+    "a programme's About shows on its page, and clearing it hides the section",
+    async () => {
+      const slug = "back-to-bethel-retreat";
+      const found = await api<{ docs: P.EventProgramme[] }>(`/api/event-programmes?where[slug][equals]=${slug}&depth=0`);
+      bethel = { id: found.docs[0].id, about: found.docs[0].about };
+      const adminPath = `${baseUrl}/admin/collections/event-programmes/${bethel.id}`;
+      const apiPath = `/api/event-programmes/${bethel.id}`;
+      const section = '[data-section="programme-about"]';
+
+      const editor = await newPage(true);
+      await editor.goto(adminPath, { waitUntil: "load" });
+      // Publish only after the autosave the typing starts: a click during it is lost.
+      const typed = autosaved(editor, apiPath);
+      await typeInto(editor, "#field-about", `Stamped about ${stamp}`);
+      await typed;
+      await submit(editor, "#action-save", apiPath);
+
+      const visitor = await newPage(false);
+      await visitor.goto(`${baseUrl}/events/${slug}`, { waitUntil: "load" });
+      expect(await textOf(visitor, "#main")).toContain(stamp);
+      expect(await visitor.$(section)).not.toBeNull();
+
+      await editor.goto(adminPath, { waitUntil: "load" });
+      await editor.waitForSelector("#field-about");
+      await editor.$eval("#field-about", (el) => (el as HTMLTextAreaElement).select());
+      const cleared = autosaved(editor, apiPath);
+      await editor.keyboard.press("Backspace");
+      await cleared;
+      await submit(editor, "#action-save", apiPath);
+      expect((await api<P.EventProgramme>(`${apiPath}?depth=0`)).about ?? "").toBe("");
+
+      await visitor.reload({ waitUntil: "load" });
+      expect(await textOf(visitor, "#main")).not.toContain(stamp);
+      expect(await visitor.$(section)).toBeNull();
     },
     UI_FLOW,
   );

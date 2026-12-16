@@ -141,5 +141,5 @@ each one came from.
 - **Give link (footer):** links to `#` until a giving page or provider is chosen.
 - **Contact details:** the phone number and email in Site settings are placeholders.
 - **Shop buying:** every store link is `#`; WhatsApp and email links use the placeholder contact details. How Rev. Stella sells is still to be decided.
-- **Events:** shows a hero and a "Coming soon" panel.
+- **Events:** `/events` lists upcoming dates and programmes; each programme has its own page. Registration is a placeholder until the church events API is connected (`src/components/events/RegisterButton.tsx`).
 # rev-mrs
