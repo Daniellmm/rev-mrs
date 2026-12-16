@@ -25,6 +25,31 @@ export const EventProgrammes: CollectionConfig = {
     { name: "short", type: "text", label: "Short name", admin: { description: "What people call it for short, like BBR. Optional." } },
     { name: "blurb", type: "text", required: true, admin: { description: "One or two sentences for the menu and its page." } },
     imageField("image", { label: "Image", description: "The photo for the menu and the top of its page." }),
+    {
+      name: "about",
+      type: "textarea",
+      label: "About",
+      admin: { description: "What it is, who it's for and what to expect. Leave a blank line between paragraphs.", rows: 8 },
+    },
+    {
+      name: "faqs",
+      type: "array",
+      label: "Good to know",
+      labels: { singular: "Question", plural: "Questions" },
+      admin: { description: "Questions people ask, like Who should attend?, What should I bring? or Does it cost anything?" },
+      fields: [
+        { name: "question", type: "text", required: true, admin: { description: "Like Who should attend?" } },
+        { name: "answer", type: "textarea", required: true, admin: { description: "A short, friendly answer.", rows: 3 } },
+      ],
+    },
+    {
+      name: "gallery",
+      type: "upload",
+      relationTo: "images",
+      hasMany: true,
+      label: "Gallery",
+      admin: { description: "Photos from past editions." },
+    },
   ],
   hooks: {
     beforeValidate: [fillTitleAndSlugHook],

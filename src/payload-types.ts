@@ -313,6 +313,30 @@ export interface EventProgramme {
    * The photo for the menu and the top of its page.
    */
   image: number | Image;
+  /**
+   * What it is, who it's for and what to expect. Leave a blank line between paragraphs.
+   */
+  about?: string | null;
+  /**
+   * Questions people ask, like Who should attend?, What should I bring? or Does it cost anything?
+   */
+  faqs?:
+    | {
+        /**
+         * Like Who should attend?
+         */
+        question: string;
+        /**
+         * A short, friendly answer.
+         */
+        answer: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Photos from past editions.
+   */
+  gallery?: (number | Image)[] | null;
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -333,9 +357,26 @@ export interface EventDate {
   startsAt: string;
   startsAt_tz: SupportedTimezones;
   /**
+   * Optional. When it ends, for gatherings over several days.
+   */
+  endsAt?: string | null;
+  endsAt_tz?: SupportedTimezones;
+  /**
    * The city and country, like Lagos, Nigeria.
    */
   location: string;
+  /**
+   * Optional. The place, like Bethel Hall, 12 Allen Avenue, Ikeja.
+   */
+  venue?: string | null;
+  /**
+   * Optional. One or two sentences about this date.
+   */
+  description?: string | null;
+  /**
+   * Whether people can register for this date.
+   */
+  registration: 'none' | 'soon' | 'open';
   /**
    * The photo on its card.
    */
@@ -643,6 +684,15 @@ export interface EventProgrammesSelect<T extends boolean = true> {
   short?: T;
   blurb?: T;
   image?: T;
+  about?: T;
+  faqs?:
+    | T
+    | {
+        question?: T;
+        answer?: T;
+        id?: T;
+      };
+  gallery?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
@@ -655,7 +705,12 @@ export interface EventDatesSelect<T extends boolean = true> {
   title?: T;
   startsAt?: T;
   startsAt_tz?: T;
+  endsAt?: T;
+  endsAt_tz?: T;
   location?: T;
+  venue?: T;
+  description?: T;
+  registration?: T;
   image?: T;
   programme?: T;
   updatedAt?: T;
@@ -1227,13 +1282,58 @@ export interface EventsPage {
    */
   images: (number | Image)[];
   /**
-   * Shown while the calendar is being prepared.
+   * Shown on the Events page when there are no upcoming dates.
    */
   comingSoon: string;
   /**
-   * Shown on each programme's page until its dates are set.
+   * Shown on a programme's page when it has no upcoming dates.
    */
   programmeComingSoon: string;
+  /**
+   * Headings and button words on the Events page and every programme's page.
+   */
+  labels: {
+    /**
+     * Over the next gathering on the Events page.
+     */
+    nextUp: string;
+    /**
+     * Over the list of later dates.
+     */
+    upcoming: string;
+    /**
+     * Over the programme cards.
+     */
+    gatherings: string;
+    /**
+     * Over a programme's About text.
+     */
+    about: string;
+    /**
+     * Over a programme's dates.
+     */
+    programmeDates: string;
+    /**
+     * Over a programme's questions.
+     */
+    faqs: string;
+    /**
+     * Over a programme's photos.
+     */
+    gallery: string;
+    /**
+     * On the button to register for a date.
+     */
+    register: string;
+    /**
+     * Shown on a date whose registration isn't open yet.
+     */
+    registrationSoon: string;
+    /**
+     * The link from a date to its programme's page.
+     */
+    viewProgramme: string;
+  };
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -1691,6 +1791,20 @@ export interface EventsPageSelect<T extends boolean = true> {
   images?: T;
   comingSoon?: T;
   programmeComingSoon?: T;
+  labels?:
+    | T
+    | {
+        nextUp?: T;
+        upcoming?: T;
+        gatherings?: T;
+        about?: T;
+        programmeDates?: T;
+        faqs?: T;
+        gallery?: T;
+        register?: T;
+        registrationSoon?: T;
+        viewProgramme?: T;
+      };
   _status?: T;
   updatedAt?: T;
   createdAt?: T;

@@ -206,6 +206,7 @@ async function createEventDates(payload: Payload, imageId: Lookup<ImageAsset>, p
         location: event.location,
         image: imageId(event.image),
         programme: event.programme ? programmeId(event.programme) : null,
+        registration: "none",
         _status: published,
       },
       context,

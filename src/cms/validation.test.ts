@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   accentHeading,
+  endsAfterStart,
   exactCount,
   featuredPublished,
   fileSizeWithin,
@@ -132,4 +133,17 @@ describe("nonBlank", () => {
     bad(nonBlank("  "));
     bad(nonBlank(undefined));
   });
+});
+
+describe("endsAfterStart", () => {
+  const start = "2027-06-19T08:00:00.000Z";
+  const message = "It must end after it starts.";
+  it("accepts no end", () => {
+    ok(endsAfterStart(null, start));
+    ok(endsAfterStart("", start));
+  });
+  it("accepts an end after the start", () => ok(endsAfterStart("2027-06-21T16:00:00.000Z", start)));
+  it("refuses an end at the start", () => expect(endsAfterStart(start, start)).toBe(message));
+  it("refuses an end before the start", () => expect(endsAfterStart("2027-06-18T08:00:00.000Z", start)).toBe(message));
+  it("leaves a missing start to its own rule", () => ok(endsAfterStart("2027-06-21T16:00:00.000Z", null)));
 });

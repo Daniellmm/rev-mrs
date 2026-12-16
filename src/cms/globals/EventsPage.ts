@@ -22,10 +22,28 @@ export const EventsPage: GlobalConfig = {
       minRows: 1,
       admin: { description: "At least one photo for the top of the page." },
     },
-    textareaField("comingSoon", "Shown while the calendar is being prepared.", { label: "Coming soon text" }),
-    textareaField("programmeComingSoon", "Shown on each programme's page until its dates are set.", {
+    textareaField("comingSoon", "Shown on the Events page when there are no upcoming dates.", { label: "Coming soon text" }),
+    textareaField("programmeComingSoon", "Shown on a programme's page when it has no upcoming dates.", {
       label: "Programme pages: coming soon text",
     }),
+    {
+      name: "labels",
+      type: "group",
+      label: "Words on the pages",
+      admin: { description: "Headings and button words on the Events page and every programme's page." },
+      fields: [
+        { name: "nextUp", type: "text", required: true, defaultValue: "Next up", admin: { description: "Over the next gathering on the Events page." } },
+        { name: "upcoming", type: "text", required: true, defaultValue: "Upcoming", admin: { description: "Over the list of later dates." } },
+        { name: "gatherings", type: "text", required: true, defaultValue: "Our gatherings", admin: { description: "Over the programme cards." } },
+        { name: "about", type: "text", required: true, defaultValue: "About", admin: { description: "Over a programme's About text." } },
+        { name: "programmeDates", type: "text", required: true, defaultValue: "Dates", admin: { description: "Over a programme's dates." } },
+        { name: "faqs", type: "text", required: true, defaultValue: "Good to know", admin: { description: "Over a programme's questions." } },
+        { name: "gallery", type: "text", required: true, defaultValue: "Gallery", admin: { description: "Over a programme's photos." } },
+        { name: "register", type: "text", required: true, defaultValue: "Register", admin: { description: "On the button to register for a date." } },
+        { name: "registrationSoon", type: "text", required: true, defaultValue: "Registration opens soon", admin: { description: "Shown on a date whose registration isn't open yet." } },
+        { name: "viewProgramme", type: "text", required: true, defaultValue: "About this gathering", admin: { description: "The link from a date to its programme's page." } },
+      ],
+    },
   ],
   hooks: { afterChange: [revalidateGlobal("events-page")] },
 };

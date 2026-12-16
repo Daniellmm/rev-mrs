@@ -162,6 +162,18 @@ export const eventsPage: P.EventsPage = {
   images: [img(10, "events-hero.jpg")],
   comingSoon: "The calendar is coming soon.",
   programmeComingSoon: "Dates are coming soon.",
+  labels: {
+    nextUp: "Next up",
+    upcoming: "Upcoming",
+    gatherings: "Our gatherings",
+    about: "About",
+    programmeDates: "Dates",
+    faqs: "Good to know",
+    gallery: "Gallery",
+    register: "Register",
+    registrationSoon: "Registration opens soon",
+    viewProgramme: "About this gathering",
+  },
   _status: "published",
 };
 
@@ -186,6 +198,7 @@ export function eventWith(linked: P.EventProgramme | null): P.EventDate {
     location: "Lagos, Nigeria",
     image: img(11, "event-01.jpg"),
     programme: linked,
+    registration: "none",
     _status: "published",
     ...stamp,
   };

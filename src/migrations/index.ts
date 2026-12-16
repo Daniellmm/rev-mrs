@@ -1,5 +1,6 @@
 import * as migration_20261212_120929_initial from './20261212_120929_initial';
 import * as migration_20261212_142748_live_preview_autosave from './20261212_142748_live_preview_autosave';
+import * as migration_20261216_102512_events_pages from './20261216_102512_events_pages';
 
 export const migrations = [
   {
@@ -10,6 +11,11 @@ export const migrations = [
   {
     up: migration_20261212_142748_live_preview_autosave.up,
     down: migration_20261212_142748_live_preview_autosave.down,
-    name: '20261212_142748_live_preview_autosave'
+    name: '20261212_142748_live_preview_autosave',
+  },
+  {
+    up: migration_20261216_102512_events_pages.up,
+    down: migration_20261216_102512_events_pages.down,
+    name: '20261216_102512_events_pages'
   },
 ];

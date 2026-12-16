@@ -128,3 +128,9 @@ export function fileSizeWithin(bytes: number, limit: number): Verdict {
   const megabytes = Number((limit / (1024 * 1024)).toFixed(1));
   return bytes <= limit || `This file is too large. The limit is ${megabytes} MB.`;
 }
+
+/** An optional end date must come after the start. A missing start is left to its own required rule. */
+export function endsAfterStart(endsAt: Text, startsAt: Text): Verdict {
+  if (!filled(endsAt) || !filled(startsAt)) return true;
+  return Date.parse(endsAt) > Date.parse(startsAt) || "It must end after it starts.";
+}
