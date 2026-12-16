@@ -47,7 +47,17 @@ export type EventItem = {
   image: ImageAsset;
   /** The slug of the programme this is a date of; its cards then link to that programme's page. */
   programme?: string;
+  /** For gatherings over several days: when it ends, ISO 8601 with an offset. */
+  endsAt?: string;
+  venue?: string;
+  description?: string;
+  registration: Registration;
 };
+
+/** Whether people can register for an event date. Registration itself comes from the church's events API. */
+export type Registration = "none" | "soon" | "open";
+
+export type Faq = { question: string; answer: string };
 
 /** A gathering that comes round again, such as Back to Bethel Retreat. Its page is /events/[slug]. */
 export type EventProgramme = {
@@ -60,12 +70,31 @@ export type EventProgramme = {
   short?: string;
   blurb: string;
   image: ImageAsset;
+  /** Paragraphs; empty when not filled in, and the section is then hidden. */
+  about: string[];
+  faqs: Faq[];
+  gallery: ImageAsset[];
+};
+
+/** Headings and button words on the Events page and the programme pages, edited in the dashboard. */
+export type EventsLabels = {
+  nextUp: string;
+  upcoming: string;
+  gatherings: string;
+  about: string;
+  programmeDates: string;
+  faqs: string;
+  gallery: string;
+  register: string;
+  registrationSoon: string;
+  viewProgramme: string;
 };
 
 /** The words around the programmes: the Events mega menu and each programme's page. */
 export type EventsContent = {
   menu: { gatherings: string; next: string; all: NavItem };
   programmePage: { comingSoon: string; cta: NavItem };
+  labels: EventsLabels;
 };
 
 export type WordForToday = { title: string; date: string; excerpt: string; image: ImageAsset; href: string };

@@ -238,7 +238,23 @@ export function toContact(doc: P.Contact): ContactContent {
 }
 
 export function toEventsContent(doc: P.EventsPage): EventsContent {
-  return { menu: eventsUi.menu, programmePage: { comingSoon: doc.programmeComingSoon, cta: eventsUi.programmeCta } };
+  const { labels } = doc;
+  return {
+    menu: eventsUi.menu,
+    programmePage: { comingSoon: doc.programmeComingSoon, cta: eventsUi.programmeCta },
+    labels: {
+      nextUp: labels.nextUp,
+      upcoming: labels.upcoming,
+      gatherings: labels.gatherings,
+      about: labels.about,
+      programmeDates: labels.programmeDates,
+      faqs: labels.faqs,
+      gallery: labels.gallery,
+      register: labels.register,
+      registrationSoon: labels.registrationSoon,
+      viewProgramme: labels.viewProgramme,
+    },
+  };
 }
 
 export function toPageIntro(doc: P.EventsPage): PageIntro {
@@ -258,6 +274,9 @@ export function toEventProgramme(doc: P.EventProgramme): EventProgramme {
     ...(doc.short ? { short: doc.short } : {}),
     blurb: doc.blurb,
     image: toImage(doc.image, `event-programmes/${slugOf(doc)}.image`),
+    about: splitParagraphs(doc.about ?? ""),
+    faqs: (doc.faqs ?? []).map(({ question, answer }) => ({ question, answer })),
+    gallery: toImages(doc.gallery, `event-programmes/${slugOf(doc)}.gallery`),
   };
 }
 
@@ -271,6 +290,10 @@ export function toEventItem(doc: P.EventDate, draft: boolean): EventItem {
     location: doc.location,
     image: toImage(doc.image, `event-dates/${doc.id}.image`),
     ...(isVisible(programme, draft) ? { programme: slugOf(programme) } : {}),
+    ...(doc.endsAt ? { endsAt: doc.endsAt } : {}),
+    ...(doc.venue ? { venue: doc.venue } : {}),
+    ...(doc.description ? { description: doc.description } : {}),
+    registration: doc.registration ?? "none",
   };
 }
 

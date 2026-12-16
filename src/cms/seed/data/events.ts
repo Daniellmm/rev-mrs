@@ -12,6 +12,9 @@ export const eventProgrammes: EventProgramme[] = [
     short: "BBR",
     blurb: "A retreat to step away, return to the place of first love and meet God afresh.",
     image: { src: "/images/placeholders/events-hero.jpg", alt: "A raised hand silhouetted against stage lights" },
+    about: [],
+    faqs: [],
+    gallery: [],
   },
   {
     slug: "arise-and-shine-conference",
@@ -19,6 +22,9 @@ export const eventProgrammes: EventProgramme[] = [
     heading: [{ text: "Arise & " }, { text: "Shine", accent: true }, { text: " Conference" }],
     blurb: "A conference calling believers to rise into purpose and shine where God has placed them.",
     image: { src: "/images/placeholders/event-01.jpg", alt: "A packed hall of worshippers raising their hands" },
+    about: [],
+    faqs: [],
+    gallery: [],
   },
   {
     slug: "women-of-purpose-retreat",
@@ -26,6 +32,9 @@ export const eventProgrammes: EventProgramme[] = [
     heading: [{ text: "Women of " }, { text: "Purpose", accent: true }, { text: " Retreat" }],
     blurb: "A weekend for women to rest, be refreshed and be equipped for the next season.",
     image: { src: "/images/placeholders/event-02.jpg", alt: "A woman with bowed head praying in an auditorium" },
+    about: [],
+    faqs: [],
+    gallery: [],
   },
   {
     slug: "a-night-of-worship",
@@ -33,6 +42,9 @@ export const eventProgrammes: EventProgramme[] = [
     heading: [{ text: "A Night of " }, { text: "Worship", accent: true }],
     blurb: "An evening given wholly to worship, prayer and the presence of God.",
     image: { src: "/images/placeholders/event-03.jpg", alt: "Worshippers raising their hands in front of a stage" },
+    about: [],
+    faqs: [],
+    gallery: [],
   },
 ];
 
@@ -41,6 +53,18 @@ export const eventsContent: EventsContent = {
   programmePage: {
     comingSoon: "Dates, venue and registration are coming soon. Check back for details.",
     cta: eventsUi.programmeCta,
+  },
+  labels: {
+    nextUp: "Next up",
+    upcoming: "Upcoming",
+    gatherings: "Our gatherings",
+    about: "About",
+    programmeDates: "Dates",
+    faqs: "Good to know",
+    gallery: "Gallery",
+    register: "Register",
+    registrationSoon: "Registration opens soon",
+    viewProgramme: "About this gathering",
   },
 };
 
@@ -52,6 +76,7 @@ export const events: EventItem[] = [
     location: "Lagos, Nigeria",
     image: { src: "/images/placeholders/event-01.jpg", alt: "A packed hall of worshippers raising their hands" },
     programme: "arise-and-shine-conference",
+    registration: "none",
   },
   {
     id: "women-of-purpose-2027",
@@ -60,6 +85,7 @@ export const events: EventItem[] = [
     location: "Abuja, Nigeria",
     image: { src: "/images/placeholders/event-02.jpg", alt: "A woman with bowed head praying in an auditorium" },
     programme: "women-of-purpose-retreat",
+    registration: "none",
   },
   {
     id: "night-of-worship-2027",
@@ -68,6 +94,7 @@ export const events: EventItem[] = [
     location: "Port Harcourt, Nigeria",
     image: { src: "/images/placeholders/event-03.jpg", alt: "Worshippers raising their hands in front of a stage" },
     programme: "a-night-of-worship",
+    registration: "none",
   },
 ];
 

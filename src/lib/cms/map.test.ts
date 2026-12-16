@@ -157,9 +157,47 @@ describe("events", () => {
     expect(toEventProgramme({ ...programme, short: null })).not.toHaveProperty("short");
   });
   it("splits the Events page into its menu words and its intro", () => {
-    expect(toEventsContent(eventsPage)).toEqual({ menu: eventsUi.menu, programmePage: { comingSoon: "Dates are coming soon.", cta: eventsUi.programmeCta } });
+    expect(toEventsContent(eventsPage)).toEqual({
+      menu: eventsUi.menu,
+      programmePage: { comingSoon: "Dates are coming soon.", cta: eventsUi.programmeCta },
+      labels: eventsPage.labels,
+    });
     expect(toPageIntro(eventsPage)).toMatchObject({ title: [{ text: "Upcoming " }, { text: "gatherings", accent: true }], comingSoon: "The calendar is coming soon." });
   });
+});
+
+describe("event details", () => {
+  it("gives an event saved before the details no registration and no extras", () => {
+    const event = toEventItem(eventWith(programme), false);
+    expect(event.registration).toBe("none");
+    for (const key of ["endsAt", "venue", "description"]) expect(event).not.toHaveProperty(key);
+  });
+  it("maps an event's end, venue, description and registration", () =>
+    expect(
+      toEventItem({ ...eventWith(null), endsAt: "2027-03-15T15:00:00.000Z", venue: "Bethel Hall", description: "Three days.", registration: "open" }, false),
+    ).toMatchObject({ endsAt: "2027-03-15T15:00:00.000Z", venue: "Bethel Hall", description: "Three days.", registration: "open" }));
+  it("leaves out empty details and treats a missing registration as none", () => {
+    const event = toEventItem({ ...eventWith(null), venue: "", description: "", registration: null as never }, false);
+    expect(event).not.toHaveProperty("venue");
+    expect(event).not.toHaveProperty("description");
+    expect(event.registration).toBe("none");
+  });
+  it("gives a programme saved before the new sections empty ones", () =>
+    expect(toEventProgramme({ ...programme, about: null, faqs: null, gallery: null })).toMatchObject({ about: [], faqs: [], gallery: [] }));
+  it("maps a programme's About, questions and gallery", () => {
+    const mapped = toEventProgramme({
+      ...programme,
+      about: "One.\n\n  Two.  ",
+      faqs: [{ id: "a", question: "Q?", answer: "A." }],
+      gallery: [img(20, "g1.jpg")],
+    });
+    expect(mapped.about).toEqual(["One.", "Two."]);
+    expect(mapped.faqs).toEqual([{ question: "Q?", answer: "A." }]);
+    expect(mapped.gallery).toHaveLength(1);
+    expect(mapped.gallery[0].src).toBe("/api/images/file/g1.jpg");
+  });
+  it("names a gallery image that can't be shown", () =>
+    expect(() => toEventProgramme({ ...programme, gallery: [7] })).toThrow("Missing image at event-programmes/back-to-bethel-retreat.gallery[0]"));
 });
 
 describe("unfinished drafts", () => {
