@@ -22,6 +22,7 @@ export const events: EventItem[] = [
     image: { src: "/images/placeholders/event-01.jpg", alt: "A packed hall of worshippers raising their hands" },
     venue: "Bethel Hall, 12 Allen Avenue, Ikeja",
     description: "A day of teaching, worship and prayer on rising into purpose.",
+    link: { href: "https://example.org/arise-and-shine/register", kind: "register" },
   },
   {
     id: "women-of-purpose-2027",
@@ -32,6 +33,7 @@ export const events: EventItem[] = [
     endsAt: "2027-06-21T16:00:00+01:00",
     venue: "Gracehill Retreat Centre, Jabi",
     description: "Three days away to rest, be refreshed and be equipped.",
+    link: { href: "https://example.org/women-of-purpose", kind: "website" },
   },
   {
     id: "night-of-worship-2027",

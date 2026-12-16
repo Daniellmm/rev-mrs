@@ -20,6 +20,7 @@ let originalHome: P.Home;
 let originalAbout: P.About | undefined;
 let itemId: number | undefined;
 let editorId: number | undefined;
+let worship: Pick<P.EventDate, "id" | "link" | "linkKind"> | undefined;
 
 async function api<T>(path: string, method = "GET", body?: unknown, as = token): Promise<T> {
   const res = await fetch(baseUrl + path, {
@@ -163,6 +164,10 @@ describe("dashboard flows", () => {
       expect(restored.meet).toEqual(originalHome.meet);
       expect(restored.hero).toEqual(originalHome.hero);
     }
+    if (worship) {
+      await api(`/api/event-dates/${worship.id}`, "PATCH", { link: worship.link, linkKind: worship.linkKind, _status: "published" });
+      expect((await api<P.EventDate>(`/api/event-dates/${worship.id}?depth=0`)).link ?? null).toEqual(worship.link ?? null);
+    }
     if (itemId) await api(`/api/shop-items/${itemId}`, "DELETE");
     if (editorId) await api(`/api/users/${editorId}`, "DELETE");
     // Anything a flow created by mistake, such as an image that should have been blocked.
@@ -200,6 +205,50 @@ describe("dashboard flows", () => {
     },
     UI_FLOW,
   );
+
+  it(
+    "an event's link shows its button on /events, and clearing it removes the button",
+    async () => {
+      const found = await api<{ docs: P.EventDate[] }>(`/api/event-dates?where[title][equals]=${encodeURIComponent("A Night of Worship")}&depth=0`);
+      const event = found.docs[0];
+      worship = { id: event.id, link: event.link, linkKind: event.linkKind };
+      const adminPath = `${baseUrl}/admin/collections/event-dates/${event.id}`;
+      const apiPath = `/api/event-dates/${event.id}`;
+      const href = `https://example.org/stamp-${stamp}`;
+      const button = `#main a[href="${href}"]`;
+
+      const editor = await newPage(true);
+      await editor.goto(adminPath, { waitUntil: "load" });
+      // Publish only after the autosave the typing starts: a click during it is lost.
+      const typed = autosaved(editor, apiPath);
+      await typeInto(editor, "#field-link", href);
+      await typed;
+      await submit(editor, "#action-save", apiPath);
+
+      const visitor = await newPage(false);
+      await visitor.goto(`${baseUrl}/events`, { waitUntil: "load" });
+      const links = await visitor.$$eval(button, (els) => els.map((el) => ({ target: el.getAttribute("target"), text: el.textContent ?? "" })));
+      expect(links.length).toBeGreaterThan(0);
+      expect(links.every((link) => link.target === "_blank")).toBe(true);
+      expect(links.some((link) => link.text.includes("Register"))).toBe(true);
+
+      await editor.goto(adminPath, { waitUntil: "load" });
+      await editor.waitForSelector("#field-link");
+      await editor.$eval("#field-link", (el) => (el as HTMLInputElement).select());
+      const cleared = autosaved(editor, apiPath);
+      await editor.keyboard.press("Backspace");
+      await cleared;
+      await submit(editor, "#action-save", apiPath);
+
+      await visitor.reload({ waitUntil: "load" });
+      expect(await visitor.$(button)).toBeNull();
+    },
+    UI_FLOW,
+  );
+
+  it("an old programme address is gone", async () => {
+    expect((await fetch(`${baseUrl}/events/back-to-bethel-retreat`)).status).toBe(404);
+  });
 
   it(
     "blocks an image without alt text",

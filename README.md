@@ -28,7 +28,7 @@ npm run dev            # http://localhost:3000, and the dashboard at http://loca
 
 - **Pages** holds one entry per page: Home, About, Contact, Events, Shop and Media.
 - **Site** holds Site settings (name, contact details, social links, footer) and the Word for Today.
-- **Shop**, **Events** and **Media** hold the lists: shop items, event programmes and dates, images,
+- **Shop**, **Events** and **Media** hold the lists: shop items, events, images,
   audio messages and video edits. **Admin** holds the dashboard's users.
 - Pages and items show the real page beside the form (phone, tablet or desktop size) and save
   themselves as you type. Those saves are drafts: visitors see nothing until **Publish changes**.
@@ -63,6 +63,8 @@ Live Preview added `20261212_142748_live_preview_autosave`: run `npx payload mig
 pulling it.
 The Events pages added `20261216_102512_events_pages` (new event-date and programme fields, and the
 Events page's words): run `npx payload migrate` on the VPS after pulling it.
+The Events list replaced programmes with `20261216_112323_events_list`: run `npx payload migrate` on
+the VPS after pulling it. **It permanently deletes every Event programme in the database.**
 
 ### Tests
 
@@ -143,5 +145,5 @@ each one came from.
 - **Give link (footer):** links to `#` until a giving page or provider is chosen.
 - **Contact details:** the phone number and email in Site settings are placeholders.
 - **Shop buying:** every store link is `#`; WhatsApp and email links use the placeholder contact details. How Rev. Stella sells is still to be decided.
-- **Events:** `/events` lists upcoming dates and programmes; each programme has its own page. Registration is a placeholder until the church events API is connected (`src/components/events/RegisterButton.tsx`).
+- **Events:** `/events` lists upcoming events; each event's button opens its own website or registration page, set per event in the dashboard.
 # rev-mrs
