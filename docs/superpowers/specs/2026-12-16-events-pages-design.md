@@ -122,7 +122,7 @@ export type EventsContent = {
 ### 3.2 Mappers (`src/lib/cms/map.ts`)
 
 - `toEventItem` maps the new fields. Empty strings become `undefined`, and a missing `registration` becomes `"none"`.
-- `toEventProgramme` uses `splitParagraphs` for `about`, maps `faqs`, and maps `gallery` with `toImages` (dropping images that can't be shown, as other lists do).
+- `toEventProgramme` uses `splitParagraphs` for `about`, maps `faqs`, and maps `gallery` with `toImages`, as other image lists do: a gallery image that can't be shown makes the programme unshowable, which `mapShowable` handles (skipped in drafts, an error naming the field when published).
 - `toEventsContent` maps `labels`.
 - Mapper tests in `map.test.ts` use the fixtures in `__fixtures__`, extended with the new fields.
 
@@ -183,7 +183,7 @@ This is the one place registration lives, so the church API only changes this co
 ## 7. Errors and empty content
 
 - Every new field is optional, so the pages hide empty sections instead of failing (§4, §5).
-- Images that can't be shown are dropped by the existing mappers. An event date or programme whose required image can't be shown is still handled by `mapShowable`, as today.
+- An event date or programme with an image that can't be shown (its main image or a gallery image) is handled by `mapShowable`, as today.
 - The existing `PageError` and draft "fill in" behaviour is unchanged.
 
 ## 8. Testing
