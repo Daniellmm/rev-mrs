@@ -1,7 +1,7 @@
 # Rev. Stella ministry website: Events pages design
 
 **Date:** 2026-12-16
-**Status:** Awaiting review
+**Status:** Built (`439f453`), then superseded by `2026-12-16-events-list-design.md`: there are no programme pages; events link to their own sites.
 **Builds on:** Stage 2 (Payload CMS, `2026-12-10-payload-cms-design.md`) and live preview (`2026-12-12-live-preview-design.md`, `2026-12-15-instant-live-preview-design.md`)
 
 ## 1. Purpose
