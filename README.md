@@ -61,6 +61,8 @@ Before a deploy, `npm run payload migrate:create <name>` writes a migration into
 committed; the server runs `npx payload migrate` before `next start`. Don't mix the two on one database.
 Live Preview added `20261212_142748_live_preview_autosave`: run `npx payload migrate` on the VPS after
 pulling it.
+The Events pages added `20261216_102512_events_pages` (new event-date and programme fields, and the
+Events page's words): run `npx payload migrate` on the VPS after pulling it.
 
 ### Tests
 
