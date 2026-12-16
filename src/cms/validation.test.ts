@@ -9,6 +9,7 @@ import {
   httpsUrl,
   metaForKind,
   nonBlank,
+  optionalHttpsUrl,
   slugFormat,
   storeHref,
   youtubeId,
@@ -146,4 +147,17 @@ describe("endsAfterStart", () => {
   it("refuses an end at the start", () => expect(endsAfterStart(start, start)).toBe(message));
   it("refuses an end before the start", () => expect(endsAfterStart("2027-06-18T08:00:00.000Z", start)).toBe(message));
   it("leaves a missing start to its own rule", () => ok(endsAfterStart("2027-06-21T16:00:00.000Z", null)));
+});
+
+describe("optionalHttpsUrl", () => {
+  const message = "Use a full link starting with https://.";
+  it("accepts no link", () => {
+    ok(optionalHttpsUrl(null));
+    ok(optionalHttpsUrl(""));
+  });
+  it("accepts an https link", () => ok(optionalHttpsUrl("https://example.org/register")));
+  it("refuses http and a bare address", () => {
+    expect(optionalHttpsUrl("http://example.org")).toBe(message);
+    expect(optionalHttpsUrl("example.org")).toBe(message);
+  });
 });

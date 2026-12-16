@@ -374,6 +374,14 @@ export interface EventDate {
    */
   description?: string | null;
   /**
+   * Optional. The event's own website or registration page, starting with https://.
+   */
+  link?: string | null;
+  /**
+   * What the button says.
+   */
+  linkKind?: ('register' | 'website') | null;
+  /**
    * Whether people can register for this date.
    */
   registration: 'none' | 'soon' | 'open';
@@ -710,6 +718,8 @@ export interface EventDatesSelect<T extends boolean = true> {
   location?: T;
   venue?: T;
   description?: T;
+  link?: T;
+  linkKind?: T;
   registration?: T;
   image?: T;
   programme?: T;
@@ -1322,9 +1332,13 @@ export interface EventsPage {
      */
     gallery: string;
     /**
-     * On the button to register for a date.
+     * On the button of an event whose link is for registering.
      */
     register: string;
+    /**
+     * On the button of an event whose link is its website.
+     */
+    visitWebsite: string;
     /**
      * Shown on a date whose registration isn't open yet.
      */
@@ -1802,6 +1816,7 @@ export interface EventsPageSelect<T extends boolean = true> {
         faqs?: T;
         gallery?: T;
         register?: T;
+        visitWebsite?: T;
         registrationSoon?: T;
         viewProgramme?: T;
       };

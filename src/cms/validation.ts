@@ -120,6 +120,11 @@ export function httpsUrl(value: Text): Verdict {
   return parsedUrl(value, ["https:"]) !== null || "Use a full link starting with https://.";
 }
 
+/** An optional link: empty is fine; anything typed must be a full https:// address. */
+export function optionalHttpsUrl(value: Text): Verdict {
+  return !filled(value) || httpsUrl(value);
+}
+
 export function featuredPublished(status: Text): Verdict {
   return status === "published" || "The featured item must be published. Publish it first, or pick another.";
 }

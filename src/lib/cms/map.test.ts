@@ -200,6 +200,21 @@ describe("event details", () => {
     expect(() => toEventProgramme({ ...programme, gallery: [7] })).toThrow("Missing image at event-programmes/back-to-bethel-retreat.gallery[0]"));
 });
 
+describe("event links", () => {
+  it("maps a link and what its button says", () =>
+    expect(toEventItem({ ...eventWith(null), link: "https://example.org/r", linkKind: "website" }, false).link).toEqual({
+      href: "https://example.org/r",
+      kind: "website",
+    }));
+  it("says Register when no button text was chosen", () =>
+    expect(toEventItem({ ...eventWith(null), link: "https://example.org/r", linkKind: null }, false).link?.kind).toBe("register"));
+  it("leaves out an empty link", () => {
+    expect(toEventItem({ ...eventWith(null), link: "" }, false)).not.toHaveProperty("link");
+    expect(toEventItem({ ...eventWith(null), link: null }, false)).not.toHaveProperty("link");
+  });
+  it("maps the Visit website button's words", () => expect(toEventsContent(eventsPage).labels.visitWebsite).toBe("Visit website"));
+});
+
 describe("unfinished drafts", () => {
   // "Save draft" skips required fields, so a draft can be missing what the page needs.
   const unfinished = { ...programme, id: 2, slug: "half-done", image: null } as never;

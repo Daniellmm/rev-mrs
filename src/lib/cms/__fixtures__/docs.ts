@@ -171,6 +171,7 @@ export const eventsPage: P.EventsPage = {
     faqs: "Good to know",
     gallery: "Gallery",
     register: "Register",
+    visitWebsite: "Visit website",
     registrationSoon: "Registration opens soon",
     viewProgramme: "About this gathering",
   },

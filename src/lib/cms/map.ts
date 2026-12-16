@@ -251,6 +251,7 @@ export function toEventsContent(doc: P.EventsPage): EventsContent {
       faqs: labels.faqs,
       gallery: labels.gallery,
       register: labels.register,
+      visitWebsite: labels.visitWebsite,
       registrationSoon: labels.registrationSoon,
       viewProgramme: labels.viewProgramme,
     },
@@ -294,6 +295,7 @@ export function toEventItem(doc: P.EventDate, draft: boolean): EventItem {
     ...(doc.venue ? { venue: doc.venue } : {}),
     ...(doc.description ? { description: doc.description } : {}),
     registration: doc.registration ?? "none",
+    ...(doc.link ? { link: { href: doc.link, kind: doc.linkKind ?? "register" } } : {}),
   };
 }
 

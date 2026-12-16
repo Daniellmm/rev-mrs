@@ -52,7 +52,12 @@ export type EventItem = {
   venue?: string;
   description?: string;
   registration: Registration;
+  /** The event's own website or registration page. */
+  link?: { href: string; kind: EventLinkKind };
 };
+
+/** What an event's button says: Register, or Visit website. */
+export type EventLinkKind = "register" | "website";
 
 /** Whether people can register for an event date. Registration itself comes from the church's events API. */
 export type Registration = "none" | "soon" | "open";
@@ -86,6 +91,7 @@ export type EventsLabels = {
   faqs: string;
   gallery: string;
   register: string;
+  visitWebsite: string;
   registrationSoon: string;
   viewProgramme: string;
 };

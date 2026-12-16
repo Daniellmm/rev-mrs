@@ -1,4 +1,4 @@
-import { RegisterButton } from "@/components/events/RegisterButton";
+import { EventLink, EventTitle } from "@/components/events/EventLink";
 import { EventMeta } from "@/components/events/EventMeta";
 import { Reveal } from "@/components/motion/Reveal";
 import { SplitReveal } from "@/components/motion/SplitReveal";
@@ -18,13 +18,15 @@ export function NextUp({ event, labels, timeZone }: { event: EventItem; labels: 
         <div>
           <SectionLabel>{labels.nextUp}</SectionLabel>
           <SplitReveal by="lines" trigger="scroll" className="mt-5">
-            <h2 className="font-display text-display-md uppercase text-balance break-words">{event.title}</h2>
+            <h2 className="font-display text-display-md uppercase text-balance break-words">
+              <EventTitle event={event} />
+            </h2>
           </SplitReveal>
           <Reveal delay={0.2}>
             <EventMeta event={event} timeZone={timeZone} className="mt-5 text-paper/75" />
             {event.description && <p className="mt-5 max-w-md font-sans text-lg text-paper/75">{event.description}</p>}
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-              <RegisterButton registration={event.registration} labels={labels} eventTitle={event.title} tone="light" />
+              <EventLink link={event.link} labels={labels} eventTitle={event.title} tone="light" />
             </div>
           </Reveal>
         </div>

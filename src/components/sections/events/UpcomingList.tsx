@@ -1,5 +1,5 @@
 import { EventMeta } from "@/components/events/EventMeta";
-import { RegisterButton } from "@/components/events/RegisterButton";
+import { EventLink, EventTitle } from "@/components/events/EventLink";
 import { Reveal } from "@/components/motion/Reveal";
 import { SplitReveal } from "@/components/motion/SplitReveal";
 import { Container } from "@/components/ui/Container";
@@ -25,12 +25,12 @@ export function UpcomingList({ events, labels, timeZone }: { events: EventItem[]
                     <div className="min-w-0">
                       <EventMeta event={event} timeZone={timeZone} className="text-ink/65" />
                       <p className="mt-2 font-display text-2xl uppercase leading-tight text-balance break-words md:text-3xl">
-                        {event.title}
+                        <EventTitle event={event} />
                       </p>
                       {event.description && <p className="mt-2 max-w-2xl font-sans text-base text-ink/70">{event.description}</p>}
                     </div>
                     <div className="justify-self-start md:justify-self-end">
-                      <RegisterButton registration={event.registration} labels={labels} eventTitle={event.title} />
+                      <EventLink link={event.link} labels={labels} eventTitle={event.title} />
                     </div>
                   </Reveal>
                 ))}

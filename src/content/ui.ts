@@ -52,15 +52,13 @@ export const aboutUi: { closingCta: NavItem } = {
   closingCta: { label: "Upcoming events", href: "/events" },
 };
 
-export const eventsUi: { menu: EventsContent["menu"]; programmeCta: NavItem; registerNote: string; registerClose: string } = {
+export const eventsUi: { menu: EventsContent["menu"]; programmeCta: NavItem } = {
   menu: {
     upcoming: "Coming up",
     next: "Next up",
     all: { label: "See all events", href: "/events" },
   },
   programmeCta: { label: "All events", href: "/events" },
-  registerNote: "Registration for this gathering will open here shortly. Please check back soon.",
-  registerClose: "Close",
 };
 
 export const shopUi: {
